@@ -876,6 +876,7 @@ run PlanUsageTests         Tinycast/Features/Settings/AppSettingsKey.swift \
                            Tinycast/Features/AI/Service/PlanUsageMonitor.swift \
                            Tinycast/Platform/NotificationToken.swift
 run OpenCodeMCPTests       Tinycast/Features/AI/Model/*.swift \
+                           Tinycast/Platform/LoopbackListener.swift \
                            Tinycast/Platform/ExecutableLocator.swift Tinycast/Platform/ProcessExit.swift \
                            Tinycast/Features/AI/Service/AIProvider.swift \
                            Tinycast/Features/AI/Service/AIToolLoopProvider.swift \
@@ -984,6 +985,7 @@ run AppleIntelligenceTests Tinycast/Features/Settings/AppSettingsKey.swift \
                            Tinycast/Features/AI/Service/AIProvider.swift \
                            Tinycast/Features/AI/Service/AppleIntelligenceProvider.swift
 run MCPOAuthTests          Tinycast/Platform/ExecutableLocator.swift \
+                           Tinycast/Platform/LoopbackListener.swift \
                            Tinycast/Platform/ProcessExit.swift \
                            Tinycast/Platform/KeychainSecretStore.swift \
                            Tinycast/Features/Settings/AppSettingsKey.swift \
@@ -1001,6 +1003,7 @@ run MCPOAuthTests          Tinycast/Platform/ExecutableLocator.swift \
                            Tinycast/Features/MCP/Model/*.swift \
                            Tinycast/Features/MCP/Service/*.swift $SYNC
 run slow MCPStdioTests     Tinycast/Platform/ExecutableLocator.swift \
+                           Tinycast/Platform/LoopbackListener.swift \
                            Tinycast/Platform/ProcessExit.swift \
                            Tinycast/Platform/KeychainSecretStore.swift \
                            Tinycast/Features/Settings/AppSettingsKey.swift \

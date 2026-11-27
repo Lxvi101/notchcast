@@ -19,8 +19,12 @@ struct AppleIntelligenceTests {
     static func main() async {
         statusCopyCoversEveryReason()
         deltasFollowCumulativeSnapshots()
-        turnsSplitThePromptFromItsHistory()
-        generationErrorsBecomeReadableFailures()
+        if #available(macOS 26, *) {
+            turnsSplitThePromptFromItsHistory()
+            generationErrorsBecomeReadableFailures()
+        } else {
+            await newerSystemIsRequired()
+        }
         if ProcessInfo.processInfo.environment["TINYCAST_TEST_APPLE_INTELLIGENCE"] == "1" {
             await onDeviceModelAnswers()
         } else {
@@ -36,7 +40,7 @@ struct AppleIntelligenceTests {
         expect(AppleIntelligenceStatus.available.isAvailable, "available is available")
 
         let unavailable: [AppleIntelligenceStatus] = [
-            .deviceNotEligible, .notEnabled, .modelNotReady
+            .deviceNotEligible, .requiresNewerSystem, .notEnabled, .modelNotReady
         ]
         for status in unavailable {
             expect(!status.isAvailable, "\(status) is not available")
@@ -47,6 +51,7 @@ struct AppleIntelligenceTests {
             "each reason reads differently")
 
         expect(!AppleIntelligenceStatus.deviceNotEligible.isSupported, "ineligible hardware is unsupported")
+        expect(!AppleIntelligenceStatus.requiresNewerSystem.isSupported, "older macOS is unsupported")
         expect(
             AppleIntelligenceStatus.notEnabled.isSupported
                 && AppleIntelligenceStatus.modelNotReady.isSupported,
@@ -68,6 +73,7 @@ struct AppleIntelligenceTests {
         expect(repeated.delta(from: "Hello").isEmpty, "an unchanged snapshot emits nothing")
     }
 
+    @available(macOS 26, *)
     static func turnsSplitThePromptFromItsHistory() {
         let request = AIRequest(
             instructions: "Be brief.",
@@ -112,6 +118,7 @@ struct AppleIntelligenceTests {
         expect(empty.prompt == nil, "a request with no user turn has no prompt")
     }
 
+    @available(macOS 26, *)
     static func generationErrorsBecomeReadableFailures() {
         let context = LanguageModelSession.GenerationError.Context(
             debugDescription: "internal-detail-42")
@@ -134,6 +141,21 @@ struct AppleIntelligenceTests {
             AppleIntelligenceProvider.providerError(.decodingFailure(context))
                 == .malformedResponse,
             "a decoding failure is the shared malformed-response case")
+    }
+
+    static func newerSystemIsRequired() async {
+        expect(
+            AppleIntelligenceProvider.status() == .requiresNewerSystem,
+            "the provider reports the OS requirement on Sequoia")
+        do {
+            for try await _ in AppleIntelligenceProvider().stream(AIRequest(messages: [])) {}
+            expect(false, "the stream must report unavailability")
+        } catch let error as AIProviderError {
+            let message = AppleIntelligenceStatus.requiresNewerSystem.message
+            expect(error.localizedDescription == message, "the stream explains the OS requirement")
+        } catch {
+            expect(false, "unexpected error: \(error)")
+        }
     }
 
     static func onDeviceModelAnswers() async {
@@ -163,11 +185,13 @@ struct AppleIntelligenceTests {
         expect(finished, "the on-device stream terminated with .finished")
     }
 
+    @available(macOS 26, *)
     private static func text(_ segments: [Transcript.Segment]) -> String {
         segments.compactMap { if case .text(let segment) = $0 { segment.content } else { nil } }
             .joined()
     }
 
+    @available(macOS 26, *)
     private static func entryText(_ entry: Transcript.Entry) -> String {
         switch entry {
         case .instructions(let value): return text(value.segments)

@@ -5,7 +5,8 @@ enum Theme {
     /// macOS 26 glass casts its own shadow; on 27 bare glass has none and needs the window's.
     static var glassCastsShadow: Bool {
         if #available(macOS 27, *) { return false }
-        return true
+        if #available(macOS 26, *) { return true }
+        return false
     }
 
     enum Spacing {
@@ -805,6 +806,21 @@ enum Theme {
 
 extension View {
     func frosted(in shape: some Shape) -> some View {
-        glassEffect(.regular.interactive(), in: shape)
+        glassSurface(in: shape, interactive: true)
+    }
+
+    @ViewBuilder
+    func glassSurface(
+        in shape: some Shape, tint: Color? = nil, interactive: Bool = false
+    ) -> some View {
+        if #available(macOS 26, *) {
+            glassEffect(.regular.tint(tint).interactive(interactive), in: shape)
+        } else {
+            background {
+                shape.fill(.regularMaterial)
+                    .overlay { shape.fill(tint ?? .clear) }
+                    .overlay { shape.stroke(Theme.Colors.border.opacity(0.6), lineWidth: 0.5) }
+            }
+        }
     }
 }

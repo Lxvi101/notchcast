@@ -68,8 +68,9 @@ extension PlanUsage {
         guard let object = value?.objectValue, let used = object["utilization"]?.doubleValue else {
             return nil
         }
-        let resetsAt = object["resets_at"]?.stringValue.flatMap {
-            try? Date($0, strategy: Date.ISO8601FormatStyle())
+        let resetsAt = object["resets_at"]?.stringValue.flatMap { timestamp in
+            (try? Date(timestamp, strategy: Date.ISO8601FormatStyle()))
+                ?? (try? Date(timestamp, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true)))
         }
         return Window(
             id: id, title: title, usedPercent: used, duration: duration, resetsAt: resetsAt)

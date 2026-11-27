@@ -406,31 +406,44 @@ struct CustomCommandTests {
             "both streams keep the order they were written in",
             places.allSatisfy { $0 != nil } && places[0]! < places[1]! && places[1]! < places[2]!)
 
-        // A pipe would block-buffer this and deliver it all at exit; a pty must not.
-        let live = ShellCommandRunner.stream("echo first; sleep 1; echo second")
-        let began = Date()
-        var firstOutputAt: TimeInterval?
-        for await event in live.events {
-            if case .output = event, firstOutputAt == nil {
-                firstOutputAt = Date().timeIntervalSince(began)
+        func gatedOutput(
+            _ before: String, then after: String, waitingFor prefix: String
+        ) async -> (log: String, succeeded: Bool) {
+            let gate = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+            defer { try? FileManager.default.removeItem(at: gate) }
+            let script = """
+                \(before)
+                for ((i=0; i<80; i++)); do [[ -f "$1" ]] && break; sleep 0.1; done
+                [[ -f "$1" ]] || exit 75
+                \(after)
+                """
+            var log = ""
+            var acknowledged = false
+            for await event in ShellCommandRunner.stream(script, arguments: [gate.path]).events {
+                switch event {
+                case .output(let chunk):
+                    log += chunk
+                    if !acknowledged, log.hasPrefix(prefix) {
+                        acknowledged = FileManager.default.createFile(atPath: gate.path, contents: Data())
+                    }
+                case .finished(let result):
+                    return (log, result.succeeded)
+                }
             }
+            return (log, false)
         }
+
+        // A pipe would block-buffer this and deliver it all at exit; a pty must not.
+        let live = await gatedOutput("echo first", then: "echo second", waitingFor: "first")
         check(
             "output arrives while the command is still running",
-            (firstOutputAt ?? .greatestFiniteMagnitude) < 0.5)
+            live.succeeded && live.log == "first\r\nsecond\r\n")
 
         // A picker's last line ends without a newline, and the command then waits on its answer.
-        let prompting = ShellCommandRunner.stream("printf 'Continue? [y/N] '; sleep 1")
-        let asked = Date()
-        var promptShownAt: TimeInterval?
-        for await event in prompting.events {
-            if case .output(let text) = event, text.contains("Continue?"), promptShownAt == nil {
-                promptShownAt = Date().timeIntervalSince(asked)
-            }
-        }
+        let prompting = await gatedOutput("printf 'Continue? [y/N] '", then: ":", waitingFor: "Continue?")
         check(
             "a prompt that ends no line is shown while the command waits",
-            (promptShownAt ?? .greatestFiniteMagnitude) < 0.5)
+            prompting.succeeded && prompting.log == "Continue? [y/N] ")
 
         // `é` split across reads: the text before it flushes, its lone lead byte waits for the rest.
         var decoder = ShellCommandRunner.TerminalTextDecoder()
@@ -441,18 +454,10 @@ struct CustomCommandTests {
         decoder.append([0xA9], count: 1)
         check("the completed character flushes whole", decoder.take(force: true) == "\u{e9}")
 
-        let splitAcrossWrites = ShellCommandRunner.stream("printf 'caf\\303'; sleep 0.6; printf '\\251\\n'")
-        let splitStarted = Date()
-        var splitLog = ""
-        var headShownAt: TimeInterval?
-        for await event in splitAcrossWrites.events {
-            guard case .output(let text) = event else { continue }
-            splitLog += text
-            if headShownAt == nil { headShownAt = Date().timeIntervalSince(splitStarted) }
-        }
+        let split = await gatedOutput("printf 'caf\\303'", then: "printf '\\251\\n'", waitingFor: "caf")
         check(
             "a character split across writes arrives whole and uncorrupted",
-            splitLog == "caf\u{e9}\r\n" && (headShownAt ?? .greatestFiniteMagnitude) < 0.5)
+            split.succeeded && split.log == "caf\u{e9}\r\n")
 
         func transcript(_ session: ShellCommandSession) async -> String {
             var log = ""

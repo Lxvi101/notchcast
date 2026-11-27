@@ -53,7 +53,7 @@ struct NoteEditorView: NSViewRepresentable {
 
         private var input: NoteEditorInput
         private var isInstalling = false
-        private var undoObservers: [NotificationCenter.ObservationToken] = []
+        private var undoObservers: [NotificationToken] = []
         /// Held here because the layout manager keeps its delegate weakly.
         private let fragmentProvider = NoteLayoutFragmentProvider()
 
@@ -63,18 +63,15 @@ struct NoteEditorView: NSViewRepresentable {
             renderer = NoteMarkdownRenderer(isEnabled: parent.rendersMarkdown)
             super.init()
             let center = NotificationCenter.default
-            undoObservers = [
-                center.addObserver(of: editorUndoManager, for: .didUndoChange) { [weak self] _ in
-                    self?.sourceDidChange()
-                },
-                center.addObserver(of: editorUndoManager, for: .didRedoChange) { [weak self] _ in
-                    self?.sourceDidChange()
+            let changes: [Notification.Name] = [.NSUndoManagerDidUndoChange, .NSUndoManagerDidRedoChange]
+            undoObservers = changes.map { name in
+                let observer = center.addObserver(
+                    forName: name, object: editorUndoManager, queue: .main
+                ) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.sourceDidChange() }
                 }
-            ]
-        }
-
-        deinit {
-            for observer in undoObservers { NotificationCenter.default.removeObserver(observer) }
+                return NotificationToken(observer, center: center)
+            }
         }
 
         private func attach() {

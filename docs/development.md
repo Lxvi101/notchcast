@@ -1,28 +1,26 @@
 # Development
 
-The local loop: set up, build, run, regenerate. Shipping a build is [release.md](release.md);
-verifying a change is [testing.md](testing.md).
+See [testing.md](testing.md) for verification and [release.md](release.md) for the upstream
+release process.
 
 ## Requirements
 
-- macOS 26 or later (Liquid Glass).
-- Xcode 27: it provides the SwiftUI macro plugin and the SDK.
+- macOS 15 or later for this local backport. On Sequoia, the launcher uses native blur and
+  materials. The on-device Apple Intelligence model and Tinycast’s Translate action require
+  macOS 26 or later.
+- Xcode 26.3 or later for the SwiftUI macro plugin and macOS SDK.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen), and for linting:
   `brew install swiftlint`.
 - Node, for the generators and the local test stub servers `run-tests.sh` drives. It is the only
   scripting runtime here; building the app still needs none of it.
 
-## First-time setup
+## Optional stable signing identity
 
-Create the `Tinycast Self-Signed` code-signing identity once. Builds sign with it, which is what keeps
-macOS from forgetting the Accessibility grant on every rebuild. Follow **[signing.md](signing.md) §1**,
-a few `openssl`/`security` commands.
+The ad-hoc build below needs no certificate setup. For repeat builds that retain the
+Accessibility grant, follow [signing.md](signing.md) §1 to create a `Tinycast Self-Signed` identity.
 
 Working on iCloud Sync needs the team's Apple Development signing instead; see
 [signing.md](signing.md#icloud-sync). Without it everything else builds and runs as before.
-
-That is the whole required setup. Editor configuration is personal and the repo does not prescribe it;
-the section below is a note for anyone who wants it, not a step.
 
 ## Build & run
 
@@ -35,6 +33,17 @@ Or from the command line:
 ```sh
 xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Debug build
 ```
+
+The Sequoia app can also be built with an ad-hoc signature:
+
+```sh
+xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Debug \
+    -destination 'platform=macOS,arch=arm64' -derivedDataPath build/Sequoia \
+    CODE_SIGN_IDENTITY=- build
+```
+
+The bundle is at `build/Sequoia/Build/Products/Debug/Tinycast Sequoia.app`. A rebuild with an
+ad-hoc signature can require granting Accessibility again.
 
 `xcodebuild` uses whatever `xcode-select` points at; if that's the Command Line Tools rather than
 Xcode, prefix with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` (the SwiftUI
@@ -54,13 +63,14 @@ download on demand; none are app resources.
 
 ### The dev channel
 
-Debug builds are a separate channel: **`Tinycast Dev.app`**, bundle id `com.abueammar.tinycast.dev`.
+Builds of this backport use **`Tinycast Sequoia.app`**, bundle id
+`com.abueammar.tinycast.sequoia`. It has no automatic update feed.
 Every persisted thing is keyed by bundle id: `~/Library/Preferences/<id>.plist` (settings and hotkey
 bindings), `~/Library/Application Support/<id>/` (the onboarding marker, Notes, snippets, quicklinks,
 clipboard history, calculator history, launch ranking and frequent emoji; Notes and snippets unless
 a folder is chosen),
 `~/Library/Caches/<id>/` (exchange rates, the update check, staged downloads), the opt-in
-`~/.config/tinycast-dev/settings.json` (`tinycast` on stable), the `tinycast-dev://` link scheme
+`~/.config/tinycast-sequoia/settings.json` (`tinycast` on stable), the `tinycast-sequoia://` link scheme
 (`tinycast://` on stable), the `SMAppService`
 login item, and the Accessibility / Input Monitoring (TCC) grants, so a local build can neither read
 nor clobber an installed app's state, and both run side by side.
@@ -83,7 +93,7 @@ Consequences worth knowing:
 
 Settings runs as a second instance of the app, started with `--role=settings` and linked to the main app
 over its stdin and stdout, so it cannot be launched on its own. Open Settings, then attach Xcode's
-debugger to that process (Debug › Attach to Process, the `Tinycast Dev` entry whose arguments name the
+debugger to that process (Debug › Attach to Process, the `Tinycast Sequoia` entry whose arguments name the
 role). See [architecture.md](architecture.md#the-settings-process).
 
 ## Editor

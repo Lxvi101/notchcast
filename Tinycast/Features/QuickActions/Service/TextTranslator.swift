@@ -7,6 +7,7 @@ enum TextTranslator {
     enum Failure: LocalizedError, Equatable {
         case undetectableSource
         case unsupported
+        case requiresNewerSystem
         case notInstalled(language: String)
         case failed
 
@@ -16,6 +17,8 @@ enum TextTranslator {
                 return String(localized: "The language of the selected text could not be identified.")
             case .unsupported:
                 return String(localized: "Apple's translator does not support this language pair.")
+            case .requiresNewerSystem:
+                return String(localized: "Tinycast’s Translate action requires macOS 26 or later.")
             case .notInstalled(let language):
                 return String(localized: "\(language) needs to be downloaded before it can be used.")
             case .failed:
@@ -46,6 +49,7 @@ enum TextTranslator {
     static func translate(_ text: String, to target: Locale.Language) async throws -> String {
         guard let source = sourceLanguage(of: text) else { throw Failure.undetectableSource }
         guard !isSameLanguage(source, target) else { return text }
+        guard #available(macOS 26, *) else { throw Failure.requiresNewerSystem }
         let availability = LanguageAvailability()
         switch await availability.status(from: source, to: target) {
         case .installed:
@@ -71,6 +75,7 @@ enum TextTranslator {
         throw Failure.notInstalled(language: displayName(of: targetIsInstalled ? source : target))
     }
 
+    @available(macOS 26, *)
     private static func translate(
         _ text: String, from source: Locale.Language, to target: Locale.Language
     ) async throws -> String {

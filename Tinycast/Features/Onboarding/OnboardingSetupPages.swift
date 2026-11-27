@@ -135,7 +135,7 @@ enum OnboardingSetupPages {
             .buttonStyle(.plain)
             .accessibilityRepresentation {
                 DisclosureGroup(
-                    "Items to import", isExpanded: Binding(get: { showsItems }, set: setItemsExpanded)
+                    "Items to import", isExpanded: Binding(get: { showsItems }, set: { setItemsExpanded($0) })
                 ) {
                     EmptyView()
                 }
@@ -146,9 +146,9 @@ enum OnboardingSetupPages {
             withAnimation(expanded ? nil : expansionAnimation) { showsItems = expanded }
         }
 
-        private var fileCard: some View {
+        @ViewBuilder private var fileCard: some View {
             let shape = RoundedRectangle(cornerRadius: Theme.Radius.dialog)
-            return VStack(spacing: 0) {
+            let card = VStack(spacing: 0) {
                 HStack(spacing: 0) {
                     Button(action: model.chooseFile) {
                         fileLabel
@@ -204,12 +204,23 @@ enum OnboardingSetupPages {
                         .allowsHitTesting(false)
                 }
             }
-            .dropDestination(for: URL.self, isEnabled: !model.importing) { files, _ in
-                if files.count == 1, let file = files.first { model.selectFile(file) }
-            }
-            .dropConfiguration { DropConfiguration(operation: $0.itemsCount == 1 ? .copy : .forbidden) }
-            .onDropSessionUpdated { session in
-                targeted = session.itemsCount == 1 && (session.phase == .entering || session.phase == .active)
+            if #available(macOS 26, *) {
+                card
+                    .dropDestination(for: URL.self, isEnabled: !model.importing) { files, _ in
+                        if files.count == 1, let file = files.first { model.selectFile(file) }
+                    }
+                    .dropConfiguration { DropConfiguration(operation: $0.itemsCount == 1 ? .copy : .forbidden) }
+                    .onDropSessionUpdated { session in
+                        targeted = session.itemsCount == 1 && (session.phase == .entering || session.phase == .active)
+                    }
+            } else {
+                card.dropDestination(for: URL.self) { files, _ in
+                    guard !model.importing, files.count == 1, let file = files.first else { return false }
+                    model.selectFile(file)
+                    return true
+                } isTargeted: { hovering in
+                    targeted = hovering && !model.importing
+                }
             }
         }
 

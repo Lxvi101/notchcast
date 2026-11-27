@@ -22,8 +22,9 @@ struct FileSearchResult: Identifiable, Equatable, Sendable {
 
     /// `url` is taken as given: index paths are already real, and standardizing one costs a stat.
     init(url: URL, isDirectory: Bool, homeDirectory: URL) {
-        let parent = url.deletingLastPathComponent()
-        self.id = url.path
+        let path = url.path
+        let parent = path == "/" ? url : url.deletingLastPathComponent()
+        self.id = path
         self.url = url
         self.name = url.lastPathComponent
         self.parentPath = Self.abbreviate(

@@ -4,13 +4,18 @@ import Foundation
 enum AppleIntelligenceStatus: Equatable, Sendable {
     case available
     case deviceNotEligible
+    case requiresNewerSystem
     case notEnabled
     case modelNotReady
 
     var isAvailable: Bool { self == .available }
 
-    /// False only when the hardware rules it out, so System Settings has nothing to offer.
-    var isSupported: Bool { self != .deviceNotEligible }
+    /// System Settings can help only when the hardware and operating system support the model.
+    var isSupported: Bool { self != .deviceNotEligible && self != .requiresNewerSystem }
+
+    static var newerSystemMessage: String {
+        String(localized: "The on-device model requires macOS 26 or later.")
+    }
 
     /// `nil` while the model can run, so a caller can treat it as the whole failure condition.
     var message: String? {
@@ -19,6 +24,8 @@ enum AppleIntelligenceStatus: Equatable, Sendable {
             return nil
         case .deviceNotEligible:
             return String(localized: "This Mac does not support Apple Intelligence.")
+        case .requiresNewerSystem:
+            return Self.newerSystemMessage
         case .notEnabled:
             return String(localized: "Turn on Apple Intelligence in System Settings to chat on device.")
         // Also what a profile that switches it off reports, so the copy cannot promise a download.
