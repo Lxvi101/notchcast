@@ -43,11 +43,15 @@ struct RootPaletteView: View {
     /// The pending scroll request; modes are exclusive, so one piece of state serves all.
     @State private var scroll = ScrollIntent(kind: .top)
     @State private var compactSelection = CompactBarSelection()
+    @State private var renderScreen = RenderScreen()
 
     /// Compact vs. full; the source of truth is on `AppCore`, so the two can't disagree.
     private var isCollapsed: Bool { core.paletteCoordinator.paletteIsCollapsed }
 
-    private var screen: any PaletteScreen {
+    /// Every getter `body` reaches shares the one screen it resolved: building one reruns its search.
+    private var screen: any PaletteScreen { renderScreen.current ?? makeScreen() }
+
+    private func makeScreen() -> any PaletteScreen {
         switch vm.mode {
         case .launcher:
             return LauncherScreen(
@@ -320,7 +324,9 @@ struct RootPaletteView: View {
 
     var body: some View {
         // Resolve the screen once per render, so the flat index can't drift from the rows.
-        let screen = screen
+        let screen = makeScreen()
+        renderScreen.current = screen
+        defer { renderScreen.current = nil }
         let count = screen.rows.count
         let sel = selection(count: count)
         // An extension's Form has no rows to count, but ↵ still acts.
@@ -1659,4 +1665,10 @@ private struct HeaderBackButton: View {
         .animation(.easeOut(duration: Theme.Duration.hover), value: hovered)
         .help(help)
     }
+}
+
+/// Set only while `RootPaletteView.body` runs; handlers that run later build their own screen.
+@MainActor
+private final class RenderScreen {
+    var current: (any PaletteScreen)?
 }

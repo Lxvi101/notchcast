@@ -39,10 +39,12 @@ enum PaletteBenchmark {
         for index in 0..<8 {
             samples.append(await measure("idle-shown", "\(index)", core: core) {})
         }
-        if ProcessInfo.processInfo.environment["TINYCAST_BENCHMARK_HOLD"] != nil {
-            try? await Task.sleep(for: .seconds(20))
-        }
+        let only = ProcessInfo.processInfo.environment["TINYCAST_BENCHMARK_ONLY"]
+        let deadline = ContinuousClock.now + .seconds(20)
+        func runs(_ phase: String) -> Bool { only == nil || only == phase }
+        func again(_ phase: String) -> Bool { only == phase && ContinuousClock.now < deadline }
 
+        if runs("summon") { repeat {
         for index in 0..<12 {
             coordinator.hidePalette(restoreFocus: false)
             coordinator.popToRootNow()
@@ -52,8 +54,11 @@ enum PaletteBenchmark {
                     coordinator.showPalette(mode: .launcher)
                 })
         }
+        } while again("summon") }
+        coordinator.showPalette(mode: .launcher)
 
         let words = ["safari", "settings", "terminal", "2+2*3", "clipboard", "xyz"]
+        if runs("type") { repeat {
         for round in 0..<4 {
             for word in words {
                 palette.query = ""
@@ -69,7 +74,9 @@ enum PaletteBenchmark {
                     await measure("clear", "r\(round) \(word)", core: core) { palette.query = "" })
             }
         }
+        } while again("type") }
 
+        if runs("arrow") { repeat {
         for query in ["", "s"] {
             palette.query = query
             try? await Task.sleep(for: .milliseconds(200))
@@ -78,7 +85,9 @@ enum PaletteBenchmark {
                     await measure("arrow", "q=\(query) \(step)", core: core) { palette.selection += 1 })
             }
         }
+        } while again("arrow") }
 
+        if runs("clipboard") { repeat {
         for index in 0..<6 {
             samples.append(
                 await measure("clipboard", "\(index)", core: core) {
@@ -95,6 +104,7 @@ enum PaletteBenchmark {
                     palette.prepare(mode: .launcher)
                 })
         }
+        } while again("clipboard") }
         coordinator.hidePalette(restoreFocus: false)
         return samples
     }

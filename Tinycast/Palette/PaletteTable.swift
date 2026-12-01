@@ -22,7 +22,7 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
 
     func makeNSView(context: Context) -> NSScrollView {
         let table = PaletteTableView()
-        let column = NSTableColumn(identifier: Coordinator.column)
+        let column = NSTableColumn(identifier: PaletteTableID.column)
         column.resizingMask = .autoresizingMask
         table.addTableColumn(column)
         table.headerView = nil
@@ -63,8 +63,6 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
 
     @MainActor
     final class Coordinator: NSObject, NSTableViewDataSource, NSTableViewDelegate {
-        static let column = NSUserInterfaceItemIdentifier("palette-row")
-        private static let cell = NSUserInterfaceItemIdentifier("palette-cell")
 
         weak var table: NSTableView?
         var core: AppCore?
@@ -168,8 +166,8 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
             _ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row index: Int
         ) -> NSView? {
             let cell =
-                tableView.makeView(withIdentifier: Self.cell, owner: nil) as? PaletteTableCell
-                ?? PaletteTableCell(identifier: Self.cell)
+                tableView.makeView(withIdentifier: PaletteTableID.cell, owner: nil) as? PaletteTableCell
+                ?? PaletteTableCell(identifier: PaletteTableID.cell)
             let item = items[index]
             cell.show(hosted(item, selected: ids[index] == selectedID))
             return cell
@@ -184,6 +182,11 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
             return AnyView(row(item, selected).paletteEnvironment(core))
         }
     }
+}
+
+private enum PaletteTableID {
+    static let column = NSUserInterfaceItemIdentifier("palette-row")
+    static let cell = NSUserInterfaceItemIdentifier("palette-cell")
 }
 
 /// Keeps first responder in the search field: the list is driven by the palette's selection.

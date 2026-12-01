@@ -26,6 +26,7 @@ struct LauncherList: View {
     /// The `Use "…" with` section, always last; nil when nothing is typed.
     var fallbacks: FallbackSection?
     @Environment(RunningAppsMonitor.self) private var runningApps
+    @Environment(AppCore.self) private var core
 
     /// What the fallback section draws and where its rows go, addressed by position.
     struct FallbackSection {
@@ -65,7 +66,7 @@ struct LauncherList: View {
         }
     }
 
-    private enum Row: Identifiable {
+    private enum Row: Identifiable, Equatable {
         case header(String)
         /// Its own case, because only this header carries a gear.
         case fallbackHeader(String)
@@ -159,92 +160,94 @@ struct LauncherList: View {
             if results.isEmpty && favorites.isEmpty && card == nil && files == nil && fallbacks == nil {
                 EmptyResults(text: String(localized: "No apps found"))
             } else {
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        LazyVStack(spacing: 0) {
-                            ForEach(rows) { row in
-                                switch row {
-                                case .header(let title):
-                                    SectionHeader(title: title, isFirst: row.id == rows.first?.id)
-                                case .fallbackHeader(let title):
-                                    SectionHeader(
-                                        title: title, isFirst: row.id == rows.first?.id,
-                                        configure: fallbacks?.onConfigure,
-                                        configureHelp: String(localized: "Configure Fallbacks…"))
-                                case .card(let card):
-                                    LeadCardView(card: card, selected: cardSelected)
-                                        .contentShape(Rectangle())
-                                        .onTapGesture(perform: onActivateCard)
-                                        .onRightClick(perform: onCardActions)
-                                        .padding(.bottom, metrics.spacing.xs)
-                                        .selectionFrame(cardSelected)
-                                case .app(let app):
-                                    AppRow(
-                                        app: app,
-                                        selected: app.id == selectedRowID,
-                                        running: runningApps.isRunning(app),
-                                        slot: nil
-                                    )
-                                    .contentShape(Rectangle())
-                                    .onRowTap(drag: drag(for: app)) { onActivate(app) }
-                                    .onRightClick { onActions(app) }
-                                    .selectionFrame(app.id == selectedRowID)
-                                case .favorite(let favorite, let index):
-                                    favoriteRow(favorite, index: index)
-                                        .contentShape(Rectangle())
-                                        .onRowTap(drag: drag(for: favorite)) { onActivateFavorite(index) }
-                                        .onRightClick { onFavoriteActions(index) }
-                                        .selectionFrame(favorite.id == selectedRowID)
-                                case .file(let result, let index):
-                                    FileSearchRow(
-                                        result: result, selected: row.id == selectedRowID,
-                                        showsLocation: true
-                                    )
-                                    .contentShape(Rectangle())
-                                    .onRowTap(drag: result.rowDrag(dropped: onDropped)) {
-                                        files?.onActivate(index)
-                                    }
-                                    .onRightClick { files?.onActions(index) }
-                                    .selectionFrame(row.id == selectedRowID)
-                                case .fallback(let app, let index):
-                                    AppRow(
-                                        app: app, selected: row.id == selectedRowID, running: false,
-                                        slot: nil
-                                    )
-                                    .contentShape(Rectangle())
-                                    .onTapGesture { fallbacks?.onActivate(index) }
-                                    .onRightClick { fallbacks?.onActions(index) }
-                                    .selectionFrame(row.id == selectedRowID)
-                                }
-                            }
-                        }
-                        .padding(.horizontal, metrics.spacing.md)
-                        .padding(.top, metrics.spacing.xs)
-                        .padding(.bottom, metrics.spacing.md)
-                        .hideNativeScrollers()
-                        .scrollOriginAnchor()
-                    }
-                    .thinScrollbar()
-                    // Snap to the origin on the first row so its header shows too.
-                    .scrollFollowsSelection(
-                        scroll, row: selectedRowID, atOrigin: firstRowSelected, proxy: proxy)
+                PaletteTable(
+                    items: rows.enumerated().map { index, row in
+                        TableItem(row: row, isFirst: index == 0, running: running(row))
+                    },
+                    id: \.row.id, sizing: \.sizing, selectedID: selectedRowID ?? (cardSelected ? card?.rowID : nil),
+                    scroll: scroll, atOrigin: firstRowSelected,
+                    topInset: metrics.spacing.xs, bottomInset: metrics.spacing.md, core: core
+                ) { item, selected in
+                    AnyView(rowView(item, selected: selected).padding(.horizontal, metrics.spacing.md))
                 }
             }
         }
     }
 
+    /// What one table row shows; equal items keep their hosted view untouched.
+    private struct TableItem: Equatable {
+        let row: Row
+        let isFirst: Bool
+        let running: Bool
+
+        /// One height per row shape; a card and a first header can each differ.
+        var sizing: String {
+            switch row {
+            case .header, .fallbackHeader: return isFirst ? "header-first" : "header"
+            case .card(let card): return "card-" + String(describing: card).hashValue.description
+            case .app, .fallback: return "app"
+            case .favorite(.entry, _): return "app"
+            case .favorite(.file, _), .file: return "file"
+            }
+        }
+    }
+
+    private func running(_ row: Row) -> Bool {
+        switch row {
+        case .app(let app), .favorite(.entry(let app), _): return runningApps.isRunning(app)
+        default: return false
+        }
+    }
+
     @ViewBuilder
-    private func favoriteRow(_ favorite: FavoritesStore.Item, index: Int) -> some View {
+    private func rowView(_ item: TableItem, selected: Bool) -> some View {
+        switch item.row {
+        case .header(let title):
+            SectionHeader(title: title, isFirst: item.isFirst)
+        case .fallbackHeader(let title):
+            SectionHeader(
+                title: title, isFirst: item.isFirst,
+                configure: fallbacks?.onConfigure,
+                configureHelp: String(localized: "Configure Fallbacks…"))
+        case .card(let card):
+            LeadCardView(card: card, selected: selected)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: onActivateCard)
+                .onRightClick(perform: onCardActions)
+                .padding(.bottom, metrics.spacing.xs)
+        case .app(let app):
+            AppRow(app: app, selected: selected, running: item.running, slot: nil)
+                .contentShape(Rectangle())
+                .onRowTap(drag: drag(for: app)) { onActivate(app) }
+                .onRightClick { onActions(app) }
+        case .favorite(let favorite, let index):
+            favoriteRow(favorite, index: index, selected: selected, running: item.running)
+                .contentShape(Rectangle())
+                .onRowTap(drag: drag(for: favorite)) { onActivateFavorite(index) }
+                .onRightClick { onFavoriteActions(index) }
+        case .file(let result, let index):
+            FileSearchRow(result: result, selected: selected, showsLocation: true)
+                .contentShape(Rectangle())
+                .onRowTap(drag: result.rowDrag(dropped: onDropped)) { files?.onActivate(index) }
+                .onRightClick { files?.onActions(index) }
+        case .fallback(let app, let index):
+            AppRow(app: app, selected: selected, running: false, slot: nil)
+                .contentShape(Rectangle())
+                .onTapGesture { fallbacks?.onActivate(index) }
+                .onRightClick { fallbacks?.onActions(index) }
+        }
+    }
+
+    @ViewBuilder
+    private func favoriteRow(
+        _ favorite: FavoritesStore.Item, index: Int, selected: Bool, running: Bool
+    ) -> some View {
         let slot = FavoriteSlots.digit(at: index)
         switch favorite {
         case .entry(let entry):
-            AppRow(
-                app: entry, selected: favorite.id == selectedRowID,
-                running: runningApps.isRunning(entry), slot: slot)
+            AppRow(app: entry, selected: selected, running: running, slot: slot)
         case .file(let file):
-            FileSearchRow(
-                result: file, selected: favorite.id == selectedRowID,
-                showsLocation: true, slot: slot)
+            FileSearchRow(result: file, selected: selected, showsLocation: true, slot: slot)
         }
     }
 
