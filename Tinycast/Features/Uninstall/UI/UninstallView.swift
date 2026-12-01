@@ -50,7 +50,6 @@ struct UninstallList: View {
                 .hideNativeScrollers()
                 .scrollOriginAnchor()
             }
-            .edgeDissolve()
             .thinScrollbar()
             // On the first row, snap to the origin so the summary header shows too.
             .scrollFollowsSelection(
@@ -114,7 +113,8 @@ private struct UninstallRow: View {
         }
         .opacity(candidate.isLocked ? 0.55 : 1)
         .padding(.horizontal, metrics.spacing.md)
-        .padding(.vertical, metrics.spacing.sm)
+        .padding(.vertical, metrics.spacing.xxs)
+        .frame(minHeight: metrics.size.rowHeight)
         .background(
             RoundedRectangle(cornerRadius: metrics.radius.row, style: .continuous)
                 .fill(fill)

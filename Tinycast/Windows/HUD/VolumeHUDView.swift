@@ -37,7 +37,7 @@ struct VolumeHUDView: View {
         .padding(.horizontal, Theme.Spacing.xl)
         .frame(width: Theme.Size.hudWidth, height: Theme.Size.hudHeight)
         .background(Theme.Colors.panelScrim)
-        .background(GlassEffectView())
+        .background(BackdropView())
         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.dialog, style: .continuous))
         .panelEntrance()
         // A repeat command slides the bar to its new value instead of cutting to it.

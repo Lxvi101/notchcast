@@ -12,7 +12,7 @@ struct NotesView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.Colors.panelScrim)
-        .background(GlassEffectView())
+        .background(BackdropView())
         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.panel, style: .continuous))
         // The band above is the title bar; AppKit must not inset the content a second time.
         .ignoresSafeArea()
@@ -102,7 +102,7 @@ struct NotesView: View {
                 .font(Theme.Typography.bar)
                 .padding(.horizontal, Theme.Spacing.xl)
                 .frame(height: Theme.Size.barButtonHeight)
-                .frosted(in: Capsule())
+                .flatControl(in: Capsule())
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -185,7 +185,7 @@ private struct NoteTitlebarActions: View {
                 String(localized: "Open Notes Folder  ⌘O"), notes.openNotesFolder)
         }
         .padding(Theme.Spacing.xs)
-        .frosted(in: Capsule())
+        .flatControl(in: Capsule())
         .padding(.trailing, Theme.Spacing.md)
     }
 

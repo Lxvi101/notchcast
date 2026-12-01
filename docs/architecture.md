@@ -180,7 +180,7 @@ or lifecycle wiring in the core.
   actor, and the presenter refuses a second dialog while one is up; that, not a flag, is what stops a
   held hotkey stacking dialogs.
 - **Support**: a titled `AppWindowController` window owned by `SupportCoordinator`, sized to the
-  height its content measured. Every route into it (the palette's menu circle, Settings → About, the
+  height its content measured. Every route into it (the palette's action-bar context button, Settings → About, the
   menu bar, the launcher, and the 30-day reminder) lands on `showSupport()`, which is what moves the
   reminder's anchor. See [features/support.md](features/support.md).
 - **The camera surfaces**: a borderless, non-activating `CameraPanel` at `.floating`, in two
@@ -330,7 +330,7 @@ Tinycast/
   App/              @main, AppDelegate, AppCore (the composition root), ProcessRole, SettingsApp,
                     SharedStateMirror
   DesignSystem/     Theme (the token source), KeyCapChip, Tooltip, SymbolImage,
-                    GlassEffectView, PopoverMenu, SettingsComponents, Scrolling/, Interaction/
+                    BackdropView, Hairline, PopoverMenu, SettingsComponents, Scrolling/, Interaction/
   Platform/         system shims: Permissions, LaunchAtLogin, InputSourceSwitcher, ScreenTarget,
                     AppDisplayName,
                     NotificationToken, AppPaths, Signposts, HealthTicker, Memo, ActivationPolicy,

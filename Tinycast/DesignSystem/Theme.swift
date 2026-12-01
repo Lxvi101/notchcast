@@ -2,13 +2,6 @@ import SwiftUI
 
 /// Central design tokens; every dark colour is the literal the forced-dark build shipped.
 enum Theme {
-    /// macOS 26 glass casts its own shadow; on 27 bare glass has none and needs the window's.
-    static var glassCastsShadow: Bool {
-        if #available(macOS 27, *) { return false }
-        if #available(macOS 26, *) { return true }
-        return false
-    }
-
     enum Spacing {
         static let xxs: CGFloat = 2
         static let dictationWaveGap: CGFloat = 3
@@ -37,31 +30,31 @@ enum Theme {
     }
 
     enum Radius {
-        static let panel: CGFloat = 26
-        static let row: CGFloat = 10
-        static let formField: CGFloat = 10
-        /// Emoji tiles are roomier than list rows, so their corners take one larger step.
-        static let emojiCell: CGFloat = 12
+        static let panel: CGFloat = 12
+        static let row: CGFloat = 8
+        static let formField: CGFloat = 6
+        static let emojiCell: CGFloat = 8
         static let menu: CGFloat = 6
-        static let menuRow: CGFloat = 10
-        /// A header pop-up button; the footer's action pills stay capsules.
-        static let barControl: CGFloat = 8
-        static let menuPanel: CGFloat = 16
+        /// A step under `menuPanel`, so a highlighted row nests inside the menu's corner.
+        static let menuRow: CGFloat = 6
+        /// Every bar control: header pop-ups, the action bar's buttons and the compact shortcuts.
+        static let barControl: CGFloat = 6
+        static let menuPanel: CGFloat = 12
         static let dialogSymbol: CGFloat = 16
-        /// The dialog and HUD surface, so a dialog reads as a sibling of the palette.
-        static let dialog: CGFloat = 20
+        /// The dialog and HUD surface, the palette's own corner so the two read as one family.
+        static let dialog: CGFloat = 12
         static let thumbnail: CGFloat = 6
         /// A shape small enough that `thumbnail` would round it into a circle.
         static let glyph: CGFloat = 2
         /// A pill holding a square thumbnail; a full capsule fights the thumbnail's own corners.
-        static let attachmentChip: CGFloat = 8
-        static let card: CGFloat = 10
-        static let codeBlock: CGFloat = 14
+        static let attachmentChip: CGFloat = 6
+        static let card: CGFloat = 8
+        static let codeBlock: CGFloat = 8
         /// A window-to-be in the room preview, rounded like a real window rather than a row.
         static let roomCard: CGFloat = 16
-        static let keyCap: CGFloat = 6
+        static let keyCap: CGFloat = 4
         static let recorderKeyCap: CGFloat = 4
-        static let tooltip: CGFloat = 8
+        static let tooltip: CGFloat = 6
     }
 
     enum Blur {
@@ -91,21 +84,21 @@ enum Theme {
         static let noteTitlebar: CGFloat = 52
         /// Symmetric, so the title stays centred on the window while clearing lights and capsule.
         static let noteTitleInset: CGFloat = 120
-        /// Nine points crowds the palette's 26-point corner, so Notes seats its lights further in.
+        /// Seats the traffic lights clear of the title bar's capsule controls.
         static let noteTrafficLightInset: CGFloat = 20
         /// Fraction of visible height above the palette's top edge; it grows downward.
         static let paletteTopMarginFraction: CGFloat = 0.18
-        /// The search row; padded alike above and below, it is the compact bar's whole height.
+        /// The search row; padded alike above and below, so the header is the compact bar's height.
         static let headerHeight: CGFloat = 36
         /// Fixed slot for the header glyph, so the field starts at one x in every mode.
         static let headerIconSlot: CGFloat = 22
         /// The narrowest a strip squeezes the search field to: the caret and a few characters.
         static let searchFieldMinWidth: CGFloat = 60
-        /// Room above the search row, constant so typing never shifts the bar.
+        /// Room above and below the search row, constant so typing never shifts the bar.
         static let headerPadding: CGFloat = 10
         static let compactHeight: CGFloat = headerHeight + headerPadding * 2
-        /// Native glass contours and interaction effects draw outside their layout bounds.
-        static let paletteGlassOutset: CGFloat = 4
+        /// The compact window's margin around what it draws; flat chrome draws nothing past its frame.
+        static let paletteGlassOutset: CGFloat = 0
         /// How close a dragged palette must be to the invisible vertical centre line.
         static let paletteSnapDistance: CGFloat = 8
         /// A restored position needs this much bar on a display to still be grabbable.
@@ -116,12 +109,16 @@ enum Theme {
         static let dropGuideCombinedFlashTolerance: CGFloat = 6
         static let dropGuideFadeThreshold: CGFloat = 36
         static let dropGuideFadeDistance: CGFloat = 180
-        static let bottomBarHeight: CGFloat = 52
+        static let bottomBarHeight: CGFloat = 40
         /// The unit a form's text area counts its minimum height in, so it scales with the interface.
         static let textAreaUnit: CGFloat = 44
         static let barButtonHeight: CGFloat = 28
         static let rowIcon: CGFloat = 24
-        static let resultRowIcon: CGFloat = 26
+        static let resultRowIcon: CGFloat = 22
+        /// Every palette list row; the icon slot and title centre inside it.
+        static let rowHeight: CGFloat = 40
+        /// The action bar's context glyph, beside text at the bar's own size.
+        static let contextIcon: CGFloat = 16
         static let colorDot: CGFloat = 8
         static let calendarBarWidth: CGFloat = 3
         static let calendarBarHeight: CGFloat = 18
@@ -350,29 +347,6 @@ enum Theme {
         static let glide = Animation.timingCurve(0.2, 0, 0, 1, duration: Theme.Duration.roomGlide)
     }
 
-    enum CompactBarMotion {
-        /// Under the 10pt gap, so resting buttons stand apart and only moving ones fuse.
-        static let blend: CGFloat = 8
-        /// Parked inside the capsule's end this small, so each button pinches out of it.
-        static let parkedScale: CGFloat = 0.36
-        /// One button after another, beaded off the capsule.
-        static let stagger: TimeInterval = 0.055
-        /// A summon lands first; the buttons extrude once the window has arrived.
-        static let revealDelay: TimeInterval = 0.12
-        /// The glyph surfaces once its glass has formed, and blurs in rather than popping.
-        static let glyphDelay: TimeInterval = 0.24
-        static let glyphFade: TimeInterval = 0.16
-        static let glyphBlur: CGFloat = 4
-        /// Both springs rest within this, so the window's shadow is recut from the settled shapes.
-        static let settle: TimeInterval = 0.9
-        /// Past the window's own close animation, so parking the buttons is never seen.
-        static let parkAfterHide: TimeInterval = 0.3
-        /// The capsule undershoots as it shortens, then settles.
-        static let capsule = Animation.spring(response: 0.44, dampingFraction: 0.62)
-        /// The buttons barely overshoot: the last rests on the window's edge, which would clip it.
-        static let button = Animation.spring(response: 0.44, dampingFraction: 0.86)
-    }
-
     enum MenuMotion {
         /// Starts promptly and eases gently into the chevron's final direction.
         static let chevronAnimation = Animation.timingCurve(
@@ -385,12 +359,12 @@ enum Theme {
 
     enum Typography {
         /// One size, two frameworks: `TextTrailingDragHandle` measures what the field renders.
-        static let searchFieldSize: CGFloat = 20
+        static let searchFieldSize: CGFloat = 18
         static let searchField = Font.system(size: searchFieldSize, weight: .regular)
         /// `NSFont` is not `Sendable`, hence the isolation; every reader is a view anyway.
         @MainActor static let searchFieldNSFont = NSFont.systemFont(
             ofSize: searchFieldSize, weight: .regular)
-        static let headerIconSize: CGFloat = 18
+        static let headerIconSize: CGFloat = 16
         static let headerIcon = Font.system(size: headerIconSize, weight: .medium)
         static let rowTitle = Font.body
         static let rowTrailing = Font.callout
@@ -610,7 +584,14 @@ enum Theme {
             adaptive(dark: .srgbInk(1, alpha: dark), light: .srgbInk(0, alpha: light))
         }
 
-        static let panelScrim = adaptive(dark: .srgbInk(0, alpha: 0.40), light: .srgbInk(1, alpha: 0.55))
+        /// Near-opaque over the window's one backdrop blur, so the desktop only tints it.
+        static let panelScrim = adaptive(
+            dark: .srgbInk(0.11, alpha: 0.90), light: .srgbInk(0.965, alpha: 0.90))
+        /// The window's own edge: a hairline that holds the shape over any desktop.
+        static let panelBorder = ramp(dark: 0.12, light: 0.12)
+        /// A surface that is its own window (menu, dialog, popover): opaque enough to need no blur.
+        static let floatingSurface = adaptive(
+            dark: .srgbInk(0.15, alpha: 0.98), light: .srgbInk(0.99, alpha: 0.98))
         static let dialogDimming = adaptive(
             dark: .srgbInk(0, alpha: 0.34), light: .srgbInk(0, alpha: 0.34))
         /// Find's marks, the Mac's own yellow: every match faint, the current one solid.
@@ -641,10 +622,6 @@ enum Theme {
         static let controlHover = ramp(dark: 0.16, light: 0.14)
         /// A held control is stronger than hover, so mouse-down always reads.
         static let controlPressed = ramp(dark: 0.24, light: 0.20)
-        static let compactShortcutSelectionTint = adaptive(
-            dark: .srgbInk(0.55, alpha: 1), light: .srgbInk(0, alpha: 0.40))
-        static let compactShortcutSelectedInk = adaptive(
-            dark: .srgbInk(1, alpha: 1), light: .srgbInk(1, alpha: 1))
         /// Control borders: outlined kbd chips.
         static let border = ramp(dark: 0.20, light: 0.18)
         /// Alpha 1, so a call site can dim it with `.opacity` and land on the value it replaced.
@@ -805,22 +782,20 @@ enum Theme {
 }
 
 extension View {
-    func frosted(in shape: some Shape) -> some View {
-        glassSurface(in: shape, interactive: true)
+    /// A control inside a window: a flat fill and hairline, never a backdrop of its own.
+    func flatControl(in shape: some Shape) -> some View {
+        background {
+            shape.fill(Theme.Colors.controlSurface)
+                .overlay { shape.stroke(Theme.Colors.separator, lineWidth: Theme.Size.hairline) }
+        }
     }
 
-    @ViewBuilder
-    func glassSurface(
-        in shape: some Shape, tint: Color? = nil, interactive: Bool = false
-    ) -> some View {
-        if #available(macOS 26, *) {
-            glassEffect(.regular.tint(tint).interactive(interactive), in: shape)
-        } else {
-            background {
-                shape.fill(.regularMaterial)
-                    .overlay { shape.fill(tint ?? .clear) }
-                    .overlay { shape.stroke(Theme.Colors.border.opacity(0.6), lineWidth: 0.5) }
-            }
+    /// A surface that is its own window; `tint` washes it, as a state colour would.
+    func floatingSurface(in shape: some Shape, tint: Color? = nil) -> some View {
+        background {
+            shape.fill(Theme.Colors.floatingSurface)
+                .overlay { shape.fill(tint ?? .clear) }
+                .overlay { shape.stroke(Theme.Colors.panelBorder, lineWidth: Theme.Size.hairline) }
         }
     }
 }

@@ -70,7 +70,7 @@ private struct DictationPanelView: View {
             }
         }
         .frame(width: Theme.Size.dictationPanel.width, height: Theme.Size.dictationPanel.height)
-        .glassSurface(in: Capsule())
+        .floatingSurface(in: Capsule())
     }
 }
 

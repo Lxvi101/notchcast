@@ -224,7 +224,6 @@ struct LauncherList: View {
                         .hideNativeScrollers()
                         .scrollOriginAnchor()
                     }
-                    .edgeDissolve()
                     .thinScrollbar()
                     // Snap to the origin on the first row so its header shows too.
                     .scrollFollowsSelection(
@@ -363,12 +362,13 @@ private struct AppRow: View {
                 } else {
                     Text(app.kindLabel)
                         .font(metrics.typography.rowTrailing)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.Colors.textTertiary)
                 }
             }
         }
         .padding(.horizontal, metrics.spacing.md)
-        .padding(.vertical, metrics.spacing.sm)
+        .padding(.vertical, metrics.spacing.xxs)
+        .frame(minHeight: metrics.size.rowHeight)
         .background(
             RoundedRectangle(cornerRadius: metrics.radius.row, style: .continuous)
                 .fill(fill)

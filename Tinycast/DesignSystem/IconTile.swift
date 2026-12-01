@@ -9,24 +9,18 @@ struct IconTile: View {
 
     var body: some View {
         let paint = Paint(tint, IconCache.style.tileTheme, onDarkSurface: colorScheme == .dark)
-        GeometryReader { proxy in
-            let side = min(proxy.size.width, proxy.size.height) * extent
-            let shape = RoundedRectangle(
-                cornerRadius: side * IconCache.appIconCornerRatio, style: .continuous)
-            glyph
-                .resizable()
-                .scaledToFit()
-                .fontWeight(.semibold)
-                .fontDesign(.rounded)
-                .foregroundStyle(paint.ink)
-                .frame(width: side * Theme.IconTile.glyphRatio, height: side * Theme.IconTile.glyphRatio)
-                .frame(width: side, height: side)
-                .background(paint.ground, in: shape)
-                .overlay {
-                    shape.strokeBorder(
-                        Theme.IconTile.edgeLight, lineWidth: side * Theme.IconTile.edgeLightRatio)
-                }
-                .frame(width: proxy.size.width, height: proxy.size.height)
+        // Sized by layout, not measured: a `GeometryReader` per row costs a pass per tile.
+        CenteredSquare(ratio: extent) {
+            CenteredSquare(ratio: Theme.IconTile.glyphRatio) {
+                glyph
+                    .resizable()
+                    .scaledToFit()
+                    .fontWeight(.semibold)
+                    .fontDesign(.rounded)
+                    .foregroundStyle(paint.ink)
+            }
+            .background(paint.ground, in: TileShape())
+            .overlay { TileEdge().fill(Theme.IconTile.edgeLight, style: FillStyle(eoFill: true)) }
         }
         // Pin the symbol variant independently of the tile's paint.
         .environment(\.colorScheme, .light)
@@ -53,5 +47,48 @@ struct IconTile: View {
             case (.tinted, true): (ground, ink) = (tile.darkGround, tile.tinted(theme.tint, isDark: true))
             }
         }
+    }
+}
+
+/// Offers its content a centred square, `ratio` of the largest square that fits.
+private struct CenteredSquare: Layout {
+    let ratio: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        proposal.replacingUnspecifiedDimensions()
+    }
+
+    func placeSubviews(
+        in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()
+    ) {
+        let side = min(bounds.width, bounds.height) * ratio
+        for subview in subviews {
+            subview.place(
+                at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center,
+                proposal: ProposedViewSize(width: side, height: side))
+        }
+    }
+}
+
+/// The app icon's outline at whatever square it is given.
+private struct TileShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let side = min(rect.width, rect.height)
+        return RoundedRectangle(cornerRadius: side * IconCache.appIconCornerRatio, style: .continuous)
+            .path(in: rect)
+    }
+}
+
+/// The tile's top edge light: a ring as thick as `edgeLightRatio` of the side.
+private struct TileEdge: Shape {
+    func path(in rect: CGRect) -> Path {
+        let side = min(rect.width, rect.height)
+        let width = side * Theme.IconTile.edgeLightRatio
+        let radius = side * IconCache.appIconCornerRatio
+        var path = RoundedRectangle(cornerRadius: radius, style: .continuous).path(in: rect)
+        path.addPath(
+            RoundedRectangle(cornerRadius: max(radius - width, 0), style: .continuous)
+                .path(in: rect.insetBy(dx: width, dy: width)))
+        return path
     }
 }

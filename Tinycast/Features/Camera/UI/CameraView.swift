@@ -13,7 +13,7 @@ struct CameraView: View {
         }
         .frame(width: Theme.Size.cameraStage.width)
         .background(Theme.Colors.panelScrim)
-        .background(GlassEffectView())
+        .background(BackdropView())
         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.dialog, style: .continuous))
     }
 

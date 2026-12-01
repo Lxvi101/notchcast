@@ -22,7 +22,6 @@ struct SnippetEditorView: View {
             .padding(.vertical, metrics.spacing.md)
         }
         .scrollClipDisabled()
-        .edgeDissolve()
         .disabled(editor.isSaving)
         .focusEffectDisabled()
         .task(id: palette.focusToken) {

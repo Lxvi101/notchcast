@@ -158,7 +158,7 @@ already-running server does not re-read `.compile`.
 ```
 
 [SwiftLint](https://github.com/realm/SwiftLint) is the only code-quality tool here. `.swiftlint.yml` at
-the repo root excludes the generated files and the two off-limits files in `DesignSystem/Scrolling/`.
+the repo root excludes the generated files and the off-limits `DesignSystem/Scrolling/ThinScrollbar.swift`.
 The comment policy in [standards.md](standards.md#comments) is deliberately not among its rules.
 
 `lint.sh` also runs `check-localizations.js`, which fails on a string missing from any language, a
@@ -193,7 +193,7 @@ Every `*.generated.swift` file is excluded: formatting one is hand-editing it, a
 `node Scripts/gen-emoji.js` would revert it. swift-format also refuses any file that does not parse, so
 a failure from either command is a syntax error rather than a tooling problem, and it is why ⌘S looks
 like it does nothing while a file is mid-edit with unbalanced braces.
-The two protected scrolling primitives, `EdgeDissolve.swift` and `ThinScrollbar.swift`, are also excluded.
+The protected scrolling primitive, `ThinScrollbar.swift`, is also excluded.
 
 **Think twice before leaning on this.** A formatter was rejected here on measured evidence, and that
 stands: running it over the tree touched 68 files, and 67 of those changed more than whitespace.
