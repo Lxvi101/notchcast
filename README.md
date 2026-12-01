@@ -1,41 +1,38 @@
-# Tinycast for macOS Sequoia
+# Notchcast
 
-This fork modifies [Tinycast 0.17.0](https://github.com/abue-ammar/tinycast/releases/tag/v0.17.0)
-to run on macOS 15 Sequoia. The backport was first published on November 27, 2026.
+Notchcast is the launcher that ships with [XNotch](https://github.com/Lxvi101/XNotch): a fast,
+native macOS launcher with clipboard history, an inline calculator, snippets, quicklinks, window
+management, an emoji picker, AI commands, and support for Raycast extensions.
 
-Tinycast is a native SwiftUI and AppKit launcher with clipboard history, an inline
-calculator, window management, and support for Raycast extensions.
+It runs on macOS 15 Sequoia and later, on Apple silicon.
 
-## Build and run
+## Install
 
-The commands below were tested on an Apple silicon Mac with macOS 15.8.1 and Xcode 26.3.
-They build the app from source using the Xcode project included in this repository.
+Install it from XNotch: open XNotch's Settings, enable the **Notchcast** extension, and choose
+**Install**. XNotch keeps Notchcast up to date; Notchcast never updates itself.
+
+## Build from source
 
 ```sh
-git clone https://github.com/Lxvi101/tinycast-sequoia.git
-cd tinycast-sequoia
-xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Debug \
-  -destination 'platform=macOS,arch=arm64' -derivedDataPath build/Sequoia \
-  CODE_SIGN_IDENTITY=- build
-open "build/Sequoia/Build/Products/Debug/Tinycast Sequoia.app"
+git clone https://github.com/Lxvi101/notchcast.git
+cd notchcast
+xcodegen generate
+xcodebuild -project Notchcast.xcodeproj -scheme Notchcast -configuration Release \
+  -destination 'platform=macOS,arch=arm64' -derivedDataPath build/Release \
+  CODE_SIGN_IDENTITY=- -jobs 4 build
+open build/Release/Build/Products/Release/Notchcast.app
 ```
 
-You can move the built app to your Applications folder. On first launch, finish onboarding
-and use the Tinycast menu bar icon to open the launcher. See the
-[development guide](docs/development.md) for build settings and code signing.
+See the [development guide](docs/development.md) for signing and tests.
 
-## Sequoia compatibility
+## Performance
 
-- A flat, Raycast-style surface with one window blur, on every supported macOS.
-- The app and its helpers target macOS 15. The launcher, calculator, and Settings were verified on
-  macOS 15.8.1. This fork has been tested on Apple silicon.
-- Apple's on-device language model and Tinycast's Translate action require macOS 26.
-- This build has its own preferences and does not receive upstream automatic updates. iCloud Sync
-  requires the upstream CloudKit signing configuration.
+Set `NOTCHCAST_PALETTE_BENCHMARK=/tmp/out.json` when
+launching the app to time summoning, typing, arrow keys and Clipboard History on the real palette.
+Add `NOTCHCAST_BENCHMARK_ONLY=type` (or `summon`, `arrow`, `clipboard`) to loop one scenario
+for profiling with `sample`.
 
-## Upstream and license
+## License
 
-Tinycast is developed by [Abue Ammar and contributors](https://github.com/abue-ammar/tinycast).
-Visit [tinycast.dev](https://tinycast.dev/) for the original project and its macOS 26 releases.
-
-Tinycast is licensed under the [AGPL-3.0 license](LICENSE). See [NOTICE.md](NOTICE.md) for notices.
+Notchcast is a modified version of Tinycast by Abue Ammar, and like it is licensed under the
+[AGPL-3.0](LICENSE). See [NOTICE.md](NOTICE.md).

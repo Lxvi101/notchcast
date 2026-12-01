@@ -1,11 +1,11 @@
 included:
-  - Tinycast
+  - Notchcast
   - Tests
 
 excluded:
-  - Tinycast/DesignSystem/Scrolling/ThinScrollbar.swift
-  - Tinycast/Features/Emoji/Model/EmojiData.generated.swift
-  - Tinycast/Features/Calculator/Model/CurrencyData.generated.swift
+  - Notchcast/DesignSystem/Scrolling/ThinScrollbar.swift
+  - Notchcast/Features/Emoji/Model/EmojiData.generated.swift
+  - Notchcast/Features/Calculator/Model/CurrencyData.generated.swift
 
 disabled_rules:
   - todo                                      # tracked in issues, not by the linter

@@ -25,10 +25,10 @@ struct AppleIntelligenceTests {
         } else {
             await newerSystemIsRequired()
         }
-        if ProcessInfo.processInfo.environment["TINYCAST_TEST_APPLE_INTELLIGENCE"] == "1" {
+        if ProcessInfo.processInfo.environment["NOTCHCAST_TEST_APPLE_INTELLIGENCE"] == "1" {
             await onDeviceModelAnswers()
         } else {
-            print("skip  on-device stream — set TINYCAST_TEST_APPLE_INTELLIGENCE=1 to run")
+            print("skip  on-device stream — set NOTCHCAST_TEST_APPLE_INTELLIGENCE=1 to run")
         }
 
         print("\(passes) passed, \(failures) failed")

@@ -210,7 +210,7 @@ struct SettingsFileTests {
     private static func testRepository() async throws {
         let folder = scratchFolder()
         defer { try? FileManager.default.removeItem(at: folder) }
-        let url = folder.appending(path: "tinycast/settings.json")
+        let url = folder.appending(path: "notchcast/settings.json")
 
         let first = Fixture()
         first.seconds = 15
@@ -335,7 +335,7 @@ struct SettingsFileTests {
     // MARK: - Paths
 
     private static func testContentFolders() throws {
-        let bundleID = "com.tinycast.settings-file-test.\(UUID().uuidString)"
+        let bundleID = "com.notchcast.settings-file-test.\(UUID().uuidString)"
         let standard = AppPaths.applicationSupport(bundleID: bundleID)
         defer { try? FileManager.default.removeItem(at: standard) }
         let home = FileManager.default.homeDirectoryForCurrentUser.standardizedFileURL.path
@@ -375,8 +375,8 @@ struct SettingsFileTests {
 
     private static func testPaths() {
         let expected = [
-            ("com.abueammar.tinycast", "tinycast"), ("com.abueammar.tinycast.dev", "tinycast-dev"),
-            ("com.abueammar.tinycast.beta", "tinycast-beta"), ("org.example.cast", "org.example.cast")
+            ("dev.levi.XNotch.Notchcast", "notchcast"), ("dev.levi.XNotch.Notchcast.dev", "notchcast-dev"),
+            ("dev.levi.XNotch.Notchcast.beta", "notchcast-beta"), ("org.example.cast", "org.example.cast")
         ]
         for (bundleID, folder) in expected {
             check(
@@ -390,7 +390,7 @@ struct SettingsFileTests {
 
     private static func scratchFolder() -> URL {
         FileManager.default.temporaryDirectory.appending(
-            path: "tinycast-settings-file-test-\(UUID().uuidString)", directoryHint: .isDirectory)
+            path: "notchcast-settings-file-test-\(UUID().uuidString)", directoryHint: .isDirectory)
     }
 
     private static func write(_ text: String, to url: URL) throws {

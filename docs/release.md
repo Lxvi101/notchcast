@@ -6,11 +6,11 @@ the signing identity itself is in [signing.md](signing.md).
 ## Packaging a DMG locally
 
 ```sh
-./Scripts/build-dmg.sh            # -> build/Tinycast-<version>.dmg (version from project.yml)
-./Scripts/build-dmg.sh 0.5.7      # -> build/Tinycast-0.5.7.dmg
+./Scripts/build-dmg.sh            # -> build/Notchcast-<version>.dmg (version from project.yml)
+./Scripts/build-dmg.sh 0.5.7      # -> build/Notchcast-0.5.7.dmg
 ```
 
-It builds a Release `Tinycast.app` signed with `Tinycast Self-Signed` and packs it with
+It builds a Release `Notchcast.app` signed with `Notchcast Self-Signed` and packs it with
 `Scripts/make-dmg.sh`, which CI uses too. Official per-channel releases are built by CI, below.
 
 The DMG opens as a styled install window: the Applications folder on the left, the app on the right
@@ -25,17 +25,17 @@ on the staging folder.
 
 CI releases are signed with the team's Developer ID, notarized and stapled, so a downloaded DMG
 opens without a Gatekeeper warning. Local builds, `build-dmg.sh` included, keep signing with
-`Tinycast Self-Signed` and are never notarized. Full details in [signing.md](signing.md).
+`Notchcast Self-Signed` and are never notarized. Full details in [signing.md](signing.md).
 
 ## How the in-app updater consumes a release
 
-Every release publishes three assets from one build: `Tinycast-<version>.dmg`, which people download
-by hand and which the cask installs, `Tinycast-<version>.zip`, which the in-app updater installs, and
-`Tinycast-<version>.zip.sig`, the zip's signature by the release key. The zip is produced with
+Every release publishes three assets from one build: `Notchcast-<version>.dmg`, which people download
+by hand and which the cask installs, `Notchcast-<version>.zip`, which the in-app updater installs, and
+`Notchcast-<version>.zip.sig`, the zip's signature by the release key. The zip is produced with
 `ditto -c -k --keepParent --sequesterRsrc`, the only zip that leaves the code signature verifiable,
 which matters because the updater refuses any bundle it cannot prove is ours.
 
-A stable release publishes two more from the `universal` job, `Tinycast-Universal-<version>.dmg` and
+A stable release publishes two more from the `universal` job, `Notchcast-Universal-<version>.dmg` and
 `.zip`, built from the same commit at the same version and bundle id but with both slices. They are
 uploaded _after_ the thin pair, which keeps the thin zip first in the asset list so builds predating
 architecture-aware selection keep choosing it.
@@ -50,7 +50,7 @@ Three things a release must keep true, or the updater skips it:
 
 **Every cask declares `auto_updates true`.** That is Homebrew's flag for an app that manages its own
 version, and it is what keeps `brew update && brew upgrade` from fighting an app that updated itself:
-brew never reports Tinycast outdated, never re-downloads it, and never rolls a self-updated copy back.
+brew never reports Notchcast outdated, never re-downloads it, and never rolls a self-updated copy back.
 Removing that line would reintroduce exactly those three problems. See
 [features/updates.md](features/updates.md).
 
@@ -64,8 +64,8 @@ There is no CI workflow and no automated reviewer, so the whole bar in
 `.github/workflows/release.yml` builds and publishes a DMG from GitHub Actions, no local machine
 needed. Run it from the **Actions** tab (`Release` → **Run workflow**) and pick:
 
-- **channel**: `beta` or `stable`. Each builds a distinct app (`Tinycast Beta.app` / `Tinycast.app`)
-  with its own bundle id, alongside the local `Tinycast Dev.app`. Beta gets an auto-incrementing
+- **channel**: `beta` or `stable`. Each builds a distinct app (`Notchcast Beta.app` / `Notchcast.app`)
+  with its own bundle id, alongside the local `Notchcast Dev.app`. Beta gets an auto-incrementing
   `-beta.N` suffix (`N` = the Actions run number) so re-running never collides; stable ships the
   version as-is.
 - **version**: base semver, e.g. `0.2.0`.
@@ -77,14 +77,14 @@ so the checkout fetches every commit without blobs.
 It builds on an `xcode-27` runner with the newest released Xcode 27 and publishes a GitHub Release
 tagged `v<full-version>` with a versioned DMG and zip asset, marked prerelease for beta. On success
 it also announces the release on Discord. A stable run also dispatches the Website workflow, because
-the site reads the latest version and the [changelog](https://tinycast.dev/changelog/) from GitHub at
+the site reads the latest version and the [changelog](https://github.com/Lxvi101/notchcast/changelog/) from GitHub at
 build time.
 
 A stable run then fans out to a second job, `universal`, which rebuilds the same commit with
-`ARCHS="arm64 x86_64"` and attaches `Tinycast-Universal-<version>.dmg` / `.zip` to the release the
-first job created, then bumps `tinycast-universal`. macOS 26 is the last release that boots on Intel,
+`ARCHS="arm64 x86_64"` and attaches `Notchcast-Universal-<version>.dmg` / `.zip` to the release the
+first job created, then bumps `notchcast-universal`. macOS 26 is the last release that boots on Intel,
 and those Macs need both slices. Both jobs pin `ARCHS` explicitly and assert the slices on _every_
-shipping binary (the app, `ClipboardTextHelper`, `FileIndexHelper` and `Tinycast Dictation`):
+shipping binary (the app, `ClipboardTextHelper`, `FileIndexHelper` and `Notchcast Dictation`):
 trusting `ARCHS_STANDARD` is what shipped a thin arm64 build to Intel users once already, and it
 also keeps the Apple silicon download from silently gaining a slice it never needs. A thin helper
 inside a universal app is the quiet form of the same bug: the app boots on Intel and only clipboard
@@ -107,7 +107,7 @@ two steps before the release: `./Scripts/deploy-cloudkit-schema.sh iCloud.<bundl
 into Development, then **Deploy Schema Changes** in the CloudKit Console takes it to Production
 ([icloud-sync.md](features/icloud-sync.md#cloudkit)).
 
-Channel builds override `TINYCAST_BUNDLE_IDENTIFIER`, not the target-wide `PRODUCT_BUNDLE_IDENTIFIER`.
+Channel builds override `NOTCHCAST_BUNDLE_IDENTIFIER`, not the target-wide `PRODUCT_BUNDLE_IDENTIFIER`.
 The Dictation helper derives its own identifier with a `.dictation` suffix; signature verification
 checks that its bundle and signing identifiers agree and remain distinct from the main app.
 
@@ -130,7 +130,7 @@ Two details the script exists for:
 - **The previous tag is picked per channel.** Beta and stable tags interleave on `main` (the same
   commit can carry both), so "the previous release" is only ever right within one channel. A stable
   release therefore spans every beta since the last stable.
-- **The body is split by `<!-- tinycast:install -->`.** Everything above it is the changelog;
+- **The body is split by `<!-- notchcast:install -->`.** Everything above it is the changelog;
   everything below is the install text, which only a download page needs. The website's changelog
   cuts at that marker in `website/src/lib/changelog.ts`. Full PR URLs are shortened to `#304`, which
   still autolinks on the web.
@@ -140,13 +140,13 @@ pings `@everyone`.
 
 ### Homebrew casks
 
-`tinycast` and `tinycast@beta` are in [homebrew/cask](https://github.com/Homebrew/homebrew-cask),
+`notchcast` and `notchcast@beta` are in [homebrew/cask](https://github.com/Homebrew/homebrew-cask),
 where Homebrew's autobump bot bumps each one after a release.
 
-`tinycast-universal` is the only cask left in the
-[`homebrew-tinycast`](https://github.com/abue-ammar/homebrew-tinycast) tap, and the `universal` job
+`notchcast-universal` is the only cask left in the
+[`homebrew-notchcast`](https://github.com/abue-ammar/homebrew-notchcast) tap, and the `universal` job
 is the only job that touches it: its last step rewrites the cask's `version` + `sha256` and pushes.
-The tap's `tap_migrations.json` hands anyone who installed `tinycast` or `tinycast@beta` from the tap
+The tap's `tap_migrations.json` hands anyone who installed `notchcast` or `notchcast@beta` from the tap
 to homebrew/cask on `brew update`.
 
 The step needs a `HOMEBREW_TAP_TOKEN` repo secret: a fine-grained PAT with **Contents: read/write**
@@ -154,6 +154,6 @@ on the tap repo. Without the secret the step logs a warning and skips; the relea
 The `sed` is anchored to `^  version` / `^  sha256`, so a cask's two-space indent on those lines is
 load-bearing.
 
-Both stable casks install `Tinycast.app` under `com.abueammar.tinycast`, so `tinycast-universal`
-declares `conflicts_with cask: "tinycast"`. `tinycast` requires `arch: :arm64`; `tinycast-universal`
+Both stable casks install `Notchcast.app` under `dev.levi.XNotch.Notchcast`, so `notchcast-universal`
+declares `conflicts_with cask: "notchcast"`. `notchcast` requires `arch: :arm64`; `notchcast-universal`
 installs on any Mac.

@@ -100,24 +100,19 @@ struct UpdatesTests {
     // MARK: - ReleaseChannel
 
     static func derivesChannels() {
-        let stable = ReleaseChannel(bundleID: "com.abueammar.tinycast")
-        let beta = ReleaseChannel(bundleID: "com.abueammar.tinycast.beta")
-        let dev = ReleaseChannel(bundleID: "com.abueammar.tinycast.dev")
+        for bundleID in ["dev.levi.XNotch.Notchcast", "dev.levi.XNotch.Notchcast.beta", nil] {
+            let channel = ReleaseChannel(bundleID: bundleID)
+            expect(channel == .development, "\(bundleID ?? "no bundle id"): XNotch ships the update")
+            expect(!channel.updatesItself, "\(bundleID ?? "no bundle id") never updates itself")
+        }
 
-        expect(stable == .stable, "the stable bundle id is the stable channel")
-        expect(beta == .beta, "the beta bundle id is the beta channel")
-        expect(dev == .development, "the dev bundle id is a local build")
-        expect(ReleaseChannel(bundleID: nil) == .development, "a missing bundle id never updates")
-
-        expect(stable.updatesItself && beta.updatesItself, "both shipped channels update")
-        expect(!dev.updatesItself, "a local build does not update itself")
-
-        expect(stable.accepts(prerelease: false), "stable takes releases")
-        expect(!stable.accepts(prerelease: true), "stable never crosses to a prerelease")
-        expect(beta.accepts(prerelease: true), "beta takes prereleases")
-        expect(!beta.accepts(prerelease: false), "beta never crosses to a stable release")
+        expect(ReleaseChannel.stable.accepts(prerelease: false), "stable takes releases")
+        expect(!ReleaseChannel.stable.accepts(prerelease: true), "stable never crosses to a prerelease")
+        expect(ReleaseChannel.beta.accepts(prerelease: true), "beta takes prereleases")
+        expect(!ReleaseChannel.beta.accepts(prerelease: false), "beta never crosses to a stable release")
         expect(
-            !dev.accepts(prerelease: true) && !dev.accepts(prerelease: false),
+            !ReleaseChannel.development.accepts(prerelease: true)
+                && !ReleaseChannel.development.accepts(prerelease: false),
             "a local build accepts nothing at all")
     }
 
@@ -129,7 +124,7 @@ struct UpdatesTests {
     }
 
     static func entry(
-        tag: String, prerelease: Bool, draft: Bool = false, assets: [String] = ["Tinycast-x.zip"]
+        tag: String, prerelease: Bool, draft: Bool = false, assets: [String] = ["Notchcast-x.zip"]
     ) -> String {
         let list = assets.map {
             """
@@ -192,7 +187,7 @@ struct UpdatesTests {
             "a release with no assets is skipped")
         expect(
             ReleaseFeed.newest(
-                from: feed(entry(tag: "v0.3.0", prerelease: false, assets: ["Tinycast-x.dmg"])),
+                from: feed(entry(tag: "v0.3.0", prerelease: false, assets: ["Notchcast-x.dmg"])),
                 channel: .stable, architecture: .appleSilicon) == nil,
             "a DMG-only release is not installable, so it is not offered")
         expect(
@@ -219,7 +214,7 @@ struct UpdatesTests {
         let both = feed(
             entry(
                 tag: "v0.3.0", prerelease: false,
-                assets: ["Tinycast-0.3.0.zip", "Tinycast-Universal-0.3.0.zip"]))
+                assets: ["Notchcast-0.3.0.zip", "Notchcast-Universal-0.3.0.zip"]))
         expect(
             ReleaseFeed.newest(from: both, channel: .stable, architecture: .intel)?
                 .assetURL.absoluteString.contains("-Universal-") == true,
@@ -229,13 +224,13 @@ struct UpdatesTests {
                 .assetURL.absoluteString.contains("-Universal-") == false,
             "Apple silicon prefers the thin zip, and never pays for the Intel slice")
 
-        let thinOnly = feed(entry(tag: "v0.3.0", prerelease: false, assets: ["Tinycast-0.3.0.zip"]))
+        let thinOnly = feed(entry(tag: "v0.3.0", prerelease: false, assets: ["Notchcast-0.3.0.zip"]))
         expect(
             ReleaseFeed.newest(from: thinOnly, channel: .stable, architecture: .intel) == nil,
             "Intel is offered nothing rather than an arm64 build it cannot launch")
 
         let universalOnly = feed(
-            entry(tag: "v0.3.0", prerelease: false, assets: ["Tinycast-Universal-0.3.0.zip"]))
+            entry(tag: "v0.3.0", prerelease: false, assets: ["Notchcast-Universal-0.3.0.zip"]))
         expect(
             ReleaseFeed.newest(from: universalOnly, channel: .stable, architecture: .appleSilicon)?
                 .version == AppVersion("0.3.0"),
@@ -272,19 +267,19 @@ struct UpdatesTests {
             entry(
                 tag: "v1.0.0", prerelease: false,
                 assets: [
-                    "Tinycast-1.0.0.dmg", "Tinycast-1.0.0.zip", "Tinycast-1.0.0.zip.sig",
-                    "Tinycast-Universal-1.0.0.zip", "Tinycast-Universal-1.0.0.zip.sig"
+                    "Notchcast-1.0.0.dmg", "Notchcast-1.0.0.zip", "Notchcast-1.0.0.zip.sig",
+                    "Notchcast-Universal-1.0.0.zip", "Notchcast-Universal-1.0.0.zip.sig"
                 ]))
         expect(
             ReleaseFeed.newest(from: signed, channel: .stable, architecture: .appleSilicon)?
-                .signatureURL?.lastPathComponent == "Tinycast-1.0.0.zip.sig",
+                .signatureURL?.lastPathComponent == "Notchcast-1.0.0.zip.sig",
             "the thin zip carries its own signature")
         expect(
             ReleaseFeed.newest(from: signed, channel: .stable, architecture: .intel)?
-                .signatureURL?.lastPathComponent == "Tinycast-Universal-1.0.0.zip.sig",
+                .signatureURL?.lastPathComponent == "Notchcast-Universal-1.0.0.zip.sig",
             "and the universal zip carries the universal one")
 
-        let unsigned = feed(entry(tag: "v1.0.0", prerelease: false, assets: ["Tinycast-1.0.0.zip"]))
+        let unsigned = feed(entry(tag: "v1.0.0", prerelease: false, assets: ["Notchcast-1.0.0.zip"]))
         let release = ReleaseFeed.newest(from: unsigned, channel: .stable, architecture: .appleSilicon)
         expect(
             release != nil && release?.signatureURL == nil,

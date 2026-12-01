@@ -7,7 +7,7 @@ set -uo pipefail
 SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$0")/.." || exit 1
 
-BIN="${TMPDIR:-/tmp}/tinycast-harness"
+BIN="${TMPDIR:-/tmp}/notchcast-harness"
 mkdir -p "$BIN"
 
 # `--exec` is the worker half: xargs re-enters here once per queued harness.
@@ -31,10 +31,10 @@ if [ "${1:-}" = "--exec" ]; then
     # macOS ships no `timeout`, so the worker polls; a wedged harness must fail, not stall.
     ticks=0
     while kill -0 "$pid" 2>/dev/null; do
-        if [ "$ticks" -ge $((TINYCAST_TEST_TIMEOUT * 5)) ]; then
+        if [ "$ticks" -ge $((NOTCHCAST_TEST_TIMEOUT * 5)) ]; then
             { pkill -KILL -P "$pid"; kill -KILL "$pid"; wait "$pid"; } 2>/dev/null
-            printf '\n[run-tests] killed after %ss without finishing\n' "$TINYCAST_TEST_TIMEOUT" >> "$BIN/$name.log"
-            fail "timed out after ${TINYCAST_TEST_TIMEOUT}s"
+            printf '\n[run-tests] killed after %ss without finishing\n' "$NOTCHCAST_TEST_TIMEOUT" >> "$BIN/$name.log"
+            fail "timed out after ${NOTCHCAST_TEST_TIMEOUT}s"
         fi
         ticks=$((ticks + 1))
         sleep 0.2
@@ -54,7 +54,7 @@ only="${1:-}"
 
 # `--index` feeds harness compile commands to .compile, as xcodebuild never compiles Tests/.
 emit_db=0
-DB="${TMPDIR:-/tmp}/tinycast-compile-db.json"
+DB="${TMPDIR:-/tmp}/notchcast-compile-db.json"
 if [ "$only" = "--index" ]; then
     emit_db=1
     only=""
@@ -65,8 +65,8 @@ QUEUE="$BIN/queue"
 # `--index` queues nothing, so it must never reset the state of a suite already running.
 if [ "$emit_db" -eq 0 ]; then
     # Queue, logs and verdicts are shared by path, so a second suite in this $TMPDIR waits its turn.
-    if [ -z "${TINYCAST_SUITE_LOCKED:-}" ]; then
-        export TINYCAST_SUITE_LOCKED=1
+    if [ -z "${NOTCHCAST_SUITE_LOCKED:-}" ]; then
+        export NOTCHCAST_SUITE_LOCKED=1
         lockf -k -t 0 "$BIN/suite.lock" true 2>/dev/null || echo "Waiting for the suite already running…" >&2
         exec lockf -k "$BIN/suite.lock" "$SELF" "$@"
     fi
@@ -112,675 +112,675 @@ run() {
     printf '%s %s %s %s\n' "$pri" "$name" "$opt" "$*" >> "$QUEUE"
 }
 
-L=Tinycast/Features/Launcher/Model
+L=Notchcast/Features/Launcher/Model
 # What a sync source needs from iCloud Sync, for harnesses compiling a whole Service folder.
-SYNC="Tinycast/Features/CloudSync/Model/*.swift Tinycast/Features/CloudSync/Service/SyncSource.swift Tinycast/Features/CloudSync/Service/RecordSyncSource.swift Tinycast/Features/Settings/Model/SettingsFileKey.swift Tinycast/DesignSystem/IconTint.swift"
+SYNC="Notchcast/Features/CloudSync/Model/*.swift Notchcast/Features/CloudSync/Service/SyncSource.swift Notchcast/Features/CloudSync/Service/RecordSyncSource.swift Notchcast/Features/Settings/Model/SettingsFileKey.swift Notchcast/DesignSystem/IconTint.swift"
 run slow -O FuzzTests      $L/SearchRelevance.swift $L/ScriptRomanization.swift \
                            $L/LauncherMatch.swift $L/EntryNaming.swift $L/LauncherOrder.swift \
                            $L/LauncherRankingStore.swift $L/LauncherSuggestions.swift
-FS=Tinycast/Features/FileSearch
+FS=Notchcast/Features/FileSearch
 FILE_INDEX="$FS/Service/FileIndex.swift $FS/Service/FileIndexSnapshot.swift $FS/Service/FileIndexCrawler.swift"
 run FileSearchTests        $FS/Model/*.swift
 run FileIndexTests         $FS/Model/*.swift $FILE_INDEX
 run FileSearchSessionTests $FS/Model/*.swift $FS/Service/FileSearchSession.swift $FILE_INDEX
 run MenuSearchTests        $L/SearchRelevance.swift \
-                           Tinycast/Features/MenuSearch/Model/*.swift \
-                           Tinycast/Features/MenuSearch/Service/*.swift
+                           Notchcast/Features/MenuSearch/Model/*.swift \
+                           Notchcast/Features/MenuSearch/Service/*.swift
 run WindowSwitchTests      $L/SearchRelevance.swift \
-                           Tinycast/Features/WindowSwitcher/Model/*.swift
+                           Notchcast/Features/WindowSwitcher/Model/*.swift
 run index FileSearchPerformanceTests $FS/Model/*.swift $FILE_INDEX
 run RankingTests           $L/SearchRelevance.swift $L/ScriptRomanization.swift \
                            $L/LauncherMatch.swift $L/LauncherRankingStore.swift
 run ScopesTests            $L/SearchScopes.swift
-run AppNameTests           Tinycast/Platform/AppDisplayName.swift \
-                           Tinycast/Platform/BundleLocalization.swift \
+run AppNameTests           Notchcast/Platform/AppDisplayName.swift \
+                           Notchcast/Platform/BundleLocalization.swift \
                            $L/SearchRelevance.swift
 run FavoritesTests         $L/FavoriteSlots.swift
 run AppInstallationTests   $L/SearchRelevance.swift $L/ScriptRomanization.swift \
                            $L/LauncherMatch.swift $L/EntryNaming.swift $L/LauncherOrder.swift \
                            $L/LauncherRankingStore.swift $L/LauncherSuggestions.swift $L/SearchScopes.swift \
-                           Tinycast/Features/Launcher/Service/AppIndex.swift \
-                           Tinycast/Features/Launcher/Service/AppLauncher.swift \
-                           Tinycast/Features/Launcher/Service/RunningAppsMonitor.swift \
-                           Tinycast/Features/Launcher/Service/FavoritesStore.swift \
+                           Notchcast/Features/Launcher/Service/AppIndex.swift \
+                           Notchcast/Features/Launcher/Service/AppLauncher.swift \
+                           Notchcast/Features/Launcher/Service/RunningAppsMonitor.swift \
+                           Notchcast/Features/Launcher/Service/FavoritesStore.swift \
                            $FS/Model/FileSearchResult.swift \
-                           Tinycast/Features/Launcher/Service/AliasStore.swift \
-                           Tinycast/Features/Launcher/Service/VisibilityStore.swift \
-                           Tinycast/Features/Launcher/Service/BundleNameCache.swift \
-                           Tinycast/Platform/AppDisplayName.swift Tinycast/Platform/BundleLocalization.swift \
-                           Tinycast/Platform/SystemLanguages.swift \
-                           Tinycast/Platform/Images/FileIconStamp.swift Tinycast/Platform/Memo.swift \
-                           Tinycast/Platform/Signposts.swift Tinycast/Platform/NotificationToken.swift \
-                           Tinycast/Platform/LocalizedResource.swift \
-                           Tinycast/DesignSystem/IconTint.swift
+                           Notchcast/Features/Launcher/Service/AliasStore.swift \
+                           Notchcast/Features/Launcher/Service/VisibilityStore.swift \
+                           Notchcast/Features/Launcher/Service/BundleNameCache.swift \
+                           Notchcast/Platform/AppDisplayName.swift Notchcast/Platform/BundleLocalization.swift \
+                           Notchcast/Platform/SystemLanguages.swift \
+                           Notchcast/Platform/Images/FileIconStamp.swift Notchcast/Platform/Memo.swift \
+                           Notchcast/Platform/Signposts.swift Notchcast/Platform/NotificationToken.swift \
+                           Notchcast/Platform/LocalizedResource.swift \
+                           Notchcast/DesignSystem/IconTint.swift
 run LauncherFileTests      $L/LauncherFileFormat.swift \
-                           Tinycast/Features/Settings/Model/SettingsFileJSON.swift
+                           Notchcast/Features/Settings/Model/SettingsFileJSON.swift
 run LauncherSettingsFileTests \
                            $L/LauncherFileFormat.swift $L/CommandID.swift $L/CommandCatalog.swift \
-                           Tinycast/Features/Launcher/Service/LauncherSettingsFile.swift \
-                           Tinycast/Features/Launcher/Service/AliasStore.swift \
-                           Tinycast/Features/Launcher/Service/VisibilityStore.swift \
-                           Tinycast/Features/Settings/SettingsTab.swift \
-                           Tinycast/Features/Settings/Model/*.swift \
-                           Tinycast/Features/HotKeys/Service/HotKeySettingsFile.swift \
-                           Tinycast/Features/HotKeys/Service/KeyShortcut.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyAction.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyBinding.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeySpelling.swift \
-                           Tinycast/Features/HotKeys/Model/DoubleTapModifier.swift \
-                           Tinycast/Features/HotKeys/Model/ModifierKey.swift \
-                           Tinycast/Features/HotKeys/Model/HyperKey.swift \
-                           Tinycast/Features/HotKeys/Model/HIDKeyMapping.swift \
-                           Tinycast/Platform/ASCIIKeyboardLayout.swift \
-                           Tinycast/Features/QuickActions/Model/BuiltInQuickAction.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/SystemActions/Model/SystemAction.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/Snippets/Model/Snippet.swift \
-                           Tinycast/Platform/LocalizedResource.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run AppleShortcutTests     Tinycast/Features/AppleShortcuts/Model/*.swift
-run CalcTests              Tinycast/Features/Calculator/Model/*.swift
-run index CalcPerformanceTests Tinycast/Features/Calculator/Model/*.swift
-run CalendarTests          Tinycast/Features/Calendar/Model/*.swift \
-                           Tinycast/Features/Calendar/UI/EventEditorSession.swift
-run ClipboardTests         Tinycast/Features/Clipboard/Model/ClipboardStore.swift \
-                           Tinycast/Platform/Images/ImageDerivative.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFilter.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFileKind.swift \
-                           Tinycast/Features/Clipboard/Model/ColorValue.swift \
-                           Tinycast/Features/Clipboard/Model/ColorFormat.swift \
-                           Tinycast/Features/Clipboard/Model/ColorSpaces.swift
-run ClipboardSyncTests     Tinycast/Features/Clipboard/Service/ClipboardSyncSource.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardStore.swift \
-                           Tinycast/Platform/Images/ImageDerivative.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFilter.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFileKind.swift \
-                           Tinycast/Features/Clipboard/Model/ColorValue.swift \
-                           Tinycast/Features/Clipboard/Model/ColorFormat.swift \
-                           Tinycast/Features/Clipboard/Model/ColorSpaces.swift $SYNC
-run ClipboardCoordinatorTests Tinycast/Features/Clipboard/UI/ClipboardCoordinator.swift \
-                           Tinycast/Features/Clipboard/Model/*.swift \
-                           Tinycast/Platform/Images/ImageDerivative.swift \
-                           Tinycast/Palette/PaletteState.swift Tinycast/Palette/PaletteMode.swift \
-                           Tinycast/Palette/HoverArming.swift \
-                           Tinycast/Features/Emoji/Model/EmojiCatalog.swift \
-                           Tinycast/Features/FileSearch/Model/FileSearchFilter.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/CustomCommands/Model/CustomCommand.swift
-run ClipboardThumbnailTests Tinycast/Features/Clipboard/Model/ClipboardStore.swift \
-                           Tinycast/Platform/Images/ImageDerivative.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFilter.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFileKind.swift \
-                           Tinycast/Features/Clipboard/Model/ColorValue.swift \
-                           Tinycast/Features/Clipboard/Model/ColorFormat.swift \
-                           Tinycast/Features/Clipboard/Model/ColorSpaces.swift \
-                           Tinycast/Platform/ProcessExit.swift \
-                           Tinycast/Platform/Images/ImageThumbnail.swift \
-                           Tinycast/Platform/Images/ThumbnailCache.swift
+                           Notchcast/Features/Launcher/Service/LauncherSettingsFile.swift \
+                           Notchcast/Features/Launcher/Service/AliasStore.swift \
+                           Notchcast/Features/Launcher/Service/VisibilityStore.swift \
+                           Notchcast/Features/Settings/SettingsTab.swift \
+                           Notchcast/Features/Settings/Model/*.swift \
+                           Notchcast/Features/HotKeys/Service/HotKeySettingsFile.swift \
+                           Notchcast/Features/HotKeys/Service/KeyShortcut.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyAction.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyBinding.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeySpelling.swift \
+                           Notchcast/Features/HotKeys/Model/DoubleTapModifier.swift \
+                           Notchcast/Features/HotKeys/Model/ModifierKey.swift \
+                           Notchcast/Features/HotKeys/Model/HyperKey.swift \
+                           Notchcast/Features/HotKeys/Model/HIDKeyMapping.swift \
+                           Notchcast/Platform/ASCIIKeyboardLayout.swift \
+                           Notchcast/Features/QuickActions/Model/BuiltInQuickAction.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/SystemActions/Model/SystemAction.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/Snippets/Model/Snippet.swift \
+                           Notchcast/Platform/LocalizedResource.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run AppleShortcutTests     Notchcast/Features/AppleShortcuts/Model/*.swift
+run CalcTests              Notchcast/Features/Calculator/Model/*.swift
+run index CalcPerformanceTests Notchcast/Features/Calculator/Model/*.swift
+run CalendarTests          Notchcast/Features/Calendar/Model/*.swift \
+                           Notchcast/Features/Calendar/UI/EventEditorSession.swift
+run ClipboardTests         Notchcast/Features/Clipboard/Model/ClipboardStore.swift \
+                           Notchcast/Platform/Images/ImageDerivative.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFilter.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFileKind.swift \
+                           Notchcast/Features/Clipboard/Model/ColorValue.swift \
+                           Notchcast/Features/Clipboard/Model/ColorFormat.swift \
+                           Notchcast/Features/Clipboard/Model/ColorSpaces.swift
+run ClipboardSyncTests     Notchcast/Features/Clipboard/Service/ClipboardSyncSource.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardStore.swift \
+                           Notchcast/Platform/Images/ImageDerivative.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFilter.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFileKind.swift \
+                           Notchcast/Features/Clipboard/Model/ColorValue.swift \
+                           Notchcast/Features/Clipboard/Model/ColorFormat.swift \
+                           Notchcast/Features/Clipboard/Model/ColorSpaces.swift $SYNC
+run ClipboardCoordinatorTests Notchcast/Features/Clipboard/UI/ClipboardCoordinator.swift \
+                           Notchcast/Features/Clipboard/Model/*.swift \
+                           Notchcast/Platform/Images/ImageDerivative.swift \
+                           Notchcast/Palette/PaletteState.swift Notchcast/Palette/PaletteMode.swift \
+                           Notchcast/Palette/HoverArming.swift \
+                           Notchcast/Features/Emoji/Model/EmojiCatalog.swift \
+                           Notchcast/Features/FileSearch/Model/FileSearchFilter.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/CustomCommands/Model/CustomCommand.swift
+run ClipboardThumbnailTests Notchcast/Features/Clipboard/Model/ClipboardStore.swift \
+                           Notchcast/Platform/Images/ImageDerivative.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFilter.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFileKind.swift \
+                           Notchcast/Features/Clipboard/Model/ColorValue.swift \
+                           Notchcast/Features/Clipboard/Model/ColorFormat.swift \
+                           Notchcast/Features/Clipboard/Model/ColorSpaces.swift \
+                           Notchcast/Platform/ProcessExit.swift \
+                           Notchcast/Platform/Images/ImageThumbnail.swift \
+                           Notchcast/Platform/Images/ThumbnailCache.swift
 # `Q` is the URL detector a drag payload builds its link with, rather than a second one.
-Q=Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift
-run ClipboardSearchTests   Tinycast/Features/Clipboard/Model/*.swift Tinycast/Platform/Images/ImageDerivative.swift $Q
-run PasteSequenceTests     Tinycast/Features/Clipboard/Model/*.swift Tinycast/Platform/Images/ImageDerivative.swift $Q
-run ClipboardTextTests     Tinycast/Features/Clipboard/Model/*.swift Tinycast/Platform/Images/ImageDerivative.swift $Q \
-                           Tinycast/Features/Clipboard/Service/ClipboardTextExtractor.swift \
-                           Tinycast/Features/Clipboard/Service/ClipboardTextIndexer.swift \
-                           Tinycast/Features/Clipboard/Service/ClipboardTextWorker.swift \
-                           Tinycast/Platform/ProcessExit.swift
-run PasteboardTests        Tinycast/Platform/PasteboardFiles.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardStore.swift \
-                           Tinycast/Platform/Images/ImageDerivative.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFilter.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFileKind.swift \
-                           Tinycast/Features/Clipboard/Model/ColorValue.swift \
-                           Tinycast/Features/Clipboard/Model/ColorFormat.swift \
-                           Tinycast/Features/Clipboard/Model/ColorSpaces.swift \
-                           Tinycast/Features/Clipboard/Service/ClipboardManager.swift \
-                           Tinycast/Features/Clipboard/Service/Paster.swift
+Q=Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift
+run ClipboardSearchTests   Notchcast/Features/Clipboard/Model/*.swift Notchcast/Platform/Images/ImageDerivative.swift $Q
+run PasteSequenceTests     Notchcast/Features/Clipboard/Model/*.swift Notchcast/Platform/Images/ImageDerivative.swift $Q
+run ClipboardTextTests     Notchcast/Features/Clipboard/Model/*.swift Notchcast/Platform/Images/ImageDerivative.swift $Q \
+                           Notchcast/Features/Clipboard/Service/ClipboardTextExtractor.swift \
+                           Notchcast/Features/Clipboard/Service/ClipboardTextIndexer.swift \
+                           Notchcast/Features/Clipboard/Service/ClipboardTextWorker.swift \
+                           Notchcast/Platform/ProcessExit.swift
+run PasteboardTests        Notchcast/Platform/PasteboardFiles.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardStore.swift \
+                           Notchcast/Platform/Images/ImageDerivative.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFilter.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFileKind.swift \
+                           Notchcast/Features/Clipboard/Model/ColorValue.swift \
+                           Notchcast/Features/Clipboard/Model/ColorFormat.swift \
+                           Notchcast/Features/Clipboard/Model/ColorSpaces.swift \
+                           Notchcast/Features/Clipboard/Service/ClipboardManager.swift \
+                           Notchcast/Features/Clipboard/Service/Paster.swift
 run index ClipboardFilePerformanceTests \
-                           Tinycast/Platform/PasteboardFiles.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardStore.swift \
-                           Tinycast/Platform/Images/ImageDerivative.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFilter.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFileKind.swift \
-                           Tinycast/Features/Clipboard/Model/ColorValue.swift \
-                           Tinycast/Features/Clipboard/Model/ColorFormat.swift \
-                           Tinycast/Features/Clipboard/Model/ColorSpaces.swift \
-                           Tinycast/Features/Clipboard/Service/ClipboardManager.swift
+                           Notchcast/Platform/PasteboardFiles.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardStore.swift \
+                           Notchcast/Platform/Images/ImageDerivative.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFilter.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFileKind.swift \
+                           Notchcast/Features/Clipboard/Model/ColorValue.swift \
+                           Notchcast/Features/Clipboard/Model/ColorFormat.swift \
+                           Notchcast/Features/Clipboard/Model/ColorSpaces.swift \
+                           Notchcast/Features/Clipboard/Service/ClipboardManager.swift
 run index ClipboardThumbnailPerformanceTests \
-                           Tinycast/Platform/ProcessExit.swift \
-                           Tinycast/Platform/Images/ImageThumbnail.swift \
-                           Tinycast/Platform/Images/ImageDerivative.swift \
-                           Tinycast/Platform/Images/ThumbnailCache.swift
-run EmojiTests             Tinycast/Features/Emoji/Model/EmojiCatalog.swift \
-                           Tinycast/Features/Emoji/Model/EmojiGridGeometry.swift \
-                           Tinycast/Features/Emoji/Model/EmojiData.generated.swift
-run EmojiSearchTests       Tinycast/Features/Emoji/Model/EmojiCatalog.swift \
-                           Tinycast/Features/Emoji/Model/EmojiData.generated.swift \
-                           Tinycast/Features/Emoji/Service/EmojiIndex.swift \
-                           Tinycast/Features/Emoji/Service/FrequentEmojiStore.swift \
-                           Tinycast/Features/Emoji/Service/PinnedEmojiStore.swift \
-                           Tinycast/Features/Launcher/Model/SearchRelevance.swift \
-                           Tinycast/Platform/AppPaths.swift Tinycast/Platform/Memo.swift
+                           Notchcast/Platform/ProcessExit.swift \
+                           Notchcast/Platform/Images/ImageThumbnail.swift \
+                           Notchcast/Platform/Images/ImageDerivative.swift \
+                           Notchcast/Platform/Images/ThumbnailCache.swift
+run EmojiTests             Notchcast/Features/Emoji/Model/EmojiCatalog.swift \
+                           Notchcast/Features/Emoji/Model/EmojiGridGeometry.swift \
+                           Notchcast/Features/Emoji/Model/EmojiData.generated.swift
+run EmojiSearchTests       Notchcast/Features/Emoji/Model/EmojiCatalog.swift \
+                           Notchcast/Features/Emoji/Model/EmojiData.generated.swift \
+                           Notchcast/Features/Emoji/Service/EmojiIndex.swift \
+                           Notchcast/Features/Emoji/Service/FrequentEmojiStore.swift \
+                           Notchcast/Features/Emoji/Service/PinnedEmojiStore.swift \
+                           Notchcast/Features/Launcher/Model/SearchRelevance.swift \
+                           Notchcast/Platform/AppPaths.swift Notchcast/Platform/Memo.swift
 run index EmojiSearchPerformanceTests \
-                           Tinycast/Features/Emoji/Model/EmojiCatalog.swift \
-                           Tinycast/Features/Emoji/Model/EmojiData.generated.swift \
-                           Tinycast/Features/Emoji/Service/EmojiIndex.swift \
-                           Tinycast/Features/Emoji/Service/FrequentEmojiStore.swift \
-                           Tinycast/Features/Launcher/Model/SearchRelevance.swift \
-                           Tinycast/Platform/AppPaths.swift Tinycast/Platform/Memo.swift
-run PaletteSelectionTests  Tinycast/Features/PaletteRowIndex.swift \
-                           Tinycast/Features/Emoji/Model/EmojiGridGeometry.swift
-run AppearanceTests        Tinycast/Platform/Appearance.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/DesignSystem/InterfaceMetrics.swift \
-                           Tinycast/Features/Settings/AppAppearance.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run LanguageTests          Tinycast/Features/Settings/AppLanguage.swift
-run LocalizedResourceTests Tinycast/Platform/LocalizedResource.swift
-run RelaunchTests          Tinycast/App/AppDelegate.swift Tinycast/Platform/RelaunchRunner.swift
-run InterfaceSizeTests     Tinycast/Platform/Appearance.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/InterfaceMetrics.swift \
-                           Tinycast/Features/Settings/InterfaceSize.swift \
-                           Tinycast/Features/Extensions/Model/ExtensionFormMetrics.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run PalettePlacementTests  Tinycast/Platform/Appearance.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/InterfaceMetrics.swift \
-                           Tinycast/Features/Settings/InterfaceSize.swift \
-                           Tinycast/Palette/PalettePlacement.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run PaletteMenuClickTests  Tinycast/Platform/Appearance.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/Platform/WindowLevel.swift \
-                           Tinycast/Platform/NotificationToken.swift \
-                           Tinycast/DesignSystem/Interaction/KeyboardFocus.swift \
-                           Tinycast/DesignSystem/Interaction/Motion.swift \
-                           Tinycast/DesignSystem/Interaction/AnimatedPanel.swift \
-                           Tinycast/Palette/PalettePanel.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run FormInputTests         Tinycast/Platform/Appearance.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/InterfaceMetrics.swift \
-                           Tinycast/DesignSystem/FormTextInput.swift \
-                           Tinycast/DesignSystem/FormTextArea.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run ScrollRevealTests      Tinycast/DesignSystem/Scrolling/SelectionReveal.swift
-run RedactionTests         Tinycast/DesignSystem/RedactedPlaceholder.swift
-run KeyboardFocusTests     Tinycast/DesignSystem/Interaction/KeyboardFocus.swift
-run CommandEscapeTapTests  Tinycast/Palette/CommandEscapeTap.swift
-run PaletteEscapeTests     Tinycast/Palette/PaletteMode.swift \
-                           Tinycast/Palette/PaletteEscapeAction.swift \
-                           Tinycast/Palette/CommandEscapeTap.swift \
-                           Tinycast/Features/Settings/EscapeKeyBehavior.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/CustomCommands/Model/CustomCommand.swift
-run PaletteNavigationTests Tinycast/Palette/PaletteState.swift \
-                           Tinycast/Palette/PaletteMode.swift \
-                           Tinycast/Palette/HoverArming.swift \
-                           Tinycast/Features/Emoji/Model/EmojiCatalog.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardStore.swift \
-                           Tinycast/Platform/Images/ImageDerivative.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFilter.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFileKind.swift \
-                           Tinycast/Features/FileSearch/Model/FileSearchFilter.swift \
-                           Tinycast/Features/Clipboard/Model/ColorValue.swift \
-                           Tinycast/Features/Clipboard/Model/ColorFormat.swift \
-                           Tinycast/Features/Clipboard/Model/ColorSpaces.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/CustomCommands/Model/CustomCommand.swift
-run PaletteFilterTests     Tinycast/Palette/PaletteMode.swift \
-                           Tinycast/Palette/PaletteFilterAction.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/CustomCommands/Model/CustomCommand.swift
-run ActionMenuSearchTests  Tinycast/Palette/ActionMenuSearchQuery.swift \
-                            Tinycast/Features/Launcher/Model/SearchRelevance.swift
-run PaletteShortcutTests   Tinycast/Palette/PaletteShortcut.swift
-run ASCIILayoutTests       Tinycast/Platform/ASCIIKeyboardLayout.swift
-run PaletteTabTests        Tinycast/Palette/PaletteMode.swift \
-                           Tinycast/Palette/PaletteTabAction.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/CustomCommands/Model/CustomCommand.swift
-run CompactBarTests        Tinycast/Features/Launcher/Model/CompactBarSelection.swift \
-                           Tinycast/Features/Settings/AppSettingsKey.swift \
-                           Tinycast/Features/Settings/Model/*.swift \
-                           Tinycast/Features/Launcher/Model/CommandID.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyAction.swift \
-                           Tinycast/Features/QuickActions/Model/QuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/BuiltInQuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/CustomQuickAction.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/SystemActions/Model/SystemAction.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/Snippets/Model/Snippet.swift \
-                           Tinycast/Platform/LocalizedResource.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run FallbackTests          Tinycast/Features/Launcher/Model/Fallback.swift \
-                           Tinycast/Features/Launcher/Model/CommandID.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyAction.swift \
-                           Tinycast/Features/QuickActions/Model/QuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/BuiltInQuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/CustomQuickAction.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/SystemActions/Model/SystemAction.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/Snippets/Model/Snippet.swift \
-                           Tinycast/Platform/LocalizedResource.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run DictionaryTests        Tinycast/Features/Dictionary/Model/DictionaryEntry.swift \
-                           Tinycast/Features/Dictionary/Model/DictionaryMarkup.swift
-run DictationTests         Tinycast/Features/Dictation/Model/DictationModel.swift Tinycast/Features/Dictation/Model/DictationIdleRelease.swift Tinycast/Features/Dictation/Model/DictationLanguage.swift Tinycast/Features/Dictation/Model/DictationTextFormatter.swift
-run DictationCueTests      Tinycast/Features/Dictation/Service/DictationCueRunner.swift
-run DictationFieldTests    Tinycast/Features/Dictation/Model/DictationModel.swift \
-                           Tinycast/Features/Dictation/Model/DictationAudioChunks.swift \
-                           Tinycast/Features/Dictation/Model/DictationMode.swift \
-                           Tinycast/Features/Dictation/Model/DictationDestination.swift \
-                           Tinycast/Features/Dictation/Model/DictationTextFormatter.swift \
-                           Tinycast/Features/Dictation/Service/DictationCoordinator.swift \
-                           Tinycast/Features/Dictation/Service/DictationInsertionContext.swift \
-                           Tinycast/Features/AI/UI/ChatComposerTextView.swift \
-                           Tinycast/Features/TextInjection/Service/*.swift \
-                           Tinycast/Features/Snippets/Model/*.swift \
-                           Tinycast/Platform/AccessibilityText.swift \
-                           Tinycast/Platform/PasteboardFiles.swift \
-                           Tinycast/Platform/Appearance.swift Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run DictationVolumeTests   Tinycast/Features/Dictation/Model/DictationVolumeSnapshot.swift \
-                           Tinycast/Features/Dictation/Service/DictationAudioDucker.swift \
-                           Tinycast/Platform/AppPaths.swift
-run index -O DictationPerformanceTests Tinycast/Platform/ProcessExit.swift \
-                           Tinycast/Features/Dictation/Model/DictationModel.swift \
-                           Tinycast/Features/Dictation/Service/DictationWire.swift \
-                           Tinycast/Platform/PipeFraming.swift
-run DictationInferenceTests Tinycast/Features/Dictation/Model/DictationAudioChunks.swift \
-    Tinycast/Features/Dictation/Service/DictationSpectrum.swift \
-    Tinycast/Features/Dictation/Helper/DictationTensor.swift Tinycast/Features/Dictation/Helper/DictationTokenizer.swift \
-    Tinycast/Features/Dictation/Helper/DictationMel.swift
-run PipeFramingTests      Tinycast/Platform/PipeFraming.swift Tinycast/Platform/ProcessLink.swift \
-                           Tinycast/Platform/ProcessExit.swift Tinycast/App/ProcessRole.swift \
-                           Tinycast/App/ProcessLink+Role.swift Tinycast/Platform/LaunchedExecutable.swift
-run SharedStateMirrorTests Tinycast/App/SharedStateMirror.swift Tinycast/App/ProcessRole.swift \
-                           Tinycast/Platform/NotificationToken.swift
-run DictationWorkerTests   Tinycast/Features/Dictation/Model/DictationModel.swift \
-                           Tinycast/Features/Dictation/Model/DictationIdleRelease.swift \
-                           Tinycast/Features/Dictation/Service/DictationWire.swift \
-                           Tinycast/Platform/PipeFraming.swift \
-                           Tinycast/Features/Dictation/Service/DictationWorker.swift \
-                           Tinycast/Features/Dictation/Service/DictationModelStore.swift \
-                           Tinycast/Features/Dictation/Service/DictationModelDownloader.swift \
-                           Tinycast/Platform/ProcessExit.swift Tinycast/Platform/AppPaths.swift
-run HotKeyTests            Tinycast/Features/HotKeys/Model/DoubleTapModifier.swift \
-                           Tinycast/Features/HotKeys/Model/ModifierKey.swift \
-                           Tinycast/Features/HotKeys/Model/ModifierKeyDetector.swift \
-                           Tinycast/Features/HotKeys/Model/DoubleTapDetector.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyBinding.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeySpelling.swift \
-                           Tinycast/Features/HotKeys/Model/HyperKey.swift \
-                           Tinycast/Features/HotKeys/Model/HIDKeyMapping.swift \
-                           Tinycast/Platform/ASCIIKeyboardLayout.swift \
-                           Tinycast/Features/HotKeys/Service/KeyShortcut.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyAction.swift \
-                           Tinycast/Features/QuickActions/Model/QuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/BuiltInQuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/CustomQuickAction.swift \
-                           Tinycast/Features/Launcher/Model/CommandID.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/SystemActions/Model/SystemAction.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/Snippets/Model/Snippet.swift \
-                           Tinycast/Platform/LocalizedResource.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run CalloutTests           Tinycast/Platform/Appearance.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/InterfaceMetrics.swift \
-                           Tinycast/Features/HotKeys/UI/CalloutPlacement.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run IconCacheTests         Tinycast/Platform/Appearance.swift \
-                           Tinycast/Platform/Images/IconCache.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run EntryIconTests         Tinycast/Platform/Appearance.swift \
-                           Tinycast/Platform/Images/IconCache.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/Platform/Images/FileIconStamp.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run ExtensionIconTests     Tinycast/Platform/Appearance.swift \
-                           Tinycast/Platform/AppDisplayName.swift \
-                           Tinycast/Platform/Images/IconCache.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/Platform/Compression/Zlib.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/DesignSystem/InterfaceMetrics.swift \
-                           Tinycast/Features/Extensions/Model/ExtensionBootConfig.swift \
-                           Tinycast/Features/Extensions/Model/ExtensionLaunchType.swift \
-                           Tinycast/Features/Extensions/Model/ExtensionManifest.swift \
-                           Tinycast/Features/Extensions/Model/ExtensionRefreshPolicy.swift \
-                           Tinycast/Features/Extensions/Model/ExtensionRefreshState.swift \
-                           Tinycast/Features/Extensions/Model/RenderNode.swift \
-                           Tinycast/Features/Extensions/Service/ExtensionCatalog.swift \
-                           Tinycast/Features/Extensions/Service/ExtensionFetcher.swift \
-                           Tinycast/Platform/ProcessExit.swift \
-                           Tinycast/Features/Extensions/Service/ExtensionNodeShims.swift \
-                           Tinycast/Features/Extensions/Service/ExtensionRuntime.swift \
-                           Tinycast/Features/Extensions/Service/ExtensionIconCache.swift \
-                           Tinycast/Features/Extensions/UI/ExtensionAnimatedImage.swift \
-                           Tinycast/Features/Extensions/UI/ExtensionImage.swift \
-                           Tinycast/Features/Clipboard/Model/ColorValue.swift \
-                           Tinycast/Features/Clipboard/Model/ColorSpaces.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run SystemActionTests      Tinycast/Features/SystemActions/Model/SystemAction.swift \
-                           Tinycast/Platform/LocalizedResource.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run MicrophoneMuteTests    Tinycast/Features/SystemActions/Service/SystemActionFailure.swift \
-                           Tinycast/Features/SystemActions/Service/SystemActionRunner+Microphone.swift
-run VolumeTests            Tinycast/Features/SystemActions/Model/VolumeLevel.swift
-run WindowCommandTests     Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCycle.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowActionMemory.swift \
-                           Tinycast/Platform/LocalizedResource.swift
-run WindowPresetTests      Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowShortcutPreset.swift \
-                           Tinycast/Features/HotKeys/Model/DoubleTapModifier.swift \
-                           Tinycast/Features/HotKeys/Model/ModifierKey.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyBinding.swift \
-                           Tinycast/Features/HotKeys/Model/HyperKey.swift \
-                           Tinycast/Features/HotKeys/Model/HIDKeyMapping.swift \
-                           Tinycast/Platform/ASCIIKeyboardLayout.swift \
-                           Tinycast/Features/HotKeys/Service/KeyShortcut.swift \
-                           Tinycast/Platform/LocalizedResource.swift
-run SpaceGestureTests      Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/WindowManagement/Model/SpaceGesture.swift \
-                           Tinycast/Platform/LocalizedResource.swift
-run WindowLayoutTests      Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCycle.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutAnchor.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutDisplay.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayout.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutGeometry.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutPlan.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutStore.swift \
-                           Tinycast/Features/WindowManagement/Model/CustomWindowSize.swift \
-                           Tinycast/Features/WindowManagement/Model/CustomWindowSizeStore.swift \
-                           Tinycast/Platform/LocalizedResource.swift
-run DeepLinkTests          Tinycast/Features/DeepLinks/Model/DeepLink.swift \
-                           Tinycast/Features/DeepLinks/Model/DeepLinkInput.swift \
-                           Tinycast/Features/DeepLinks/Model/DeepLinkConsentPolicy.swift \
-                           Tinycast/Features/DeepLinks/Model/DeepLinkSource.swift \
-                           Tinycast/Features/DeepLinks/Model/CustomWindowSize+DeepLink.swift \
-                           Tinycast/Features/Settings/SettingsTab.swift \
-                           Tinycast/Features/Launcher/Model/CommandID.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyAction.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyAction+EntryID.swift \
-                           Tinycast/Features/QuickActions/Model/QuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/BuiltInQuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/CustomQuickAction.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/SystemActions/Model/SystemAction.swift \
-                           Tinycast/Features/CustomCommands/Model/CustomCommand.swift \
-                           Tinycast/Features/AppleShortcuts/Model/AppleShortcut.swift \
-                           Tinycast/Features/Snippets/Model/Snippet.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCycle.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutAnchor.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutDisplay.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayout.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutGeometry.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomLayoutKind.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomLayoutEngine.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomGrid.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomWindow.swift \
-                           Tinycast/Features/WindowManagement/Model/Room.swift \
-                           Tinycast/Features/WindowManagement/Model/CustomWindowSize.swift \
-                           Tinycast/Platform/LocalizedResource.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run WindowRoomTests        Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCycle.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutAnchor.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutDisplay.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayout.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutGeometry.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutPlan.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomLayoutKind.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomLayoutEngine.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomGrid.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomWindow.swift \
-                           Tinycast/Features/WindowManagement/Model/Room.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomWindowMatcher.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomParking.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomPlan.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomArrangement.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomStore.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomMinimumSizeStore.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomParkingLedger.swift \
-                           Tinycast/Platform/LocalizedResource.swift
-run WindowFileTests        Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCycle.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutAnchor.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutDisplay.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayout.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutGeometry.swift \
-                           Tinycast/Features/WindowManagement/Model/CustomWindowSize.swift \
-                           Tinycast/Features/WindowManagement/Model/Room.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomWindow.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomLayoutKind.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomGrid.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomLayoutEngine.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowManagementFileFormat.swift \
-                           Tinycast/Features/Settings/Model/SettingsFileJSON.swift \
-                           Tinycast/Features/Settings/Model/SettingsFileIdentity.swift \
-                           Tinycast/Platform/LocalizedResource.swift
-run CustomCommandTests     Tinycast/Platform/PseudoTerminal.swift \
-                           Tinycast/Platform/ProcessExit.swift \
-                           Tinycast/Features/CustomCommands/Model/CustomCommand.swift \
-                           Tinycast/Features/CustomCommands/Model/RaycastScriptImport.swift \
-                           Tinycast/Features/CustomCommands/UI/CustomCommandEditorSession.swift \
-                           Tinycast/Features/CustomCommands/Service/ShellCommandRunner.swift
-run CustomCommandListTests Tinycast/Features/CustomCommands/Model/CustomCommand.swift \
-                             Tinycast/Features/CustomCommands/UI/CustomCommandListScreen.swift
-run UninstallCoordinatorTests Tinycast/Features/Uninstall/Model/*.swift \
-                           Tinycast/Features/Uninstall/UI/UninstallCoordinator.swift
-run UninstallTests         Tinycast/Features/Uninstall/Model/UninstallTarget.swift \
-                           Tinycast/Features/Uninstall/Model/UninstallSearchRoot.swift \
-                           Tinycast/Features/Uninstall/Model/UninstallRules.swift \
-                           Tinycast/Features/Uninstall/Model/UninstallProtection.swift \
-                           Tinycast/Features/Uninstall/Model/UninstallPlan.swift
-run QuicklinkTests         Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkStore.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkArchive.swift \
-                           Tinycast/Features/Quicklinks/Model/RaycastQuicklinkImport.swift \
-                           Tinycast/Features/Quicklinks/UI/QuicklinkEditorSession.swift
-run QuicklinkCoordinatorTests Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkStore.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkArchive.swift \
-                           Tinycast/Features/Quicklinks/UI/QuicklinkCoordinator.swift \
-                           Tinycast/Features/Quicklinks/UI/QuicklinkEditorSession.swift \
-                           Tinycast/Features/Quicklinks/UI/QuicklinkArgumentsAccessory.swift \
-                           Tinycast/Features/Snippets/Model/Snippet.swift \
-                           Tinycast/Features/Snippets/Model/SnippetTemplateEngine.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run slow SnippetsTests     Tinycast/Platform/NotificationToken.swift \
-                           Tinycast/Platform/HealthTicker.swift \
-                           Tinycast/Platform/AccessibilityText.swift \
-                           Tinycast/Features/Snippets/Model/*.swift \
-                           Tinycast/Features/Snippets/Service/*.swift $SYNC \
-                           Tinycast/Features/Snippets/UI/SnippetEditorSession.swift \
-                           Tinycast/Features/Snippets/UI/SnippetArgumentsState.swift \
-                           Tinycast/Features/TextInjection/Service/*.swift
-run NotesTests             Tinycast/Platform/Signposts.swift \
+                           Notchcast/Features/Emoji/Model/EmojiCatalog.swift \
+                           Notchcast/Features/Emoji/Model/EmojiData.generated.swift \
+                           Notchcast/Features/Emoji/Service/EmojiIndex.swift \
+                           Notchcast/Features/Emoji/Service/FrequentEmojiStore.swift \
+                           Notchcast/Features/Launcher/Model/SearchRelevance.swift \
+                           Notchcast/Platform/AppPaths.swift Notchcast/Platform/Memo.swift
+run PaletteSelectionTests  Notchcast/Features/PaletteRowIndex.swift \
+                           Notchcast/Features/Emoji/Model/EmojiGridGeometry.swift
+run AppearanceTests        Notchcast/Platform/Appearance.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/DesignSystem/InterfaceMetrics.swift \
+                           Notchcast/Features/Settings/AppAppearance.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run LanguageTests          Notchcast/Features/Settings/AppLanguage.swift
+run LocalizedResourceTests Notchcast/Platform/LocalizedResource.swift
+run RelaunchTests          Notchcast/App/AppDelegate.swift Notchcast/Platform/RelaunchRunner.swift
+run InterfaceSizeTests     Notchcast/Platform/Appearance.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/InterfaceMetrics.swift \
+                           Notchcast/Features/Settings/InterfaceSize.swift \
+                           Notchcast/Features/Extensions/Model/ExtensionFormMetrics.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run PalettePlacementTests  Notchcast/Platform/Appearance.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/InterfaceMetrics.swift \
+                           Notchcast/Features/Settings/InterfaceSize.swift \
+                           Notchcast/Palette/PalettePlacement.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run PaletteMenuClickTests  Notchcast/Platform/Appearance.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/Platform/WindowLevel.swift \
+                           Notchcast/Platform/NotificationToken.swift \
+                           Notchcast/DesignSystem/Interaction/KeyboardFocus.swift \
+                           Notchcast/DesignSystem/Interaction/Motion.swift \
+                           Notchcast/DesignSystem/Interaction/AnimatedPanel.swift \
+                           Notchcast/Palette/PalettePanel.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run FormInputTests         Notchcast/Platform/Appearance.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/InterfaceMetrics.swift \
+                           Notchcast/DesignSystem/FormTextInput.swift \
+                           Notchcast/DesignSystem/FormTextArea.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run ScrollRevealTests      Notchcast/DesignSystem/Scrolling/SelectionReveal.swift
+run RedactionTests         Notchcast/DesignSystem/RedactedPlaceholder.swift
+run KeyboardFocusTests     Notchcast/DesignSystem/Interaction/KeyboardFocus.swift
+run CommandEscapeTapTests  Notchcast/Palette/CommandEscapeTap.swift
+run PaletteEscapeTests     Notchcast/Palette/PaletteMode.swift \
+                           Notchcast/Palette/PaletteEscapeAction.swift \
+                           Notchcast/Palette/CommandEscapeTap.swift \
+                           Notchcast/Features/Settings/EscapeKeyBehavior.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/CustomCommands/Model/CustomCommand.swift
+run PaletteNavigationTests Notchcast/Palette/PaletteState.swift \
+                           Notchcast/Palette/PaletteMode.swift \
+                           Notchcast/Palette/HoverArming.swift \
+                           Notchcast/Features/Emoji/Model/EmojiCatalog.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardStore.swift \
+                           Notchcast/Platform/Images/ImageDerivative.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFilter.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFileKind.swift \
+                           Notchcast/Features/FileSearch/Model/FileSearchFilter.swift \
+                           Notchcast/Features/Clipboard/Model/ColorValue.swift \
+                           Notchcast/Features/Clipboard/Model/ColorFormat.swift \
+                           Notchcast/Features/Clipboard/Model/ColorSpaces.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/CustomCommands/Model/CustomCommand.swift
+run PaletteFilterTests     Notchcast/Palette/PaletteMode.swift \
+                           Notchcast/Palette/PaletteFilterAction.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/CustomCommands/Model/CustomCommand.swift
+run ActionMenuSearchTests  Notchcast/Palette/ActionMenuSearchQuery.swift \
+                            Notchcast/Features/Launcher/Model/SearchRelevance.swift
+run PaletteShortcutTests   Notchcast/Palette/PaletteShortcut.swift
+run ASCIILayoutTests       Notchcast/Platform/ASCIIKeyboardLayout.swift
+run PaletteTabTests        Notchcast/Palette/PaletteMode.swift \
+                           Notchcast/Palette/PaletteTabAction.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/CustomCommands/Model/CustomCommand.swift
+run CompactBarTests        Notchcast/Features/Launcher/Model/CompactBarSelection.swift \
+                           Notchcast/Features/Settings/AppSettingsKey.swift \
+                           Notchcast/Features/Settings/Model/*.swift \
+                           Notchcast/Features/Launcher/Model/CommandID.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyAction.swift \
+                           Notchcast/Features/QuickActions/Model/QuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/BuiltInQuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/CustomQuickAction.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/SystemActions/Model/SystemAction.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/Snippets/Model/Snippet.swift \
+                           Notchcast/Platform/LocalizedResource.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run FallbackTests          Notchcast/Features/Launcher/Model/Fallback.swift \
+                           Notchcast/Features/Launcher/Model/CommandID.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyAction.swift \
+                           Notchcast/Features/QuickActions/Model/QuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/BuiltInQuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/CustomQuickAction.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/SystemActions/Model/SystemAction.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/Snippets/Model/Snippet.swift \
+                           Notchcast/Platform/LocalizedResource.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run DictionaryTests        Notchcast/Features/Dictionary/Model/DictionaryEntry.swift \
+                           Notchcast/Features/Dictionary/Model/DictionaryMarkup.swift
+run DictationTests         Notchcast/Features/Dictation/Model/DictationModel.swift Notchcast/Features/Dictation/Model/DictationIdleRelease.swift Notchcast/Features/Dictation/Model/DictationLanguage.swift Notchcast/Features/Dictation/Model/DictationTextFormatter.swift
+run DictationCueTests      Notchcast/Features/Dictation/Service/DictationCueRunner.swift
+run DictationFieldTests    Notchcast/Features/Dictation/Model/DictationModel.swift \
+                           Notchcast/Features/Dictation/Model/DictationAudioChunks.swift \
+                           Notchcast/Features/Dictation/Model/DictationMode.swift \
+                           Notchcast/Features/Dictation/Model/DictationDestination.swift \
+                           Notchcast/Features/Dictation/Model/DictationTextFormatter.swift \
+                           Notchcast/Features/Dictation/Service/DictationCoordinator.swift \
+                           Notchcast/Features/Dictation/Service/DictationInsertionContext.swift \
+                           Notchcast/Features/AI/UI/ChatComposerTextView.swift \
+                           Notchcast/Features/TextInjection/Service/*.swift \
+                           Notchcast/Features/Snippets/Model/*.swift \
+                           Notchcast/Platform/AccessibilityText.swift \
+                           Notchcast/Platform/PasteboardFiles.swift \
+                           Notchcast/Platform/Appearance.swift Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run DictationVolumeTests   Notchcast/Features/Dictation/Model/DictationVolumeSnapshot.swift \
+                           Notchcast/Features/Dictation/Service/DictationAudioDucker.swift \
+                           Notchcast/Platform/AppPaths.swift
+run index -O DictationPerformanceTests Notchcast/Platform/ProcessExit.swift \
+                           Notchcast/Features/Dictation/Model/DictationModel.swift \
+                           Notchcast/Features/Dictation/Service/DictationWire.swift \
+                           Notchcast/Platform/PipeFraming.swift
+run DictationInferenceTests Notchcast/Features/Dictation/Model/DictationAudioChunks.swift \
+    Notchcast/Features/Dictation/Service/DictationSpectrum.swift \
+    Notchcast/Features/Dictation/Helper/DictationTensor.swift Notchcast/Features/Dictation/Helper/DictationTokenizer.swift \
+    Notchcast/Features/Dictation/Helper/DictationMel.swift
+run PipeFramingTests      Notchcast/Platform/PipeFraming.swift Notchcast/Platform/ProcessLink.swift \
+                           Notchcast/Platform/ProcessExit.swift Notchcast/App/ProcessRole.swift \
+                           Notchcast/App/ProcessLink+Role.swift Notchcast/Platform/LaunchedExecutable.swift
+run SharedStateMirrorTests Notchcast/App/SharedStateMirror.swift Notchcast/App/ProcessRole.swift \
+                           Notchcast/Platform/NotificationToken.swift
+run DictationWorkerTests   Notchcast/Features/Dictation/Model/DictationModel.swift \
+                           Notchcast/Features/Dictation/Model/DictationIdleRelease.swift \
+                           Notchcast/Features/Dictation/Service/DictationWire.swift \
+                           Notchcast/Platform/PipeFraming.swift \
+                           Notchcast/Features/Dictation/Service/DictationWorker.swift \
+                           Notchcast/Features/Dictation/Service/DictationModelStore.swift \
+                           Notchcast/Features/Dictation/Service/DictationModelDownloader.swift \
+                           Notchcast/Platform/ProcessExit.swift Notchcast/Platform/AppPaths.swift
+run HotKeyTests            Notchcast/Features/HotKeys/Model/DoubleTapModifier.swift \
+                           Notchcast/Features/HotKeys/Model/ModifierKey.swift \
+                           Notchcast/Features/HotKeys/Model/ModifierKeyDetector.swift \
+                           Notchcast/Features/HotKeys/Model/DoubleTapDetector.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyBinding.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeySpelling.swift \
+                           Notchcast/Features/HotKeys/Model/HyperKey.swift \
+                           Notchcast/Features/HotKeys/Model/HIDKeyMapping.swift \
+                           Notchcast/Platform/ASCIIKeyboardLayout.swift \
+                           Notchcast/Features/HotKeys/Service/KeyShortcut.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyAction.swift \
+                           Notchcast/Features/QuickActions/Model/QuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/BuiltInQuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/CustomQuickAction.swift \
+                           Notchcast/Features/Launcher/Model/CommandID.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/SystemActions/Model/SystemAction.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/Snippets/Model/Snippet.swift \
+                           Notchcast/Platform/LocalizedResource.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run CalloutTests           Notchcast/Platform/Appearance.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/InterfaceMetrics.swift \
+                           Notchcast/Features/HotKeys/UI/CalloutPlacement.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run IconCacheTests         Notchcast/Platform/Appearance.swift \
+                           Notchcast/Platform/Images/IconCache.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run EntryIconTests         Notchcast/Platform/Appearance.swift \
+                           Notchcast/Platform/Images/IconCache.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/Platform/Images/FileIconStamp.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run ExtensionIconTests     Notchcast/Platform/Appearance.swift \
+                           Notchcast/Platform/AppDisplayName.swift \
+                           Notchcast/Platform/Images/IconCache.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/Platform/Compression/Zlib.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/DesignSystem/InterfaceMetrics.swift \
+                           Notchcast/Features/Extensions/Model/ExtensionBootConfig.swift \
+                           Notchcast/Features/Extensions/Model/ExtensionLaunchType.swift \
+                           Notchcast/Features/Extensions/Model/ExtensionManifest.swift \
+                           Notchcast/Features/Extensions/Model/ExtensionRefreshPolicy.swift \
+                           Notchcast/Features/Extensions/Model/ExtensionRefreshState.swift \
+                           Notchcast/Features/Extensions/Model/RenderNode.swift \
+                           Notchcast/Features/Extensions/Service/ExtensionCatalog.swift \
+                           Notchcast/Features/Extensions/Service/ExtensionFetcher.swift \
+                           Notchcast/Platform/ProcessExit.swift \
+                           Notchcast/Features/Extensions/Service/ExtensionNodeShims.swift \
+                           Notchcast/Features/Extensions/Service/ExtensionRuntime.swift \
+                           Notchcast/Features/Extensions/Service/ExtensionIconCache.swift \
+                           Notchcast/Features/Extensions/UI/ExtensionAnimatedImage.swift \
+                           Notchcast/Features/Extensions/UI/ExtensionImage.swift \
+                           Notchcast/Features/Clipboard/Model/ColorValue.swift \
+                           Notchcast/Features/Clipboard/Model/ColorSpaces.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run SystemActionTests      Notchcast/Features/SystemActions/Model/SystemAction.swift \
+                           Notchcast/Platform/LocalizedResource.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run MicrophoneMuteTests    Notchcast/Features/SystemActions/Service/SystemActionFailure.swift \
+                           Notchcast/Features/SystemActions/Service/SystemActionRunner+Microphone.swift
+run VolumeTests            Notchcast/Features/SystemActions/Model/VolumeLevel.swift
+run WindowCommandTests     Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCycle.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowActionMemory.swift \
+                           Notchcast/Platform/LocalizedResource.swift
+run WindowPresetTests      Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowShortcutPreset.swift \
+                           Notchcast/Features/HotKeys/Model/DoubleTapModifier.swift \
+                           Notchcast/Features/HotKeys/Model/ModifierKey.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyBinding.swift \
+                           Notchcast/Features/HotKeys/Model/HyperKey.swift \
+                           Notchcast/Features/HotKeys/Model/HIDKeyMapping.swift \
+                           Notchcast/Platform/ASCIIKeyboardLayout.swift \
+                           Notchcast/Features/HotKeys/Service/KeyShortcut.swift \
+                           Notchcast/Platform/LocalizedResource.swift
+run SpaceGestureTests      Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/WindowManagement/Model/SpaceGesture.swift \
+                           Notchcast/Platform/LocalizedResource.swift
+run WindowLayoutTests      Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCycle.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutAnchor.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutDisplay.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayout.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutGeometry.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutPlan.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutStore.swift \
+                           Notchcast/Features/WindowManagement/Model/CustomWindowSize.swift \
+                           Notchcast/Features/WindowManagement/Model/CustomWindowSizeStore.swift \
+                           Notchcast/Platform/LocalizedResource.swift
+run DeepLinkTests          Notchcast/Features/DeepLinks/Model/DeepLink.swift \
+                           Notchcast/Features/DeepLinks/Model/DeepLinkInput.swift \
+                           Notchcast/Features/DeepLinks/Model/DeepLinkConsentPolicy.swift \
+                           Notchcast/Features/DeepLinks/Model/DeepLinkSource.swift \
+                           Notchcast/Features/DeepLinks/Model/CustomWindowSize+DeepLink.swift \
+                           Notchcast/Features/Settings/SettingsTab.swift \
+                           Notchcast/Features/Launcher/Model/CommandID.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyAction.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyAction+EntryID.swift \
+                           Notchcast/Features/QuickActions/Model/QuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/BuiltInQuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/CustomQuickAction.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/SystemActions/Model/SystemAction.swift \
+                           Notchcast/Features/CustomCommands/Model/CustomCommand.swift \
+                           Notchcast/Features/AppleShortcuts/Model/AppleShortcut.swift \
+                           Notchcast/Features/Snippets/Model/Snippet.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCycle.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutAnchor.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutDisplay.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayout.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutGeometry.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomLayoutKind.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomLayoutEngine.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomGrid.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomWindow.swift \
+                           Notchcast/Features/WindowManagement/Model/Room.swift \
+                           Notchcast/Features/WindowManagement/Model/CustomWindowSize.swift \
+                           Notchcast/Platform/LocalizedResource.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run WindowRoomTests        Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCycle.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutAnchor.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutDisplay.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayout.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutGeometry.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutPlan.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomLayoutKind.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomLayoutEngine.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomGrid.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomWindow.swift \
+                           Notchcast/Features/WindowManagement/Model/Room.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomWindowMatcher.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomParking.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomPlan.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomArrangement.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomStore.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomMinimumSizeStore.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomParkingLedger.swift \
+                           Notchcast/Platform/LocalizedResource.swift
+run WindowFileTests        Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCycle.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutAnchor.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutDisplay.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayout.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutGeometry.swift \
+                           Notchcast/Features/WindowManagement/Model/CustomWindowSize.swift \
+                           Notchcast/Features/WindowManagement/Model/Room.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomWindow.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomLayoutKind.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomGrid.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomLayoutEngine.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowManagementFileFormat.swift \
+                           Notchcast/Features/Settings/Model/SettingsFileJSON.swift \
+                           Notchcast/Features/Settings/Model/SettingsFileIdentity.swift \
+                           Notchcast/Platform/LocalizedResource.swift
+run CustomCommandTests     Notchcast/Platform/PseudoTerminal.swift \
+                           Notchcast/Platform/ProcessExit.swift \
+                           Notchcast/Features/CustomCommands/Model/CustomCommand.swift \
+                           Notchcast/Features/CustomCommands/Model/RaycastScriptImport.swift \
+                           Notchcast/Features/CustomCommands/UI/CustomCommandEditorSession.swift \
+                           Notchcast/Features/CustomCommands/Service/ShellCommandRunner.swift
+run CustomCommandListTests Notchcast/Features/CustomCommands/Model/CustomCommand.swift \
+                             Notchcast/Features/CustomCommands/UI/CustomCommandListScreen.swift
+run UninstallCoordinatorTests Notchcast/Features/Uninstall/Model/*.swift \
+                           Notchcast/Features/Uninstall/UI/UninstallCoordinator.swift
+run UninstallTests         Notchcast/Features/Uninstall/Model/UninstallTarget.swift \
+                           Notchcast/Features/Uninstall/Model/UninstallSearchRoot.swift \
+                           Notchcast/Features/Uninstall/Model/UninstallRules.swift \
+                           Notchcast/Features/Uninstall/Model/UninstallProtection.swift \
+                           Notchcast/Features/Uninstall/Model/UninstallPlan.swift
+run QuicklinkTests         Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkStore.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkArchive.swift \
+                           Notchcast/Features/Quicklinks/Model/RaycastQuicklinkImport.swift \
+                           Notchcast/Features/Quicklinks/UI/QuicklinkEditorSession.swift
+run QuicklinkCoordinatorTests Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkStore.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkArchive.swift \
+                           Notchcast/Features/Quicklinks/UI/QuicklinkCoordinator.swift \
+                           Notchcast/Features/Quicklinks/UI/QuicklinkEditorSession.swift \
+                           Notchcast/Features/Quicklinks/UI/QuicklinkArgumentsAccessory.swift \
+                           Notchcast/Features/Snippets/Model/Snippet.swift \
+                           Notchcast/Features/Snippets/Model/SnippetTemplateEngine.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run slow SnippetsTests     Notchcast/Platform/NotificationToken.swift \
+                           Notchcast/Platform/HealthTicker.swift \
+                           Notchcast/Platform/AccessibilityText.swift \
+                           Notchcast/Features/Snippets/Model/*.swift \
+                           Notchcast/Features/Snippets/Service/*.swift $SYNC \
+                           Notchcast/Features/Snippets/UI/SnippetEditorSession.swift \
+                           Notchcast/Features/Snippets/UI/SnippetArgumentsState.swift \
+                           Notchcast/Features/TextInjection/Service/*.swift
+run NotesTests             Notchcast/Platform/Signposts.swift \
                            $L/SearchRelevance.swift \
-                           Tinycast/Features/Notes/Model/*.swift \
-                           Tinycast/Features/Notes/Service/*.swift $SYNC
-run NotesEditorTests       Tinycast/Platform/Signposts.swift \
-                           Tinycast/Platform/Appearance.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/InterfaceMetrics.swift \
-                           Tinycast/Platform/NotificationToken.swift \
-                           Tinycast/Features/TextInjection/Service/InjectableTextView.swift \
-                           Tinycast/Features/Notes/Model/NoteDocument.swift \
-                           Tinycast/Features/Notes/Model/NoteTitle.swift \
-                           Tinycast/Features/Notes/Model/NoteMarkdown.swift \
-                           Tinycast/Features/Notes/Model/NoteMarkdownParser.swift \
-                           Tinycast/Features/Notes/Model/NoteInlineScanner.swift \
-                           Tinycast/Features/Notes/Model/NoteEditPlan.swift \
-                           Tinycast/Features/Notes/Model/NoteEditAction.swift \
-                           Tinycast/Features/Notes/Model/NoteFormatting.swift \
-                           Tinycast/Features/Notes/Model/NoteMarkdownEditing.swift \
-                           Tinycast/Features/Notes/Model/NoteRevealPolicy.swift \
-                           Tinycast/Features/Notes/UI/NoteMarkdownTypography.swift \
-                           Tinycast/Features/Notes/UI/NoteBlockDecoration.swift \
-                           Tinycast/Features/Notes/UI/NoteMarkdownStyler.swift \
-                           Tinycast/Features/Notes/UI/NoteMarkdownRenderer.swift \
-                           Tinycast/Features/Notes/UI/NoteCheckboxGeometry.swift \
-                           Tinycast/Features/Notes/UI/NoteBlockLayoutFragment.swift \
-                           Tinycast/Features/Notes/UI/NoteLayoutFragmentProvider.swift \
-                           Tinycast/Features/Notes/UI/NoteTextViewEditing.swift \
-                           Tinycast/Features/Notes/UI/NoteTextView.swift \
-                           Tinycast/Features/Notes/UI/NoteEditorView.swift \
-                           Tinycast/DesignSystem/IconTint.swift
+                           Notchcast/Features/Notes/Model/*.swift \
+                           Notchcast/Features/Notes/Service/*.swift $SYNC
+run NotesEditorTests       Notchcast/Platform/Signposts.swift \
+                           Notchcast/Platform/Appearance.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/InterfaceMetrics.swift \
+                           Notchcast/Platform/NotificationToken.swift \
+                           Notchcast/Features/TextInjection/Service/InjectableTextView.swift \
+                           Notchcast/Features/Notes/Model/NoteDocument.swift \
+                           Notchcast/Features/Notes/Model/NoteTitle.swift \
+                           Notchcast/Features/Notes/Model/NoteMarkdown.swift \
+                           Notchcast/Features/Notes/Model/NoteMarkdownParser.swift \
+                           Notchcast/Features/Notes/Model/NoteInlineScanner.swift \
+                           Notchcast/Features/Notes/Model/NoteEditPlan.swift \
+                           Notchcast/Features/Notes/Model/NoteEditAction.swift \
+                           Notchcast/Features/Notes/Model/NoteFormatting.swift \
+                           Notchcast/Features/Notes/Model/NoteMarkdownEditing.swift \
+                           Notchcast/Features/Notes/Model/NoteRevealPolicy.swift \
+                           Notchcast/Features/Notes/UI/NoteMarkdownTypography.swift \
+                           Notchcast/Features/Notes/UI/NoteBlockDecoration.swift \
+                           Notchcast/Features/Notes/UI/NoteMarkdownStyler.swift \
+                           Notchcast/Features/Notes/UI/NoteMarkdownRenderer.swift \
+                           Notchcast/Features/Notes/UI/NoteCheckboxGeometry.swift \
+                           Notchcast/Features/Notes/UI/NoteBlockLayoutFragment.swift \
+                           Notchcast/Features/Notes/UI/NoteLayoutFragmentProvider.swift \
+                           Notchcast/Features/Notes/UI/NoteTextViewEditing.swift \
+                           Notchcast/Features/Notes/UI/NoteTextView.swift \
+                           Notchcast/Features/Notes/UI/NoteEditorView.swift \
+                           Notchcast/DesignSystem/IconTint.swift
 run -O index NotesEditorPerformanceTests \
-                           Tinycast/Platform/Signposts.swift \
-                           Tinycast/Platform/Appearance.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/InterfaceMetrics.swift \
-                           Tinycast/Platform/NotificationToken.swift \
-                           Tinycast/Features/TextInjection/Service/InjectableTextView.swift \
-                           Tinycast/Features/Notes/Model/NoteDocument.swift \
-                           Tinycast/Features/Notes/Model/NoteTitle.swift \
-                           Tinycast/Features/Notes/Model/NoteMarkdown.swift \
-                           Tinycast/Features/Notes/Model/NoteMarkdownParser.swift \
-                           Tinycast/Features/Notes/Model/NoteInlineScanner.swift \
-                           Tinycast/Features/Notes/Model/NoteEditPlan.swift \
-                           Tinycast/Features/Notes/Model/NoteEditAction.swift \
-                           Tinycast/Features/Notes/Model/NoteFormatting.swift \
-                           Tinycast/Features/Notes/Model/NoteMarkdownEditing.swift \
-                           Tinycast/Features/Notes/Model/NoteRevealPolicy.swift \
-                           Tinycast/Features/Notes/UI/NoteMarkdownTypography.swift \
-                           Tinycast/Features/Notes/UI/NoteBlockDecoration.swift \
-                           Tinycast/Features/Notes/UI/NoteMarkdownStyler.swift \
-                           Tinycast/Features/Notes/UI/NoteMarkdownRenderer.swift \
-                           Tinycast/Features/Notes/UI/NoteCheckboxGeometry.swift \
-                           Tinycast/Features/Notes/UI/NoteBlockLayoutFragment.swift \
-                           Tinycast/Features/Notes/UI/NoteLayoutFragmentProvider.swift \
-                           Tinycast/Features/Notes/UI/NoteTextViewEditing.swift \
-                           Tinycast/Features/Notes/UI/NoteTextView.swift \
-                           Tinycast/Features/Notes/UI/NoteEditorView.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run slow -O RaycastTests   Tinycast/Features/Backup/Model/RaycastImportError.swift \
-                           Tinycast/Features/Backup/Service/RaycastDecoder.swift \
-                           Tinycast/Features/Backup/Service/Scrypt.swift \
-                           Tinycast/Platform/Compression/Zlib.swift \
-                           Tinycast/Features/Clipboard/Model/RaycastClipboardImport.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardStore.swift \
-                           Tinycast/Platform/Images/ImageDerivative.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFilter.swift \
-                           Tinycast/Features/Clipboard/Model/ClipboardFileKind.swift \
-                           Tinycast/Features/Clipboard/Model/ColorValue.swift \
-                           Tinycast/Features/Clipboard/Model/ColorFormat.swift \
-                           Tinycast/Features/Clipboard/Model/ColorSpaces.swift
-run CloudSyncTests         Tinycast/Features/CloudSync/Model/*.swift \
-                           Tinycast/Features/Settings/Model/SettingsFileKey.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run SettingsBackupTests    Tinycast/Features/Settings/AppSettingsKey.swift \
-                           Tinycast/Features/Backup/Model/SettingsBackupCoverage.swift
-run HyperKeyEngineTests    Tinycast/Features/HotKeys/Model/HyperKeyEngine.swift \
-                           Tinycast/Features/HotKeys/Model/PhysicalHyperKeyPress.swift \
-                           Tinycast/Features/HotKeys/Model/HyperKey.swift \
-                           Tinycast/Features/HotKeys/Model/HIDKeyMapping.swift \
-                           Tinycast/Features/HotKeys/Model/ModifierKey.swift \
-                           Tinycast/Features/HotKeys/Model/DoubleTapModifier.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyBinding.swift \
-                           Tinycast/Features/HotKeys/Service/KeyShortcut.swift \
-                           Tinycast/Platform/ASCIIKeyboardLayout.swift
-run HyperKeyTests          Tinycast/Features/HotKeys/Model/HIDKeyMapping.swift \
-                           Tinycast/Features/HotKeys/Model/HyperKeyConflictPolicy.swift \
-                           Tinycast/Features/HotKeys/Service/KeyboardRemapper.swift \
-                           Tinycast/Features/HotKeys/Service/RemapInstanceLock.swift \
+                           Notchcast/Platform/Signposts.swift \
+                           Notchcast/Platform/Appearance.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/InterfaceMetrics.swift \
+                           Notchcast/Platform/NotificationToken.swift \
+                           Notchcast/Features/TextInjection/Service/InjectableTextView.swift \
+                           Notchcast/Features/Notes/Model/NoteDocument.swift \
+                           Notchcast/Features/Notes/Model/NoteTitle.swift \
+                           Notchcast/Features/Notes/Model/NoteMarkdown.swift \
+                           Notchcast/Features/Notes/Model/NoteMarkdownParser.swift \
+                           Notchcast/Features/Notes/Model/NoteInlineScanner.swift \
+                           Notchcast/Features/Notes/Model/NoteEditPlan.swift \
+                           Notchcast/Features/Notes/Model/NoteEditAction.swift \
+                           Notchcast/Features/Notes/Model/NoteFormatting.swift \
+                           Notchcast/Features/Notes/Model/NoteMarkdownEditing.swift \
+                           Notchcast/Features/Notes/Model/NoteRevealPolicy.swift \
+                           Notchcast/Features/Notes/UI/NoteMarkdownTypography.swift \
+                           Notchcast/Features/Notes/UI/NoteBlockDecoration.swift \
+                           Notchcast/Features/Notes/UI/NoteMarkdownStyler.swift \
+                           Notchcast/Features/Notes/UI/NoteMarkdownRenderer.swift \
+                           Notchcast/Features/Notes/UI/NoteCheckboxGeometry.swift \
+                           Notchcast/Features/Notes/UI/NoteBlockLayoutFragment.swift \
+                           Notchcast/Features/Notes/UI/NoteLayoutFragmentProvider.swift \
+                           Notchcast/Features/Notes/UI/NoteTextViewEditing.swift \
+                           Notchcast/Features/Notes/UI/NoteTextView.swift \
+                           Notchcast/Features/Notes/UI/NoteEditorView.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run slow -O RaycastTests   Notchcast/Features/Backup/Model/RaycastImportError.swift \
+                           Notchcast/Features/Backup/Service/RaycastDecoder.swift \
+                           Notchcast/Features/Backup/Service/Scrypt.swift \
+                           Notchcast/Platform/Compression/Zlib.swift \
+                           Notchcast/Features/Clipboard/Model/RaycastClipboardImport.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardStore.swift \
+                           Notchcast/Platform/Images/ImageDerivative.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFilter.swift \
+                           Notchcast/Features/Clipboard/Model/ClipboardFileKind.swift \
+                           Notchcast/Features/Clipboard/Model/ColorValue.swift \
+                           Notchcast/Features/Clipboard/Model/ColorFormat.swift \
+                           Notchcast/Features/Clipboard/Model/ColorSpaces.swift
+run CloudSyncTests         Notchcast/Features/CloudSync/Model/*.swift \
+                           Notchcast/Features/Settings/Model/SettingsFileKey.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run SettingsBackupTests    Notchcast/Features/Settings/AppSettingsKey.swift \
+                           Notchcast/Features/Backup/Model/SettingsBackupCoverage.swift
+run HyperKeyEngineTests    Notchcast/Features/HotKeys/Model/HyperKeyEngine.swift \
+                           Notchcast/Features/HotKeys/Model/PhysicalHyperKeyPress.swift \
+                           Notchcast/Features/HotKeys/Model/HyperKey.swift \
+                           Notchcast/Features/HotKeys/Model/HIDKeyMapping.swift \
+                           Notchcast/Features/HotKeys/Model/ModifierKey.swift \
+                           Notchcast/Features/HotKeys/Model/DoubleTapModifier.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyBinding.swift \
+                           Notchcast/Features/HotKeys/Service/KeyShortcut.swift \
+                           Notchcast/Platform/ASCIIKeyboardLayout.swift
+run HyperKeyTests          Notchcast/Features/HotKeys/Model/HIDKeyMapping.swift \
+                           Notchcast/Features/HotKeys/Model/HyperKeyConflictPolicy.swift \
+                           Notchcast/Features/HotKeys/Service/KeyboardRemapper.swift \
+                           Notchcast/Features/HotKeys/Service/RemapInstanceLock.swift \
                            Tests/HyperKeyFixtures.swift
-run HotKeyDispatchTests    Tinycast/Features/HotKeys/Model/DoubleTapModifier.swift \
-                           Tinycast/Features/HotKeys/Model/ModifierKey.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyBinding.swift \
-                           Tinycast/Features/HotKeys/Model/HyperKey.swift \
-                           Tinycast/Features/HotKeys/Model/HIDKeyMapping.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyAction.swift \
-                           Tinycast/Features/HotKeys/Service/KeyShortcut.swift \
-                           Tinycast/Features/HotKeys/Service/HotKeyManager.swift \
-                           Tinycast/Platform/ASCIIKeyboardLayout.swift \
+run HotKeyDispatchTests    Notchcast/Features/HotKeys/Model/DoubleTapModifier.swift \
+                           Notchcast/Features/HotKeys/Model/ModifierKey.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyBinding.swift \
+                           Notchcast/Features/HotKeys/Model/HyperKey.swift \
+                           Notchcast/Features/HotKeys/Model/HIDKeyMapping.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyAction.swift \
+                           Notchcast/Features/HotKeys/Service/KeyShortcut.swift \
+                           Notchcast/Features/HotKeys/Service/HotKeyManager.swift \
+                           Notchcast/Platform/ASCIIKeyboardLayout.swift \
                            Tests/HotKeyDispatchFixtures.swift
-run SettingsFileTests      Tinycast/Features/Settings/Model/*.swift \
-                           Tinycast/Features/Settings/Service/SettingsFileMonitor.swift \
-                           Tinycast/Features/Settings/Service/SettingsFileRepository.swift \
-                           Tinycast/Platform/AppPaths.swift
-run BackupArchiveTests     Tinycast/Platform/AppPaths.swift \
-                           Tinycast/Features/Backup/Model/BackupArchive.swift \
-                           Tinycast/Features/Backup/Model/BackupBundle.swift \
-                           Tinycast/Features/Backup/Model/BackupCategory.swift \
-                           Tinycast/DesignSystem/IconTint.swift \
-                           Tinycast/Features/Backup/Model/BackupClipboardItem.swift \
-                           Tinycast/Features/Backup/Model/BackupManifest.swift \
-                           Tinycast/Features/Backup/Service/BackupStaging.swift \
-                           Tinycast/Features/Backup/Model/SettingsBackup.swift \
-                           Tinycast/Features/CustomCommands/Model/CustomCommand.swift \
-                           Tinycast/Features/Quicklinks/Model/Quicklink.swift \
-                           Tinycast/Features/Quicklinks/Model/QuicklinkDestination.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCommand.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowCycle.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutAnchor.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutDisplay.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayout.swift \
-                           Tinycast/Features/WindowManagement/Model/WindowLayoutGeometry.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomLayoutKind.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomLayoutEngine.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomGrid.swift \
-                           Tinycast/Features/WindowManagement/Model/RoomWindow.swift \
-                           Tinycast/Features/WindowManagement/Model/Room.swift \
-                           Tinycast/Features/WindowManagement/Model/CustomWindowSize.swift \
-                           Tinycast/Features/HotKeys/Model/HotKeyBinding.swift \
-                           Tinycast/Features/HotKeys/Model/ModifierKey.swift \
-                           Tinycast/Features/HotKeys/Model/HyperKey.swift \
-                           Tinycast/Features/HotKeys/Model/HIDKeyMapping.swift \
-                           Tinycast/Features/HotKeys/Model/DoubleTapModifier.swift \
-                           Tinycast/Features/HotKeys/Service/KeyShortcut.swift \
-                           Tinycast/Platform/ASCIIKeyboardLayout.swift \
-                           Tinycast/Platform/LocalizedResource.swift
-E=Tinycast/Features/Extensions
+run SettingsFileTests      Notchcast/Features/Settings/Model/*.swift \
+                           Notchcast/Features/Settings/Service/SettingsFileMonitor.swift \
+                           Notchcast/Features/Settings/Service/SettingsFileRepository.swift \
+                           Notchcast/Platform/AppPaths.swift
+run BackupArchiveTests     Notchcast/Platform/AppPaths.swift \
+                           Notchcast/Features/Backup/Model/BackupArchive.swift \
+                           Notchcast/Features/Backup/Model/BackupBundle.swift \
+                           Notchcast/Features/Backup/Model/BackupCategory.swift \
+                           Notchcast/DesignSystem/IconTint.swift \
+                           Notchcast/Features/Backup/Model/BackupClipboardItem.swift \
+                           Notchcast/Features/Backup/Model/BackupManifest.swift \
+                           Notchcast/Features/Backup/Service/BackupStaging.swift \
+                           Notchcast/Features/Backup/Model/SettingsBackup.swift \
+                           Notchcast/Features/CustomCommands/Model/CustomCommand.swift \
+                           Notchcast/Features/Quicklinks/Model/Quicklink.swift \
+                           Notchcast/Features/Quicklinks/Model/QuicklinkDestination.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCommand.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowCycle.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowPlacementEngine.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutAnchor.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutDisplay.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayout.swift \
+                           Notchcast/Features/WindowManagement/Model/WindowLayoutGeometry.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomLayoutKind.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomLayoutEngine.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomGrid.swift \
+                           Notchcast/Features/WindowManagement/Model/RoomWindow.swift \
+                           Notchcast/Features/WindowManagement/Model/Room.swift \
+                           Notchcast/Features/WindowManagement/Model/CustomWindowSize.swift \
+                           Notchcast/Features/HotKeys/Model/HotKeyBinding.swift \
+                           Notchcast/Features/HotKeys/Model/ModifierKey.swift \
+                           Notchcast/Features/HotKeys/Model/HyperKey.swift \
+                           Notchcast/Features/HotKeys/Model/HIDKeyMapping.swift \
+                           Notchcast/Features/HotKeys/Model/DoubleTapModifier.swift \
+                           Notchcast/Features/HotKeys/Service/KeyShortcut.swift \
+                           Notchcast/Platform/ASCIIKeyboardLayout.swift \
+                           Notchcast/Platform/LocalizedResource.swift
+E=Notchcast/Features/Extensions
 run SymbolsTests           $E/Service/SymbolCatalog.swift
 run ExtensionCleanupTests  $E/Service/ExtensionCleanup.swift \
                            $E/Service/ExtensionCatalog.swift \
-                           Tinycast/Platform/AppDisplayName.swift \
+                           Notchcast/Platform/AppDisplayName.swift \
                            $E/Model/ExtensionManifest.swift \
                            $E/Model/ExtensionLaunchType.swift \
                            $E/Model/ExtensionRefreshPolicy.swift \
                            $E/Model/ExtensionRefreshState.swift
 run ExtensionRefreshTests  $E/Model/ExtensionManifest.swift \
-                           Tinycast/Platform/AppDisplayName.swift \
+                           Notchcast/Platform/AppDisplayName.swift \
                            $E/Model/ExtensionLaunchType.swift \
                            $E/Model/ExtensionRefreshPolicy.swift \
                            $E/Model/ExtensionRefreshState.swift
@@ -816,12 +816,12 @@ run slow ExtensionTests    -parse-as-library \
                            $E/Service/ExtensionCommandMetadataStore.swift \
                            $E/UI/ExtensionMenuBarController.swift \
                            $E/UI/ExtensionMenuBarImage.swift \
-                           Tinycast/Platform/Appearance.swift \
-                           Tinycast/Platform/AppDisplayName.swift \
-                           Tinycast/Platform/Images/IconCache.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/DesignSystem/InterfaceMetrics.swift \
+                           Notchcast/Platform/Appearance.swift \
+                           Notchcast/Platform/AppDisplayName.swift \
+                           Notchcast/Platform/Images/IconCache.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/DesignSystem/InterfaceMetrics.swift \
                            $E/Model/ExtensionBootConfig.swift \
                            $E/Model/ExtensionDeepLink.swift \
                            $E/Model/ExtensionLaunchType.swift \
@@ -836,7 +836,7 @@ run slow ExtensionTests    -parse-as-library \
                            $E/Model/ExtensionSearchAccessory.swift \
                            $E/Service/ExtensionCatalog.swift \
                            $E/Service/ExtensionFetcher.swift \
-                           Tinycast/Platform/ProcessExit.swift \
+                           Notchcast/Platform/ProcessExit.swift \
                            $E/Service/ExtensionIconCache.swift \
                            $E/Service/ExtensionNodeShims.swift \
                            $E/Service/ExtensionRuntime.swift \
@@ -846,180 +846,180 @@ run slow ExtensionTests    -parse-as-library \
                            $E/UI/ExtensionImage.swift \
                            $E/UI/ExtensionScreen.swift \
                            $L/SearchRelevance.swift \
-                           Tinycast/Platform/Compression/Zlib.swift \
-                           Tinycast/Features/Clipboard/Model/ColorValue.swift \
-                           Tinycast/Features/Clipboard/Model/ColorSpaces.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run SettingsHistoryTests   Tinycast/Features/Settings/SettingsTab.swift \
-                           Tinycast/Features/Settings/SettingsHistory.swift \
-                           Tinycast/Features/Settings/SettingsAnchor.swift \
-                           Tinycast/Features/Settings/SettingsNavigationState.swift \
-                           Tinycast/Features/Settings/SettingsSearchCatalog.swift \
+                           Notchcast/Platform/Compression/Zlib.swift \
+                           Notchcast/Features/Clipboard/Model/ColorValue.swift \
+                           Notchcast/Features/Clipboard/Model/ColorSpaces.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run SettingsHistoryTests   Notchcast/Features/Settings/SettingsTab.swift \
+                           Notchcast/Features/Settings/SettingsHistory.swift \
+                           Notchcast/Features/Settings/SettingsAnchor.swift \
+                           Notchcast/Features/Settings/SettingsNavigationState.swift \
+                           Notchcast/Features/Settings/SettingsSearchCatalog.swift \
                            $L/SearchRelevance.swift \
-                           Tinycast/Platform/LocalizedResource.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run UpdatesTests           Tinycast/Features/Updates/Model/*.swift \
-                           Tinycast/Features/Updates/Service/BundleSignature.swift \
-                           Tinycast/Features/Updates/Service/UpdateSignature.swift
-run UpdateCheckTests       Tinycast/Features/Updates/Model/*.swift \
-                           Tinycast/Features/Updates/Service/UpdateCheckStore.swift \
-                           Tinycast/Platform/AppPaths.swift
-run SupportTests           Tinycast/Features/Support/Model/*.swift
-run AIProviderTests        Tinycast/Features/Settings/AppSettingsKey.swift \
-                           Tinycast/Features/AI/Model/*.swift \
-                           Tinycast/Features/AI/Settings/AISettingsStore.swift \
-                           Tinycast/Features/AI/Service/CodexAppServerClient.swift \
-                           Tinycast/Features/AI/Service/InstalledAIProbe.swift \
-                           Tinycast/Platform/ExecutableLocator.swift Tinycast/Platform/ProcessExit.swift
-run PlanUsageTests         Tinycast/Features/Settings/AppSettingsKey.swift \
-                           Tinycast/Features/AI/Model/*.swift \
-                           Tinycast/Features/AI/Service/PlanUsageMonitor.swift \
-                           Tinycast/Platform/NotificationToken.swift
-run OpenCodeMCPTests       Tinycast/Features/AI/Model/*.swift \
-                           Tinycast/Platform/LoopbackListener.swift \
-                           Tinycast/Platform/ExecutableLocator.swift Tinycast/Platform/ProcessExit.swift \
-                           Tinycast/Features/AI/Service/AIProvider.swift \
-                           Tinycast/Features/AI/Service/AIToolLoopProvider.swift \
-                           Tinycast/Features/AI/Service/InstalledCLIProvider.swift \
-                           Tinycast/Features/AI/Service/OpenCodeMCPBridge.swift
-run AIChatTests            Tinycast/Features/AI/Model/AIRequest.swift \
-                           Tinycast/Features/AI/Model/AIConnection.swift \
-                           Tinycast/Features/AI/Model/AIConversationOpenPolicy.swift \
-                           Tinycast/Features/AI/Model/AppleIntelligence.swift \
-                           Tinycast/Features/AI/Model/AIAttachmentPolicy.swift \
-                           Tinycast/Features/AI/Model/AIRetention.swift \
-                           Tinycast/Features/AI/Model/AITool.swift \
-                           Tinycast/Features/AI/Model/JSONValue.swift \
-                           Tinycast/Features/AI/Model/ChatMessage.swift \
-                           Tinycast/Features/AI/Model/ChatSession.swift \
-                           Tinycast/Features/AI/Model/ChatPreset.swift \
-                           Tinycast/Features/AI/Model/ChatChoices.swift \
-                           Tinycast/Features/AI/Model/ChatReferences.swift \
-                           Tinycast/Features/AI/Model/ChatTitle.swift \
-                           Tinycast/Features/AI/Model/ChatFind.swift \
-                           Tinycast/Features/AI/Model/ChatCitations.swift \
-                           Tinycast/Features/AI/Model/ChatToolScope.swift \
-                           Tinycast/Features/AI/Model/MarkdownBlock.swift \
-                           Tinycast/Features/AI/Model/MarkdownMath.swift \
-                           Tinycast/Features/AI/Model/MathFormula.swift \
-                           Tinycast/Features/AI/Model/MathNode.swift \
-                           Tinycast/Features/AI/Model/MathSymbolCatalog.swift \
-                           Tinycast/Features/AI/Service/AIProvider.swift \
-                           Tinycast/Features/AI/Service/ChatHistoryStore.swift \
-                           Tinycast/Features/AI/Model/ChatSyncPayload.swift \
-                           Tinycast/Features/AI/Service/AIToolLoopProvider.swift \
-                           Tinycast/Features/AI/UI/AIChatState.swift \
-                           Tinycast/Features/AI/UI/AIChatSurfacesState.swift \
-                           Tinycast/Features/AI/UI/ChatFindState.swift
-run AIResponsesTests       Tinycast/Features/AI/Model/AIConnection.swift \
-                           Tinycast/Features/AI/Model/AppleIntelligence.swift \
-                           Tinycast/Features/AI/Model/AIModelDiscovery.swift \
-                           Tinycast/Features/AI/Model/AIRequest.swift \
-                           Tinycast/Features/AI/Model/AIRequestBody.swift \
-                           Tinycast/Features/AI/Model/AIStreamDecoder.swift \
-                           Tinycast/Features/AI/Model/AIResponsesDecoder.swift \
-                           Tinycast/Features/AI/Model/ChatReferences.swift \
-                           Tinycast/Features/AI/Model/AIThinkTagDecoder.swift \
-                           Tinycast/Features/AI/Model/AIProviderFailure.swift \
-                           Tinycast/Features/AI/Model/AITool.swift \
-                           Tinycast/Features/AI/Model/JSONValue.swift \
-                           Tinycast/Features/AI/Service/AIProvider.swift \
-                           Tinycast/Features/AI/Service/AIToolLoopProvider.swift
-run ChatMarkdownTests      Tinycast/Platform/Appearance.swift \
-                           Tinycast/DesignSystem/Theme.swift \
-                           Tinycast/Platform/Images/SystemIconTheme.swift \
-                           Tinycast/DesignSystem/InterfaceMetrics.swift \
-                           Tinycast/Features/Settings/InterfaceSize.swift \
-                           Tinycast/Features/AI/Model/AIRequest.swift \
-                           Tinycast/Features/AI/Model/AITool.swift \
-                           Tinycast/Features/AI/Model/JSONValue.swift \
-                           Tinycast/Features/AI/Model/ChatMessage.swift \
-                           Tinycast/Features/AI/Model/ChatChoices.swift \
-                           Tinycast/Features/AI/Model/ChatReferences.swift \
-                           Tinycast/Features/AI/Model/ChatCitations.swift \
-                           Tinycast/Features/AI/Model/ChatFind.swift \
-                           Tinycast/Features/AI/Model/MarkdownBlock.swift \
-                           Tinycast/Features/AI/Model/MarkdownMath.swift \
-                           Tinycast/Features/AI/Model/MathFormula.swift \
-                           Tinycast/Features/AI/Model/MathNode.swift \
-                           Tinycast/Features/AI/Model/MathSymbolCatalog.swift \
-                           Tinycast/Features/AI/Model/SyntaxGrammar.swift \
-                           Tinycast/Features/AI/Model/SyntaxHighlighter.swift \
-                           Tinycast/Features/AI/Model/SyntaxStructuredLexers.swift \
-                           Tinycast/Features/AI/UI/ChatTextHighlight.swift \
-                           Tinycast/Features/AI/UI/ChatMarkdownRenderer.swift \
-                           Tinycast/Features/AI/UI/MathAttachmentCell.swift \
-                           Tinycast/Features/AI/UI/MathBox.swift \
-                           Tinycast/Features/AI/UI/MathFont.swift \
-                           Tinycast/Features/AI/UI/MathLayoutEngine.swift \
-                           Tinycast/DesignSystem/IconTint.swift
-run SyntaxHighlightTests   Tinycast/Features/AI/Model/SyntaxGrammar.swift \
-                           Tinycast/Features/AI/Model/SyntaxHighlighter.swift \
-                           Tinycast/Features/AI/Model/SyntaxStructuredLexers.swift
-run MCPTests               Tinycast/Features/Settings/AppSettingsKey.swift \
-                           Tinycast/Features/AI/Model/AIConnection.swift \
-                           Tinycast/Features/AI/Model/AppleIntelligence.swift \
-                           Tinycast/Features/AI/Model/AITool.swift \
-                           Tinycast/Features/AI/Model/AIToolServer.swift \
-                           Tinycast/Features/AI/Model/JSONValue.swift \
-                           Tinycast/Features/MCP/Model/*.swift \
-                           Tinycast/Features/MCP/Settings/MCPSettingsStore.swift
-run -O TextDiffTests       Tinycast/Features/QuickActions/Model/TextDiffEngine.swift
-run index TextDiffPerformanceTests Tinycast/Features/QuickActions/Model/TextDiffEngine.swift
-run QuickActionTests       Tinycast/Features/Settings/AppSettingsKey.swift \
-                           Tinycast/Features/AI/Model/AIConnection.swift \
-                           Tinycast/Features/AI/Model/AppleIntelligence.swift \
-                           Tinycast/Features/AI/Model/ChatGPTSubscription.swift \
-                           Tinycast/Features/AI/Model/InstalledAI.swift \
-                           Tinycast/Features/QuickActions/Model/BuiltInQuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/CustomQuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/CustomQuickActionStore.swift \
-                           Tinycast/Features/QuickActions/Model/QuickAction.swift \
-                           Tinycast/Features/QuickActions/Model/QuickActionFailure.swift \
-                           Tinycast/Features/QuickActions/Model/QuickActionPrompt.swift \
-                           Tinycast/Features/QuickActions/Model/QuickActionSettings.swift \
-                           Tinycast/Features/QuickActions/Settings/QuickActionSettingsStore.swift \
-                           Tinycast/Platform/LocalizedResource.swift
-run AppleIntelligenceTests Tinycast/Features/Settings/AppSettingsKey.swift \
-                           Tinycast/Features/AI/Model/*.swift \
-                           Tinycast/Features/AI/Service/AIProvider.swift \
-                           Tinycast/Features/AI/Service/AppleIntelligenceProvider.swift
-run MCPOAuthTests          Tinycast/Platform/ExecutableLocator.swift \
-                           Tinycast/Platform/LoopbackListener.swift \
-                           Tinycast/Platform/ProcessExit.swift \
-                           Tinycast/Platform/KeychainSecretStore.swift \
-                           Tinycast/Features/Settings/AppSettingsKey.swift \
-                           Tinycast/Features/AI/Model/AIConnection.swift \
-                           Tinycast/Features/AI/Model/AppleIntelligence.swift \
-                           Tinycast/Features/AI/Model/AITool.swift \
-                           Tinycast/Features/AI/Model/AIToolServer.swift \
-                           Tinycast/Features/AI/Model/AIStreamDecoder.swift \
-                           Tinycast/Features/AI/Model/AIResponsesDecoder.swift \
-                           Tinycast/Features/AI/Model/ChatReferences.swift \
-                           Tinycast/Features/AI/Model/AIProviderFailure.swift \
-                           Tinycast/Features/AI/Model/AIThinkTagDecoder.swift \
-                           Tinycast/Features/AI/Model/AIRequest.swift \
-                           Tinycast/Features/AI/Model/JSONValue.swift \
-                           Tinycast/Features/MCP/Model/*.swift \
-                           Tinycast/Features/MCP/Service/*.swift $SYNC
-run slow MCPStdioTests     Tinycast/Platform/ExecutableLocator.swift \
-                           Tinycast/Platform/LoopbackListener.swift \
-                           Tinycast/Platform/ProcessExit.swift \
-                           Tinycast/Platform/KeychainSecretStore.swift \
-                           Tinycast/Features/Settings/AppSettingsKey.swift \
-                           Tinycast/Features/AI/Model/AIConnection.swift \
-                           Tinycast/Features/AI/Model/AppleIntelligence.swift \
-                           Tinycast/Features/AI/Model/AITool.swift \
-                           Tinycast/Features/AI/Model/AIToolServer.swift \
-                           Tinycast/Features/AI/Model/AIStreamDecoder.swift \
-                           Tinycast/Features/AI/Model/AIResponsesDecoder.swift \
-                           Tinycast/Features/AI/Model/ChatReferences.swift \
-                           Tinycast/Features/AI/Model/AIProviderFailure.swift \
-                           Tinycast/Features/AI/Model/AIThinkTagDecoder.swift \
-                           Tinycast/Features/AI/Model/AIRequest.swift \
-                           Tinycast/Features/AI/Model/JSONValue.swift \
-                           Tinycast/Features/MCP/Model/*.swift \
-                           Tinycast/Features/MCP/Service/*.swift $SYNC
+                           Notchcast/Platform/LocalizedResource.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run UpdatesTests           Notchcast/Features/Updates/Model/*.swift \
+                           Notchcast/Features/Updates/Service/BundleSignature.swift \
+                           Notchcast/Features/Updates/Service/UpdateSignature.swift
+run UpdateCheckTests       Notchcast/Features/Updates/Model/*.swift \
+                           Notchcast/Features/Updates/Service/UpdateCheckStore.swift \
+                           Notchcast/Platform/AppPaths.swift
+run SupportTests           Notchcast/Features/Support/Model/*.swift
+run AIProviderTests        Notchcast/Features/Settings/AppSettingsKey.swift \
+                           Notchcast/Features/AI/Model/*.swift \
+                           Notchcast/Features/AI/Settings/AISettingsStore.swift \
+                           Notchcast/Features/AI/Service/CodexAppServerClient.swift \
+                           Notchcast/Features/AI/Service/InstalledAIProbe.swift \
+                           Notchcast/Platform/ExecutableLocator.swift Notchcast/Platform/ProcessExit.swift
+run PlanUsageTests         Notchcast/Features/Settings/AppSettingsKey.swift \
+                           Notchcast/Features/AI/Model/*.swift \
+                           Notchcast/Features/AI/Service/PlanUsageMonitor.swift \
+                           Notchcast/Platform/NotificationToken.swift
+run OpenCodeMCPTests       Notchcast/Features/AI/Model/*.swift \
+                           Notchcast/Platform/LoopbackListener.swift \
+                           Notchcast/Platform/ExecutableLocator.swift Notchcast/Platform/ProcessExit.swift \
+                           Notchcast/Features/AI/Service/AIProvider.swift \
+                           Notchcast/Features/AI/Service/AIToolLoopProvider.swift \
+                           Notchcast/Features/AI/Service/InstalledCLIProvider.swift \
+                           Notchcast/Features/AI/Service/OpenCodeMCPBridge.swift
+run AIChatTests            Notchcast/Features/AI/Model/AIRequest.swift \
+                           Notchcast/Features/AI/Model/AIConnection.swift \
+                           Notchcast/Features/AI/Model/AIConversationOpenPolicy.swift \
+                           Notchcast/Features/AI/Model/AppleIntelligence.swift \
+                           Notchcast/Features/AI/Model/AIAttachmentPolicy.swift \
+                           Notchcast/Features/AI/Model/AIRetention.swift \
+                           Notchcast/Features/AI/Model/AITool.swift \
+                           Notchcast/Features/AI/Model/JSONValue.swift \
+                           Notchcast/Features/AI/Model/ChatMessage.swift \
+                           Notchcast/Features/AI/Model/ChatSession.swift \
+                           Notchcast/Features/AI/Model/ChatPreset.swift \
+                           Notchcast/Features/AI/Model/ChatChoices.swift \
+                           Notchcast/Features/AI/Model/ChatReferences.swift \
+                           Notchcast/Features/AI/Model/ChatTitle.swift \
+                           Notchcast/Features/AI/Model/ChatFind.swift \
+                           Notchcast/Features/AI/Model/ChatCitations.swift \
+                           Notchcast/Features/AI/Model/ChatToolScope.swift \
+                           Notchcast/Features/AI/Model/MarkdownBlock.swift \
+                           Notchcast/Features/AI/Model/MarkdownMath.swift \
+                           Notchcast/Features/AI/Model/MathFormula.swift \
+                           Notchcast/Features/AI/Model/MathNode.swift \
+                           Notchcast/Features/AI/Model/MathSymbolCatalog.swift \
+                           Notchcast/Features/AI/Service/AIProvider.swift \
+                           Notchcast/Features/AI/Service/ChatHistoryStore.swift \
+                           Notchcast/Features/AI/Model/ChatSyncPayload.swift \
+                           Notchcast/Features/AI/Service/AIToolLoopProvider.swift \
+                           Notchcast/Features/AI/UI/AIChatState.swift \
+                           Notchcast/Features/AI/UI/AIChatSurfacesState.swift \
+                           Notchcast/Features/AI/UI/ChatFindState.swift
+run AIResponsesTests       Notchcast/Features/AI/Model/AIConnection.swift \
+                           Notchcast/Features/AI/Model/AppleIntelligence.swift \
+                           Notchcast/Features/AI/Model/AIModelDiscovery.swift \
+                           Notchcast/Features/AI/Model/AIRequest.swift \
+                           Notchcast/Features/AI/Model/AIRequestBody.swift \
+                           Notchcast/Features/AI/Model/AIStreamDecoder.swift \
+                           Notchcast/Features/AI/Model/AIResponsesDecoder.swift \
+                           Notchcast/Features/AI/Model/ChatReferences.swift \
+                           Notchcast/Features/AI/Model/AIThinkTagDecoder.swift \
+                           Notchcast/Features/AI/Model/AIProviderFailure.swift \
+                           Notchcast/Features/AI/Model/AITool.swift \
+                           Notchcast/Features/AI/Model/JSONValue.swift \
+                           Notchcast/Features/AI/Service/AIProvider.swift \
+                           Notchcast/Features/AI/Service/AIToolLoopProvider.swift
+run ChatMarkdownTests      Notchcast/Platform/Appearance.swift \
+                           Notchcast/DesignSystem/Theme.swift \
+                           Notchcast/Platform/Images/SystemIconTheme.swift \
+                           Notchcast/DesignSystem/InterfaceMetrics.swift \
+                           Notchcast/Features/Settings/InterfaceSize.swift \
+                           Notchcast/Features/AI/Model/AIRequest.swift \
+                           Notchcast/Features/AI/Model/AITool.swift \
+                           Notchcast/Features/AI/Model/JSONValue.swift \
+                           Notchcast/Features/AI/Model/ChatMessage.swift \
+                           Notchcast/Features/AI/Model/ChatChoices.swift \
+                           Notchcast/Features/AI/Model/ChatReferences.swift \
+                           Notchcast/Features/AI/Model/ChatCitations.swift \
+                           Notchcast/Features/AI/Model/ChatFind.swift \
+                           Notchcast/Features/AI/Model/MarkdownBlock.swift \
+                           Notchcast/Features/AI/Model/MarkdownMath.swift \
+                           Notchcast/Features/AI/Model/MathFormula.swift \
+                           Notchcast/Features/AI/Model/MathNode.swift \
+                           Notchcast/Features/AI/Model/MathSymbolCatalog.swift \
+                           Notchcast/Features/AI/Model/SyntaxGrammar.swift \
+                           Notchcast/Features/AI/Model/SyntaxHighlighter.swift \
+                           Notchcast/Features/AI/Model/SyntaxStructuredLexers.swift \
+                           Notchcast/Features/AI/UI/ChatTextHighlight.swift \
+                           Notchcast/Features/AI/UI/ChatMarkdownRenderer.swift \
+                           Notchcast/Features/AI/UI/MathAttachmentCell.swift \
+                           Notchcast/Features/AI/UI/MathBox.swift \
+                           Notchcast/Features/AI/UI/MathFont.swift \
+                           Notchcast/Features/AI/UI/MathLayoutEngine.swift \
+                           Notchcast/DesignSystem/IconTint.swift
+run SyntaxHighlightTests   Notchcast/Features/AI/Model/SyntaxGrammar.swift \
+                           Notchcast/Features/AI/Model/SyntaxHighlighter.swift \
+                           Notchcast/Features/AI/Model/SyntaxStructuredLexers.swift
+run MCPTests               Notchcast/Features/Settings/AppSettingsKey.swift \
+                           Notchcast/Features/AI/Model/AIConnection.swift \
+                           Notchcast/Features/AI/Model/AppleIntelligence.swift \
+                           Notchcast/Features/AI/Model/AITool.swift \
+                           Notchcast/Features/AI/Model/AIToolServer.swift \
+                           Notchcast/Features/AI/Model/JSONValue.swift \
+                           Notchcast/Features/MCP/Model/*.swift \
+                           Notchcast/Features/MCP/Settings/MCPSettingsStore.swift
+run -O TextDiffTests       Notchcast/Features/QuickActions/Model/TextDiffEngine.swift
+run index TextDiffPerformanceTests Notchcast/Features/QuickActions/Model/TextDiffEngine.swift
+run QuickActionTests       Notchcast/Features/Settings/AppSettingsKey.swift \
+                           Notchcast/Features/AI/Model/AIConnection.swift \
+                           Notchcast/Features/AI/Model/AppleIntelligence.swift \
+                           Notchcast/Features/AI/Model/ChatGPTSubscription.swift \
+                           Notchcast/Features/AI/Model/InstalledAI.swift \
+                           Notchcast/Features/QuickActions/Model/BuiltInQuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/CustomQuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/CustomQuickActionStore.swift \
+                           Notchcast/Features/QuickActions/Model/QuickAction.swift \
+                           Notchcast/Features/QuickActions/Model/QuickActionFailure.swift \
+                           Notchcast/Features/QuickActions/Model/QuickActionPrompt.swift \
+                           Notchcast/Features/QuickActions/Model/QuickActionSettings.swift \
+                           Notchcast/Features/QuickActions/Settings/QuickActionSettingsStore.swift \
+                           Notchcast/Platform/LocalizedResource.swift
+run AppleIntelligenceTests Notchcast/Features/Settings/AppSettingsKey.swift \
+                           Notchcast/Features/AI/Model/*.swift \
+                           Notchcast/Features/AI/Service/AIProvider.swift \
+                           Notchcast/Features/AI/Service/AppleIntelligenceProvider.swift
+run MCPOAuthTests          Notchcast/Platform/ExecutableLocator.swift \
+                           Notchcast/Platform/LoopbackListener.swift \
+                           Notchcast/Platform/ProcessExit.swift \
+                           Notchcast/Platform/KeychainSecretStore.swift \
+                           Notchcast/Features/Settings/AppSettingsKey.swift \
+                           Notchcast/Features/AI/Model/AIConnection.swift \
+                           Notchcast/Features/AI/Model/AppleIntelligence.swift \
+                           Notchcast/Features/AI/Model/AITool.swift \
+                           Notchcast/Features/AI/Model/AIToolServer.swift \
+                           Notchcast/Features/AI/Model/AIStreamDecoder.swift \
+                           Notchcast/Features/AI/Model/AIResponsesDecoder.swift \
+                           Notchcast/Features/AI/Model/ChatReferences.swift \
+                           Notchcast/Features/AI/Model/AIProviderFailure.swift \
+                           Notchcast/Features/AI/Model/AIThinkTagDecoder.swift \
+                           Notchcast/Features/AI/Model/AIRequest.swift \
+                           Notchcast/Features/AI/Model/JSONValue.swift \
+                           Notchcast/Features/MCP/Model/*.swift \
+                           Notchcast/Features/MCP/Service/*.swift $SYNC
+run slow MCPStdioTests     Notchcast/Platform/ExecutableLocator.swift \
+                           Notchcast/Platform/LoopbackListener.swift \
+                           Notchcast/Platform/ProcessExit.swift \
+                           Notchcast/Platform/KeychainSecretStore.swift \
+                           Notchcast/Features/Settings/AppSettingsKey.swift \
+                           Notchcast/Features/AI/Model/AIConnection.swift \
+                           Notchcast/Features/AI/Model/AppleIntelligence.swift \
+                           Notchcast/Features/AI/Model/AITool.swift \
+                           Notchcast/Features/AI/Model/AIToolServer.swift \
+                           Notchcast/Features/AI/Model/AIStreamDecoder.swift \
+                           Notchcast/Features/AI/Model/AIResponsesDecoder.swift \
+                           Notchcast/Features/AI/Model/ChatReferences.swift \
+                           Notchcast/Features/AI/Model/AIProviderFailure.swift \
+                           Notchcast/Features/AI/Model/AIThinkTagDecoder.swift \
+                           Notchcast/Features/AI/Model/AIRequest.swift \
+                           Notchcast/Features/AI/Model/JSONValue.swift \
+                           Notchcast/Features/MCP/Model/*.swift \
+                           Notchcast/Features/MCP/Service/*.swift $SYNC
 
 if [ "$emit_db" -eq 1 ]; then
     printf ']\n' >> "$DB"
@@ -1042,8 +1042,8 @@ if [ "$ran" -eq 0 ]; then
 fi
 
 # `sort -s` is stable, so the slow harnesses lead and everything else keeps its declaration order.
-JOBS="${TINYCAST_TEST_JOBS:-4}"
-export TINYCAST_TEST_TIMEOUT="${TINYCAST_TEST_TIMEOUT:-300}"
+JOBS="${NOTCHCAST_TEST_JOBS:-4}"
+export NOTCHCAST_TEST_TIMEOUT="${NOTCHCAST_TEST_TIMEOUT:-300}"
 started=$SECONDS
 
 # Numbers each result, and names what is still running whenever the output goes quiet.

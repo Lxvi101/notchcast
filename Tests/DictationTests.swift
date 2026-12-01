@@ -28,8 +28,8 @@ struct DictationTests {
             "application")
         check(
             DictationTextFormatter.format(
-                "Tinycast", context: Context(before: "Use", after: "again"),
-                adaptCapitalization: false), " Tinycast ")
+                "Notchcast", context: Context(before: "Use", after: "again"),
+                adaptCapitalization: false), " Notchcast ")
         check(
             DictationTextFormatter.format(
                 "world", context: Context(before: "Hello.", after: ""),

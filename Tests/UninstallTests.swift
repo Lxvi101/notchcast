@@ -7,8 +7,8 @@ struct UninstallTests {
     static var passes = 0
 
     static let home = "/Users/tester"
-    static let ownBundleID = "com.abueammar.tinycast"
-    static let ownBundleURL = URL(fileURLWithPath: "/Applications/Tinycast.app")
+    static let ownBundleID = "dev.levi.XNotch.Notchcast"
+    static let ownBundleURL = URL(fileURLWithPath: "/Applications/Notchcast.app")
     static let recentDocuments =
         "Application Support/com.apple.sharedfilelist/"
         + "com.apple.LSSharedFileList.ApplicationRecentDocuments"
@@ -305,20 +305,20 @@ struct UninstallTests {
     static func testIdentityRefusal() {
         let byID = UninstallTarget(
             bundleURL: URL(fileURLWithPath: "/Applications/Somewhere Else.app"),
-            bundleID: "com.abueammar.tinycast", displayName: "Tinycast", bundleName: nil)
+            bundleID: "dev.levi.XNotch.Notchcast", displayName: "Notchcast", bundleName: nil)
         expect(
             UninstallIdentity.make(
                 target: byID, otherAppNames: [], ownBundleID: ownBundleID,
                 ownBundleURL: ownBundleURL) == nil,
-            "Tinycast refuses to plan its own uninstall by bundle ID")
+            "Notchcast refuses to plan its own uninstall by bundle ID")
 
         let dev = UninstallTarget(
-            bundleURL: URL(fileURLWithPath: "/Applications/Tinycast Dev.app"),
-            bundleID: "com.abueammar.tinycast.dev", displayName: "Tinycast Dev", bundleName: nil)
+            bundleURL: URL(fileURLWithPath: "/Applications/Notchcast Dev.app"),
+            bundleID: "dev.levi.XNotch.Notchcast.dev", displayName: "Notchcast Dev", bundleName: nil)
         expect(
             UninstallIdentity.make(
-                target: dev, otherAppNames: [], ownBundleID: "com.abueammar.tinycast.dev",
-                ownBundleURL: URL(fileURLWithPath: "/Applications/Tinycast Dev.app")) == nil,
+                target: dev, otherAppNames: [], ownBundleID: "dev.levi.XNotch.Notchcast.dev",
+                ownBundleURL: URL(fileURLWithPath: "/Applications/Notchcast Dev.app")) == nil,
             "the Dev channel refuses itself too — the check is against the running identity")
         expect(
             UninstallIdentity.make(

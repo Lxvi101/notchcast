@@ -5,8 +5,8 @@ release process.
 
 ## Requirements
 
-- macOS 15 or later for this local backport. On Sequoia, the launcher uses native blur and
-  materials. The on-device Apple Intelligence model and Tinycast’s Translate action require
+- macOS 15 or later for Notchcast. On Sequoia, the launcher uses native blur and
+  materials. The on-device Apple Intelligence model and Notchcast’s Translate action require
   macOS 26 or later.
 - Xcode 26.3 or later for the SwiftUI macro plugin and macOS SDK.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen), and for linting:
@@ -17,7 +17,7 @@ release process.
 ## Optional stable signing identity
 
 The ad-hoc build below needs no certificate setup. For repeat builds that retain the
-Accessibility grant, follow [signing.md](signing.md) §1 to create a `Tinycast Self-Signed` identity.
+Accessibility grant, follow [signing.md](signing.md) §1 to create a `Notchcast Self-Signed` identity.
 
 Working on iCloud Sync needs the team's Apple Development signing instead; see
 [signing.md](signing.md#icloud-sync). Without it everything else builds and runs as before.
@@ -25,31 +25,31 @@ Working on iCloud Sync needs the team's Apple Development signing instead; see
 ## Build & run
 
 ```sh
-open Tinycast.xcodeproj    # then ⌘R
+open Notchcast.xcodeproj    # then ⌘R
 ```
 
 Or from the command line:
 
 ```sh
-xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Debug build
+xcodebuild -project Notchcast.xcodeproj -scheme Notchcast -configuration Debug build
 ```
 
-The Sequoia app can also be built with an ad-hoc signature:
+The app can also be built with an ad-hoc signature:
 
 ```sh
-xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Debug \
+xcodebuild -project Notchcast.xcodeproj -scheme Notchcast -configuration Debug \
     -destination 'platform=macOS,arch=arm64' -derivedDataPath build/Sequoia \
     CODE_SIGN_IDENTITY=- build
 ```
 
-The bundle is at `build/Sequoia/Build/Products/Debug/Tinycast Sequoia.app`. A rebuild with an
+The bundle is at `build/Sequoia/Build/Products/Debug/Notchcast.app`. A rebuild with an
 ad-hoc signature can require granting Accessibility again.
 
 `xcodebuild` uses whatever `xcode-select` points at; if that's the Command Line Tools rather than
 Xcode, prefix with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` (the SwiftUI
 `@State`/`@FocusState` macros need Xcode's macOS platform).
 
-`Tinycast.xcodeproj` is committed and generated from `project.yml` via XcodeGen. After changing
+`Notchcast.xcodeproj` is committed and generated from `project.yml` via XcodeGen. After changing
 project settings in `project.yml`, run `xcodegen generate` and commit the result. There is no
 `Package.swift`, and `Bundle.module` must never be used.
 
@@ -57,21 +57,21 @@ The app target builds and embeds `ClipboardTextHelper` under `Contents/Helpers`,
 Build the app scheme to include it; copying only the main executable omits OCR support. The helper's
 executable name stays fixed even when release builds override the app's product name for a channel.
 
-Dictation similarly embeds its Swift/Core ML helper, named `Tinycast Dev Dictation` in Debug and
-`Tinycast Dictation` in Release, in an accessory `.app` bundle without a bundled icon. Model weights
+Dictation similarly embeds its Swift/Core ML helper, named `Notchcast Dev Dictation` in Debug and
+`Notchcast Dictation` in Release, in an accessory `.app` bundle without a bundled icon. Model weights
 download on demand; none are app resources.
 
 ### The dev channel
 
-Builds of this backport use **`Tinycast Sequoia.app`**, bundle id
-`com.abueammar.tinycast.sequoia`. It has no automatic update feed.
+Builds use **`Notchcast.app`**, bundle id
+`dev.levi.XNotch.Notchcast`. It has no automatic update feed.
 Every persisted thing is keyed by bundle id: `~/Library/Preferences/<id>.plist` (settings and hotkey
 bindings), `~/Library/Application Support/<id>/` (the onboarding marker, Notes, snippets, quicklinks,
 clipboard history, calculator history, launch ranking and frequent emoji; Notes and snippets unless
 a folder is chosen),
 `~/Library/Caches/<id>/` (exchange rates, the update check, staged downloads), the opt-in
-`~/.config/tinycast-sequoia/settings.json` (`tinycast` on stable), the `tinycast-sequoia://` link scheme
-(`tinycast://` on stable), the `SMAppService`
+`~/.config/notchcast/settings.json` (`notchcast` on stable), the `notchcast://` link scheme
+(`notchcast://` on stable), the `SMAppService`
 login item, and the Accessibility / Input Monitoring (TCC) grants, so a local build can neither read
 nor clobber an installed app's state, and both run side by side.
 
@@ -83,7 +83,7 @@ Consequences worth knowing:
 
 - The dev build asks for Accessibility on its own the first time, and starts with **no** hotkeys bound
   and onboarding unseen. Grant and bind once; it persists across rebuilds, because the fixed build path
-  and the `Tinycast Self-Signed` identity keep the TCC grant alive.
+  and the `Notchcast Self-Signed` identity keep the TCC grant alive.
 - Don't bind the same global hotkey in both; whichever registered first wins.
 - The Hyper Key's Caps Lock remap lives on the keyboards, which are **shared, not per-bundle**:
   enable Hyper in one build at a time so their keyboard owners do not compete. An identical mapping
@@ -93,7 +93,7 @@ Consequences worth knowing:
 
 Settings runs as a second instance of the app, started with `--role=settings` and linked to the main app
 over its stdin and stdout, so it cannot be launched on its own. Open Settings, then attach Xcode's
-debugger to that process (Debug › Attach to Process, the `Tinycast Sequoia` entry whose arguments name the
+debugger to that process (Debug › Attach to Process, the `Notchcast` entry whose arguments name the
 role). See [architecture.md](architecture.md#the-settings-process).
 
 ## Editor
@@ -107,14 +107,14 @@ and the flag database:
 
 ```sh
 brew install xcode-build-server
-xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Debug \
-    -derivedDataPath build/DerivedData build 2>&1 | tee /tmp/tinycast-build.log
-./Scripts/sync-lsp.sh /tmp/tinycast-build.log
+xcodebuild -project Notchcast.xcodeproj -scheme Notchcast -configuration Debug \
+    -derivedDataPath build/DerivedData build 2>&1 | tee /tmp/notchcast-build.log
+./Scripts/sync-lsp.sh /tmp/notchcast-build.log
 ```
 
 Both files are git-ignored because they embed absolute paths, and `sourcekit-lsp` looks for
 `buildServer.json` at the workspace root by name, so it cannot live in a subfolder. After this the
-**Build Tinycast.app (debug)** task (⌘⇧B) and **F5** re-run the script on every build, so new and
+**Build Notchcast.app (debug)** task (⌘⇧B) and **F5** re-run the script on every build, so new and
 renamed files keep resolving.
 
 **Do not run `xcode-build-server config`.** It writes `kind: xcode`, and in that mode the server ignores
@@ -181,7 +181,7 @@ To see a language without changing the setting, launch the Debug build with
 ## Formatting
 
 ```sh
-./Scripts/format.sh            # format Tinycast/ and Tests/ in place
+./Scripts/format.sh            # format Notchcast/ and Tests/ in place
 ./Scripts/format.sh --check    # report what would change, write nothing (exit 1 if any)
 ```
 
@@ -217,10 +217,10 @@ Three Swift files are emitted by scripts and must never be hand-edited. Each dow
 run them online, then commit the result:
 
 ```sh
-node Scripts/gen-emoji.js            # -> Tinycast/Features/Emoji/Model/EmojiData.generated.swift
-                                     #    + Tinycast/Resources/EmojiKeywords/<language>.txt
-node Scripts/gen-currencies.js       # -> Tinycast/Features/Calculator/Model/CurrencyData.generated.swift
-node Scripts/gen-countries.js        # -> Tinycast/Features/Calculator/Model/CountryZoneData.generated.swift
+node Scripts/gen-emoji.js            # -> Notchcast/Features/Emoji/Model/EmojiData.generated.swift
+                                     #    + Notchcast/Resources/EmojiKeywords/<language>.txt
+node Scripts/gen-currencies.js       # -> Notchcast/Features/Calculator/Model/CurrencyData.generated.swift
+node Scripts/gen-countries.js        # -> Notchcast/Features/Calculator/Model/CountryZoneData.generated.swift
 ```
 
 `gen-emoji.js` also writes one CLDR keyword pack per language in its `KEYWORD_LOCALES`; adding a
