@@ -10,6 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppCore.shared.start(launchedByUser: isUserLaunch)
+        PaletteBenchmark.runIfRequested(core: AppCore.shared)
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
