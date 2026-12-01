@@ -31,6 +31,18 @@ enum PaletteBenchmark {
         let palette = core.palette
         let coordinator = core.paletteCoordinator
 
+        for index in 0..<8 {
+            samples.append(await measure("idle-hidden", "\(index)", core: core) {})
+        }
+        coordinator.showPalette(mode: .launcher)
+        try? await Task.sleep(for: .seconds(1))
+        for index in 0..<8 {
+            samples.append(await measure("idle-shown", "\(index)", core: core) {})
+        }
+        if ProcessInfo.processInfo.environment["TINYCAST_BENCHMARK_HOLD"] != nil {
+            try? await Task.sleep(for: .seconds(20))
+        }
+
         for index in 0..<12 {
             coordinator.hidePalette(restoreFocus: false)
             coordinator.popToRootNow()
