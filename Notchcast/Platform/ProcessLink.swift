@@ -17,7 +17,8 @@ final class ProcessLink<Outgoing: Encodable & Sendable, Incoming: Decodable & Se
     private let child: Process?
     private let reader = DispatchQueue(label: "com.notchcast.process-link.read")
     private let writer = DispatchQueue(label: "com.notchcast.process-link.write")
-    private var receiver: Task<Void, Never>?
+    /// Also cancelled from deinit, which runs once nothing else can touch it.
+    private nonisolated(unsafe) var receiver: Task<Void, Never>?
     private let logger = Logger(
         subsystem: Bundle.main.bundleIdentifier ?? "dev.levi.XNotch.Notchcast", category: "ProcessLink")
 
@@ -30,7 +31,10 @@ final class ProcessLink<Outgoing: Encodable & Sendable, Incoming: Decodable & Se
         }
     }
 
-    isolated deinit {
+    // Not `isolated deinit`: on a generic class, Swift 6.2's optimizer (Xcode 26) crashes
+    // inlining it into the deallocator (EarlyPerfInliner, layout constraints). Cancelling a
+    // task and closing the channel are safe from any thread.
+    deinit {
         receiver?.cancel()
         channel.close(flags: .stop)
     }
