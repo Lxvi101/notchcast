@@ -26,7 +26,7 @@ and use the Tinycast menu bar icon to open the launcher. See the
 
 ## Sequoia compatibility
 
-- Native blur and materials replace Liquid Glass on macOS 15.
+- A flat, Raycast-style surface with one window blur, on every supported macOS.
 - The app and its helpers target macOS 15. The launcher, calculator, and Settings were verified on
   macOS 15.8.1. This fork has been tested on Apple silicon.
 - Apple's on-device language model and Tinycast's Translate action require macOS 26.

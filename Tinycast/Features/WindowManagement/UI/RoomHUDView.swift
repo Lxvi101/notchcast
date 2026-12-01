@@ -32,7 +32,7 @@ struct RoomHUDView: View {
         .frame(maxWidth: metrics.size.hudMaxWidth, alignment: .leading)
         .fixedSize()
         .background(Theme.Colors.panelScrim)
-        .background(GlassEffectView())
+        .background(BackdropView())
         .clipShape(Capsule())
         .accessibilityElement(children: .combine)
     }

@@ -447,25 +447,19 @@ prefs, caches, TCC grants and login item, so this cannot disturb an installed co
   the window, and reopening lands on the root search whatever Pop to Root Search says
 - Reopening focuses the search field with an empty query, in the same position and at the same size
 - Compact mode: typing expands it, and the search bar does **not** shift vertically during the swap
-- Compact mode: the opening frames show no shortcut fill beneath the query before the buttons emerge
 - Compact mode: configure zero through four unique shortcuts, replace/remove them and move them up/down;
   disabling a feature hides its button without losing its configured position, and Settings marks
   it Off in the list and lists it under Off in both menus
 - Compact mode: Left/Right traverses Search and the visible buttons without wrapping; Down expands
   Search or opens a selected shortcut, Return opens only a shortcut, and typing/pasting starts Search
 - Compact mode: Escape at expanded root clears text, then collapses, then closes under both preferences
-- Compact mode: a round button per enabled configured shortcut; the
-  capsule fills the rest, the whole width with none on. Each summon and each cleared query buds them out
-  of the capsule's end, the last one never clipped at the window's edge; with Show animations off they
-  appear in place. Mouse and keyboard activation open the command immediately, without a fuse,
-  delayed reveal or shortcut shapes beneath the expanded panel. Show Notes opens its window
-- Compact mode: arrow navigation tints the selected glass circle and uses a white monochrome glyph;
-  inspect its native contour at actual size in both appearances, without a second fill or stroke;
-  the left capsule and rightmost button must remain whole through opening, hovering, and selection,
-  and expanding/collapsing after a drag must preserve the visible bar’s top-left position;
-  Emoji & Symbols uses the same outlined glyph as the launcher in both Light and Dark
-- Verify compact selection in the live glass compositor in both appearances; an offscreen view bitmap
-  omits the material and cannot prove selection contrast
+- Compact mode: one flat square button per enabled configured shortcut at the bar's trailing end;
+  the search row stops before them, and takes the whole width with none on. Nothing animates on
+  summon. Mouse and keyboard activation open the command immediately, with no shortcut shapes
+  beneath the expanded panel. Show Notes opens its window
+- Compact mode: arrow navigation fills the selected button with `selection` and lifts its glyph to
+  primary ink in both appearances; expanding/collapsing after a drag must preserve the visible bar’s
+  top-left position; Emoji & Symbols uses the same outlined glyph as the launcher in Light and Dark
 - Compact Shortcuts settings: command names sit beside their icons; replacement menus and borderless
   move/remove controls work without stretching the labels across the row
 - The expanded header leaves even room above the query and below it, before the first section
@@ -788,7 +782,7 @@ prefs, caches, TCC grants and login item, so this cannot disturb an installed co
 - The browse list fades only at its bottom edge and rests opaque once it reaches the end
 - Quitting inside the debounce window saves the last edit
 - Over a light desktop, the corner matches the palette's, the shadow follows it, and no dark edge shows
-  around the glass controls
+  around the title-bar capsules
 
 ### Snippets
 

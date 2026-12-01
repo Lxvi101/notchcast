@@ -138,7 +138,7 @@ Both windows are one `NotesPanel`, a non-activating floating panel that owns the
 claims ⌘N, ⌘P, ⌘O, ⌘F and ⌘W, and the switcher reads ⌘N plus ⌘W and ⌘P as dismissals.
 
 AppKit draws the note window's chrome. Its 52-point title bar holds the traffic lights, the centred
-active title, and one frosted capsule of Create, Browse, and Open Folder, led by Fit Window to Note
+active title, and one flat capsule of Create, Browse, and Open Folder, led by Fit Window to Note
 while a dragged height holds. The title is drawn, not
 native, so it centres on the window; it is not hit-testable, so dragging it moves the window.
 The yellow and green traffic lights are disabled; double-clicking the free title bar moves the
@@ -288,7 +288,7 @@ is drawn in the text view, so opening the find bar moves it with the editor cont
 
 While Render Markdown and Show Formatting Bar are both on, the band under the editor holds the
 word and character counts at its leading edge and the formatting bar at its trailing edge. The bar is
-`NoteFormattingBar`, a frosted capsule in the title bar's recipe. It starts collapsed to one round
+`NoteFormattingBar`, a flat capsule in the title bar's recipe. It starts collapsed to one round
 `paintbrush` button; ⌥⌘T or a click expands it, and the buttons slide out from behind that button:
 a heading menu, Bold, Italic, Strikethrough, Inline Code and Link, then Code Block and Quote, then
 Numbered, Bullet and Task List. Hovering a button shows its name and shortcut. Each button is a

@@ -37,7 +37,6 @@ struct MeetingDetailsView: View {
             .padding(.bottom, metrics.spacing.xxl)
             .hideNativeScrollers()
         }
-        .edgeDissolve()
         .thinScrollbar()
         // A different meeting starts at its title, not wherever the last one was scrolled to.
         .id(meeting.id)

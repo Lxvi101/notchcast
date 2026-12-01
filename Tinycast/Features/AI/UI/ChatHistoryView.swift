@@ -73,7 +73,6 @@ struct ChatHistoryList: View {
                 .hideNativeScrollers()
                 .scrollOriginAnchor()
             }
-            .edgeDissolve()
             .thinScrollbar()
             // Snap to the origin on the first row so its section header shows too.
             .scrollFollowsSelection(
@@ -116,7 +115,8 @@ private struct ChatHistoryRow: View {
                 .foregroundStyle(Theme.Colors.textTertiary)
         }
         .padding(.horizontal, metrics.spacing.md)
-        .padding(.vertical, metrics.spacing.sm)
+        .padding(.vertical, metrics.spacing.xxs)
+        .frame(minHeight: metrics.size.rowHeight)
         .background(
             RoundedRectangle(cornerRadius: metrics.radius.row, style: .continuous).fill(fill)
         )

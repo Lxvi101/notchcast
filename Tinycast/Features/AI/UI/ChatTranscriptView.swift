@@ -149,7 +149,7 @@ private struct TranscriptScrollChrome: ViewModifier {
 
     func body(content: Content) -> some View {
         switch surface {
-        case .palette: content.edgeDissolve().thinScrollbar()
+        case .palette: content.thinScrollbar()
         case .window: content
         }
     }
@@ -166,8 +166,7 @@ private struct ResumeFollowingButton: View {
                 .font(metrics.typography.rowTrailing)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .frame(width: metrics.size.chatJumpToLatest, height: metrics.size.chatJumpToLatest)
-                .background(.ultraThinMaterial, in: Circle())
-                .overlay(Circle().strokeBorder(Theme.Colors.border))
+                .floatingSurface(in: Circle())
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)

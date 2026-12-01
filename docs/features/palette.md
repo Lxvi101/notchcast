@@ -245,8 +245,8 @@ match the visible row order**, including the card at index 0 when present: the c
 ## The compact bar
 
 Compact is the default window mode; a stored choice of Expanded is kept. It is the launcher with an
-empty query, drawn as glass shapes over a bare window: the header row in a capsule, then one round
-button per configured `AppSettings.compactBarCommands` entry whose feature
+empty query, drawn as the expanded panel's own surface at the header's height: the header row, then
+one flat square button per configured `AppSettings.compactBarCommands` entry whose feature
 `AppIndex.isCommandEnabled` reports on. General settings shows **Compact Shortcuts** only
 when Compact is selected: an ordered list of zero to four unique commands, with add, replace,
 remove and move controls. The default is Clipboard History and Emoji & Symbols, both on for a new
@@ -263,19 +263,15 @@ selected button. Typing, pasting or clicking Search resets the selection. The Ap
 boundary-arrow hook handles navigation without moving input focus away from Search; marked IME text
 and modified arrows retain their normal editing behavior.
 
-Keyboard selection tints the existing glass circle and draws its glyph in white. Symbols use
-`SymbolImage`, including the appearance-aware outline for Emoji & Symbols. Settings keeps each icon
-beside its name in a command menu, with borderless move/remove controls at the trailing edge.
-The system glass material draws the selected face and contour together; no fill or stroke is painted
-over it. The glyph stays above `GlassEffectContainer` so a morph cannot smear it.
+Keyboard selection fills the button with `selection` and lifts its glyph to `textPrimary`, as a
+selected row does. Symbols use `SymbolImage`, including the appearance-aware outline for Emoji &
+Symbols. Settings keeps each icon beside its name in a command menu, with borderless move/remove
+controls at the trailing edge.
 
 Mouse and keyboard activation synchronously call `LauncherCoordinator.runCommand` in a transaction
 with animations disabled. No merge animation or delayed activation survives beneath the destination
 screen. Palette screens push over root search as before; Show Notes closes the palette and opens
-its existing window. The summon reveal still animates independently.
-The compact bar lays `panelScrim` over its capsule and buttons through a mask that follows the
-reveal, as the expanded panel lays it over its glass; the selected button stays out of the mask so
-its tint reads undimmed.
+its existing window. The bar itself never animates: no reveal, spring, mask or blur.
 
 At expanded launcher root, Escape clears the query while setting `forceExpanded`, so clearing and
 collapsing remain separate presses. The next Escape clears that flag and collapses; another closes.
@@ -283,19 +279,18 @@ Menus and argument fields still take precedence, and sub-screen navigation keeps
 A summon clears `forceExpanded` whenever the field is empty, so a launcher Pop to Root Search
 restores still opens as the bar; a kept query, screen or extension restores expanded as before.
 
-The glass is a background of the header, not a wrapper around it: the field keeps its one structural
-position, and a container never paints its merged glass over the row. While compact the row is
-narrowed to the capsule, and so is the top drag strip, so neither reaches under a button. The dialog
-dimming is skipped while compact, since the window between the shapes is transparent and a dimming
-layer would fill it. See [ui.md](../ui.md#panel-structure) for the shapes and the reveal.
+The buttons are an overlay of the header, not a wrapper around it: the field keeps its one structural
+position. While compact the row is narrowed to `CompactBarGeometry.fieldWidth`, and so is the top
+drag strip, so neither reaches under a button. The dialog dimming is skipped while compact. See
+[ui.md](../ui.md#panel-structure).
 
 ## Window placement
 
 `PaletteWindowController` resolves the visible content anchor (left edge + top edge) **once per summon** and reuses it
 for every compact↔expanded resize, so only the height changes and the top edge never drifts. The
 anchor is dropped on hide, so the next summon re-resolves for wherever the user is then.
-The compact window adds a four-point transparent drawing margin for the native glass rim.
-Its content remains at the same anchor; dragging and snapping convert back to that visible anchor.
+`Theme.Size.paletteGlassOutset` is zero now that the bar draws nothing past its frame, so the compact
+window is exactly its visible bar; dragging and snapping use that same anchor.
 
 All of the arithmetic lives in `PalettePlacement`, which is CoreGraphics-only and takes every screen
 fact as a parameter, so `PalettePlacementTests` drives the shipped rules rather than a copy of them.
@@ -476,7 +471,7 @@ Hidden or clipped controls cannot claim the cursor. The search rectangle remains
 TextKit 2 `NSTextView`.
 Both clip to their own bounds so AppKit's visible-rect tracking area stays inside the field.
 Without this, the unclipped form scroll view makes each text view track the entire window, and their
-cursor claims overlap even in the gaps between fields. The page itself keeps its edge dissolve.
+cursor claims overlap even in the gaps between fields.
 Each editor session mounts fresh controls; textarea undo stays local and includes placeholder inserts.
 The textarea routes undo/redo to its own manager, as the Notes editor does in a non-activating panel.
 

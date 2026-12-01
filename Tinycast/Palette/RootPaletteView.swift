@@ -47,8 +47,6 @@ struct RootPaletteView: View {
     /// Compact vs. full; the source of truth is on `AppCore`, so the two can't disagree.
     private var isCollapsed: Bool { core.paletteCoordinator.paletteIsCollapsed }
 
-    private var renderingOutset: CGFloat { isCollapsed ? Theme.Size.paletteGlassOutset : 0 }
-
     private var screen: any PaletteScreen {
         switch vm.mode {
         case .launcher:
@@ -333,16 +331,14 @@ struct RootPaletteView: View {
         // One header position, so focus survives the swap. See docs/features/palette.md.
         return keyHandlers(
             stateObservers(
-                Group {
-                    if isCollapsed {
-                        Color.clear
-                    } else {
-                        screen.body(selection: sel, scroll: scroll)
-                    }
-                }
-                .safeAreaInset(edge: .top, spacing: 0) { header }
-                .safeAreaInset(edge: .bottom, spacing: 0) {
+                VStack(spacing: 0) {
+                    header
                     if !isCollapsed {
+                        Hairline()
+                        // The list stops at both rules: nothing scrolls beneath a bar.
+                        screen.body(selection: sel, scroll: scroll)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        Hairline()
                         bottomBar(
                             pillLabel: screen.primaryActionTitle, showActionGroup: showActionGroup,
                             formPrimaryShortcut: screen.hidesSearchField && screen.actsWithoutRows,
@@ -359,17 +355,11 @@ struct RootPaletteView: View {
                         installHeaderArrowHandler(in: $0)
                     }
                 )
-                // The window's frame is the size source, so the glass and clip stay matched.
+                // The window's frame is the size source, so the backdrop and clip stay matched.
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                .background(isCollapsed ? .clear : Theme.Colors.panelScrim)
-                // Square, as rounded glass feathers its edge; the clip alone cuts a crisp corner.
-                .background {
-                    if #available(macOS 26, *) {
-                        Color.clear.glassEffect(isCollapsed ? .identity : .regular, in: Rectangle())
-                    } else if !isCollapsed {
-                        GlassEffectView()
-                    }
-                }
+                .background(Theme.Colors.panelScrim)
+                // The window's only blur, in both sizes; everything above it is a flat fill.
+                .background(BackdropView())
                 .overlay {
                     Theme.Colors.dialogDimming
                         .opacity(core.isDimmingPaletteForDialog && !isCollapsed ? 1 : 0)
@@ -381,15 +371,21 @@ struct RootPaletteView: View {
                             ? Theme.Duration.dialogEnter : Theme.Duration.dialogExit),
                     value: core.isDimmingPaletteForDialog
                 )
+                .overlay { panelEdge }
                 // Also the window's shape: without it, macOS shadows the default window outline.
-                .clipShape(
-                    RoundedRectangle(
-                        cornerRadius: isCollapsed ? 0 : metrics.radius.panel, style: .continuous
-                    )
-                    .inset(by: -renderingOutset))),
+                .clipShape(panelShape)),
             selection: sel
         )
-        .padding(renderingOutset)
+    }
+
+    private var panelShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: metrics.radius.panel, style: .continuous)
+    }
+
+    private var panelEdge: some View {
+        panelShape
+            .strokeBorder(Theme.Colors.panelBorder, lineWidth: Theme.Size.hairline)
+            .allowsHitTesting(false)
     }
 
     /// The emoji grid's observers, split out so `stateObservers` stays within type-checker reach.
@@ -719,7 +715,7 @@ struct RootPaletteView: View {
 
     private var topDragStrip: some View {
         Color.clear
-            // Compact, it stops at the capsule, so a button keeps its whole press.
+            // Compact, it stops at the shortcuts, so a button keeps its whole press.
             .frame(width: compactCapsuleWidth, height: metrics.size.headerPadding)
             .windowDraggable(settings.paletteDraggable, onBegan: beginDrag, onEnded: endDrag)
     }
@@ -742,15 +738,14 @@ struct RootPaletteView: View {
 
     private var header: some View {
         headerBar
-            // The field stops where the capsule will, so it never runs under a button.
+            // The field stops where the compact shortcuts begin, so it never runs under one.
             .frame(width: compactCapsuleWidth)
             .frame(maxWidth: .infinity, alignment: .leading)
-            // Behind the row, which a glass container would otherwise paint over.
-            .background(alignment: .topLeading) {
+            .overlay(alignment: .trailing) {
                 if isCollapsed {
                     CompactBar(
                         commands: compactCommands, selection: compactSelection.command,
-                        onRun: runCompactCommand, onSettled: { hostWindow?.invalidateShadow() })
+                        onRun: runCompactCommand)
                 }
             }
             // Next turn, once the show's `land()` and search refocus are done, so neither undoes it.
@@ -790,11 +785,10 @@ struct RootPaletteView: View {
         }
     }
 
-    /// Where the compact capsule ends beside its buttons; nil while expanded.
+    /// Where the compact search row ends beside its shortcuts; nil while expanded.
     private var compactCapsuleWidth: CGFloat? {
         guard isCollapsed else { return nil }
-        return CompactBarGeometry(metrics: metrics, count: compactCommands.count)
-            .capsuleWidth(revealed: true)
+        return CompactBarGeometry(metrics: metrics, count: compactCommands.count).fieldWidth
     }
 
     private var headerBar: some View {
@@ -812,8 +806,8 @@ struct RootPaletteView: View {
                     .frame(width: metrics.size.headerIconSlot)
                     .windowDraggable(settings.paletteDraggable, onBegan: beginDrag, onEnded: endDrag)
             }
-            // slot + xl equals a row's icon + lg, so the query starts where the row titles do.
-            headerGutter(width: metrics.spacing.xl)
+            // The slot is a row's icon slot, so the query starts where the row titles do.
+            headerGutter(width: metrics.spacing.lg)
             // One structural position: a field inside a branch loses first responder when it flips.
             headerField
                 .simultaneousGesture(TapGesture().onEnded { resetCompactSelection() })
@@ -881,13 +875,12 @@ struct RootPaletteView: View {
                     action: toggleExtensionSearchAccessory)
             }
             if isCollapsed { UpdatePill() }
-            // The slack above and below, so the pill stays concentric with the capsule.
+            // The bar's vertical slack again at its trailing end, so the update pill sits square.
             headerGutter(width: isCollapsed ? metrics.size.headerPadding : metrics.spacing.md * 2)
         }
         // Identical metrics in both states, so typing can't move the search bar.
         .frame(height: metrics.size.headerHeight)
-        .padding(.top, metrics.size.headerPadding)
-        .padding(.bottom, isCollapsed ? metrics.size.headerPadding : 0)
+        .padding(.vertical, metrics.size.headerPadding)
         .frame(maxWidth: .infinity)
     }
 
@@ -957,7 +950,7 @@ struct RootPaletteView: View {
         let font = metrics.typography.searchFieldNSFont
         let text = vm.query.isEmpty ? searchPrompt : vm.query
         let typed = (text as NSString).size(withAttributes: [.font: font]).width
-        let chrome = metrics.size.headerIconSlot + metrics.spacing.md * 3 + metrics.spacing.xl
+        let chrome = metrics.size.headerIconSlot + metrics.spacing.md * 3 + metrics.spacing.lg
         let room = metrics.size.panelWidth - accessory.width - chrome
         // +3pt so the caret sits after the last glyph rather than on top of it.
         return min(
@@ -1026,10 +1019,9 @@ struct RootPaletteView: View {
         pillLabel: String, showActionGroup: Bool, formPrimaryShortcut: Bool,
         primaryActionEnabled: Bool, showActions: Bool
     ) -> some View {
-        // Floating controls, no bar; the edge dissolve ghosts the rows passing beneath.
         HStack(spacing: 0) {
-            HStack(spacing: 0) {
-                appMenuButton
+            HStack(spacing: metrics.spacing.sm) {
+                PaletteContextButton(mode: vm.mode, isOpen: openMenu == .app, action: toggleAppMenu)
                 UpdatePill()
             }
             .modifier(ExtensionToastSlot(extensions: extensions, showing: vm.mode == .extensionCommand))
@@ -1047,48 +1039,46 @@ struct RootPaletteView: View {
         .frame(maxWidth: .infinity)
     }
 
-    private var appMenuButton: some View {
-        MenuCircleButton {
-            if openMenu == .app { closeMenus() } else { open(.app, highlighting: 0) }
-        }
+    private func toggleAppMenu() {
+        if openMenu == .app { closeMenus() } else { open(.app, highlighting: 0) }
     }
 
     private func actionGroup(
         pillLabel: String, formPrimaryShortcut: Bool, primaryActionEnabled: Bool, showActions: Bool
     ) -> some View {
-        HStack(spacing: 2) {
-            BarButton(action: activateSelection) {
+        HStack(spacing: metrics.spacing.xs) {
+            BarButton(chrome: .rounded, action: activateSelection) {
                 HStack(spacing: metrics.spacing.sm) {
                     Text(pillLabel)
                         .font(metrics.typography.bar)
                         .foregroundStyle(pillTint)
                     if formPrimaryShortcut {
                         HStack(spacing: metrics.spacing.xxs) {
-                            KeyCapChip(text: "⌘", style: .outline)
-                            KeyCapChip(text: "↵", style: .outline)
+                            KeyCapChip(text: "⌘")
+                            KeyCapChip(text: "↵")
                         }
                     } else {
-                        KeyCapChip(text: "↵", style: .outline)
+                        KeyCapChip(text: "↵")
                     }
                 }
             }
             .disabled(!primaryActionEnabled)
             if showActions {
-                BarButton(action: toggleActions) {
+                Hairline(axis: .vertical)
+                    .frame(height: metrics.size.keyCap)
+                BarButton(chrome: .rounded, isSelected: openMenu == .actions, action: toggleActions) {
                     HStack(spacing: metrics.spacing.sm) {
                         Text("Actions")
                             .font(metrics.typography.bar)
                             .foregroundStyle(Theme.Colors.textSecondary)
                         HStack(spacing: metrics.spacing.xxs) {
-                            KeyCapChip(text: "⌘", style: .outline)
-                            KeyCapChip(text: "K", style: .outline)
+                            KeyCapChip(text: "⌘")
+                            KeyCapChip(text: "K")
                         }
                     }
                 }
             }
         }
-        .padding(metrics.spacing.xs)
-        .frosted(in: Capsule())
     }
 
     /// The one path opening the Actions menu, sampling the state its rows depend on.
@@ -1645,29 +1635,6 @@ private struct SearchFieldHiding: ViewModifier {
 
     func body(content: Content) -> some View {
         content.onChange(of: hidden) { _, hidden in apply(hidden) }
-    }
-}
-
-/// The footer's menu circle; hover lives here, so a sweep never re-renders the body.
-private struct MenuCircleButton: View {
-    let action: () -> Void
-    @State private var hovered = false
-    @Environment(\.metrics) private var metrics
-
-    var body: some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 3) {
-                Capsule().frame(width: 14, height: 1.5)
-                Capsule().frame(width: 8, height: 1.5)
-            }
-            .foregroundStyle(Theme.Colors.textSecondary)
-            .frame(width: metrics.size.menuButton, height: metrics.size.menuButton)
-            .background(Circle().fill(hovered ? Theme.Colors.rowHover : Color.clear))
-            .contentShape(.circle)
-        }
-        .buttonStyle(.plain)
-        .onHover { hovered = $0 }
-        .frosted(in: Circle())
     }
 }
 

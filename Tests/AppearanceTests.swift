@@ -45,7 +45,7 @@ struct AppearanceTests {
         let c = Theme.Colors.self
 
         print("# dark branches are the shipped literals")
-        dark("panelScrim", c.panelScrim, is: Color.black.opacity(0.4))
+        dark("panelScrim", c.panelScrim, is: Color(nsColor: NSColor(srgbRed: 0.11, green: 0.11, blue: 0.11, alpha: 0.90)))
         dark("dialogDimming", c.dialogDimming, is: Color.black.opacity(0.34))
         dark("tooltipShadow", c.tooltipShadow, is: Color.black.opacity(0.18))
         dark("selection", c.selection, is: Color.white.opacity(0.10))
@@ -76,14 +76,19 @@ struct AppearanceTests {
             ("textPrimary", c.textPrimary), ("textSecondary", c.textSecondary),
             ("textTertiary", c.textTertiary), ("noteText", c.noteText), ("cardFill", c.cardFill),
             ("cardStroke", c.cardStroke), ("dropGuide", c.dropGuide),
-            ("iconPlaceholder", c.iconPlaceholder)
+            ("iconPlaceholder", c.iconPlaceholder), ("panelBorder", c.panelBorder),
+            ("floatingSurface", c.floatingSurface)
         ] {
             adapts(label, token)
         }
 
-        print("# the scrim inverts rather than ramping: it lightens the light surface")
-        check("light scrim is white", components(c.panelScrim, .aqua)[0] == 255)
-        check("dark scrim is black", components(c.panelScrim, .darkAqua)[0] == 0)
+        print("# the surfaces are near-opaque greys: deep in Dark, light in Light")
+        for (label, token) in [("panelScrim", c.panelScrim), ("floatingSurface", c.floatingSurface)] {
+            let light = components(token, .aqua)
+            let dark = components(token, .darkAqua)
+            check("\(label) is light in Light", light[0] >= 240 && light[3] >= 220)
+            check("\(label) is deep in Dark", dark[0] <= 48 && dark[3] >= 220)
+        }
 
         print("# .system hands the choice back to AppKit")
         check("system is nil", AppAppearance.system.nsAppearance == nil)

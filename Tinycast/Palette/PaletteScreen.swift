@@ -35,26 +35,16 @@ enum PaletteAxis {
     ) {
         self.init(
             rowCount: popover.items.count, preferredSelection: preferredSelection,
-            view: { corner in
+            view: { _ in
                 AnyView(
                     PopoverMenu(
                         header: popover.header, items: popover.items, selection: selection,
                         width: width, visibleRows: visibleRows, onActivate: onActivate,
-                        attachment: corner.popoverAttachment, search: search,
+                        search: search,
                         extraRowsHeight: extraRowsHeight))
             },
             activate: { popover.items[$0].action() },
             isSelectable: { popover.items[$0].isSelectable })
-    }
-}
-
-private extension MenuPanelCorner {
-    var popoverAttachment: PopoverMenu.Attachment {
-        switch self {
-        case .bottomLeading: .bottomLeading
-        case .bottomTrailing: .bottomTrailing
-        case .belowHeaderTrailing, .belowControl: .none
-        }
     }
 }
 

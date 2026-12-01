@@ -595,7 +595,7 @@ and the Actions menu's own chords, and dies with the window.
   at `aiChatReadingWidth`. The last finished reply offers Regenerate beside Copy: `AIChatState`
   drops only a trailing reply and asks again with the question and its attachments, of whichever
   model is selected now.
-- **Composer** (`AIChatDetailView`): one pane of untinted Liquid Glass at `Radius.dialog`, stacked
+- **Composer** (`AIChatDetailView`): one flat `floatingSurface` pane at `Radius.dialog`, stacked
   under the transcript rather than floated over it, holding the staged files, the text and one row of
   controls, the glass on a background layer.
   The title bar keeps the system's own band, as a native document window's does.
@@ -1127,7 +1127,7 @@ control (`AIProviderTab`), and the chosen page is kept from one provider to the 
   on. A name Tinycast sets itself says its value is not used.
 
 An API connection has the first two pages, and the on-device model, with one, shows no control. The
-panel draws its Liquid Glass behind its content rather than around it
+panel draws its surface behind its content rather than around it
 (`settingsEditorPanelSurface(controlsOnGlass: false)`), because the page control sits directly on the
 surface and a segmented control drawn on glass loses its accent colour.
 

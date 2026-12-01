@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// The ⌘K menu's own window, so glass renders against the desktop and nothing clips it.
+/// The ⌘K menu's own window, so nothing in the palette clips it.
 final class MenuPanel: NSPanel, AnimatedPanel {
     weak var paletteState: PaletteState?
     var onKeyDown: ((NSEvent) -> Bool)?
@@ -174,10 +174,14 @@ final class MenuPanelController {
         guard size.width > 0, size.height > 0 else { return }
         // `bottomBar`'s own padding: a menu's edge must line up with the button it hangs off.
         let inset = metrics.spacing.md
-        let frame = corner.frame(
+        var frame = corner.frame(
             contentSize: size, parentFrame: parent.frame,
             visibleFrame: parent.screen?.visibleFrame ?? parent.frame, inset: inset,
             headerExtent: metrics.size.headerPadding + metrics.size.headerHeight)
+        // A footer menu floats above the action bar rather than over the button that opened it.
+        if corner == .bottomLeading || corner == .bottomTrailing {
+            frame.origin.y += metrics.size.bottomBarHeight - inset + metrics.spacing.xs
+        }
         let next = Placement(frame: frame, corner: corner)
         guard force || next != placement else { return }
         placement = next

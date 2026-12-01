@@ -325,11 +325,11 @@ private struct SettingsEditorPanelSurface: ViewModifier {
         if controlsOnGlass {
             draggable
                 .background(Theme.Colors.panelScrim, in: shape)
-                .glassSurface(in: shape)
+                .floatingSurface(in: shape)
         } else {
             draggable
                 .background(Theme.Colors.panelScrim, in: shape)
-                .background { Color.clear.glassSurface(in: shape) }
+                .background { Color.clear.floatingSurface(in: shape) }
         }
     }
 }

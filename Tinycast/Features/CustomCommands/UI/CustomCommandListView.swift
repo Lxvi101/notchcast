@@ -33,7 +33,6 @@ struct CustomCommandList: View {
                 .hideNativeScrollers()
                 .scrollOriginAnchor()
             }
-            .edgeDissolve()
             .thinScrollbar()
             .scrollFollowsSelection(
                 scroll, row: selectedID?.uuidString,
@@ -75,7 +74,8 @@ struct CustomCommandList: View {
                 }
             }
             .padding(.horizontal, metrics.spacing.md)
-            .padding(.vertical, metrics.spacing.sm)
+            .padding(.vertical, metrics.spacing.xxs)
+            .frame(minHeight: metrics.size.rowHeight)
             .background(RoundedRectangle(cornerRadius: metrics.radius.row, style: .continuous).fill(fill))
             .armedHover($hovered)
         }

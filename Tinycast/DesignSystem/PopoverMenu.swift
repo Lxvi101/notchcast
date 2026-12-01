@@ -68,12 +68,6 @@ struct PopoverMenuContent {
 
 /// The palette's own menu, hosted by `MenuPanelController` in a window of its own.
 struct PopoverMenu: View {
-    enum Attachment {
-        case none
-        case bottomLeading
-        case bottomTrailing
-    }
-
     struct Search {
         enum Placement {
             case top
@@ -84,22 +78,6 @@ struct PopoverMenu: View {
         let placement: Placement
     }
 
-    struct SurfaceShape: Shape {
-        let attachment: Attachment
-        let radius: CGFloat
-        let attachedRadius: CGFloat
-
-        func path(in rect: CGRect) -> Path {
-            UnevenRoundedRectangle(
-                topLeadingRadius: radius,
-                bottomLeadingRadius: attachment == .bottomLeading ? attachedRadius : radius,
-                bottomTrailingRadius: attachment == .bottomTrailing ? attachedRadius : radius,
-                topTrailingRadius: radius,
-                style: .continuous
-            ).path(in: rect)
-        }
-    }
-
     var header: String?
     let items: [PopoverMenuItem]
     @Binding var selection: Int
@@ -107,7 +85,6 @@ struct PopoverMenu: View {
     var width: CGFloat?
     var visibleRows: CGFloat?
     let onActivate: (Int) -> Void
-    var attachment = Attachment.none
     let search: Search
     var extraRowsHeight: CGFloat = 0
 
@@ -120,15 +97,13 @@ struct PopoverMenu: View {
     @State private var pointerSelection: Int?
 
     private var listInset: CGFloat { metrics.spacing.md }
-    /// One device pixel: a point-wide rule reads heavy against the glass.
+    /// One device pixel: a point-wide rule reads heavy against the surface.
     private var hairline: CGFloat { 1 / displayScale }
     var body: some View {
-        let shape = SurfaceShape(
-            attachment: attachment, radius: metrics.radius.menuPanel,
-            attachedRadius: metrics.size.menuButton / 2)
+        let shape = RoundedRectangle(cornerRadius: metrics.radius.menuPanel, style: .continuous)
         surfaceContent
             .frame(width: width ?? metrics.size.actionMenuWidth)
-            .glassSurface(in: shape)
+            .floatingSurface(in: shape)
             .clipShape(shape)
     }
 
@@ -400,7 +375,7 @@ private struct PopoverMenuRow: View {
                 if let shortcut = item.shortcut {
                     HStack(spacing: metrics.spacing.xxs) {
                         ForEach(Array(shortcut.enumerated()), id: \.offset) { _, glyph in
-                            KeyCapChip(text: String(glyph), style: .outline)
+                            KeyCapChip(text: String(glyph))
                         }
                     }
                 }
