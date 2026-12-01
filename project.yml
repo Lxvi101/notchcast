@@ -17,8 +17,8 @@ settings:
     # A stable self-signed identity keeps the Accessibility grant across rebuilds. docs/signing.md
     CODE_SIGN_IDENTITY: "Tinycast Self-Signed"
     SWIFT_STRICT_CONCURRENCY: complete
-    TINYCAST_BUNDLE_IDENTIFIER: com.abueammar.tinycast.sequoia
-    TINYCAST_URL_SCHEME: tinycast-sequoia
+    TINYCAST_BUNDLE_IDENTIFIER: dev.levi.XNotch.Tinycast
+    TINYCAST_URL_SCHEME: xnotch-tinycast
     # iCloud needs a profile, so only a build that names one swaps in TinycastCloud.entitlements.
     TINYCAST_ENTITLEMENTS: Tinycast/Tinycast.entitlements
     TINYCAST_PROVISIONING_PROFILE: ""
@@ -90,7 +90,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: "$(TINYCAST_BUNDLE_IDENTIFIER)"
-        PRODUCT_NAME: Tinycast Sequoia
+        PRODUCT_NAME: Tinycast
         INFOPLIST_FILE: Tinycast/Info.plist
         CODE_SIGN_ENTITLEMENTS: "$(TINYCAST_ENTITLEMENTS)"
         PROVISIONING_PROFILE_SPECIFIER: "$(TINYCAST_PROVISIONING_PROFILE)"
