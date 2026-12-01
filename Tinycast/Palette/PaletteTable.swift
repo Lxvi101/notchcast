@@ -90,8 +90,10 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
                 table.reloadData()
             } else {
                 var changed = IndexSet()
+                var resized = IndexSet()
                 for index in newItems.indices where newItems[index] != items[index] {
                     changed.insert(index)
+                    if sizing(newItems[index]) != sizing(items[index]) { resized.insert(index) }
                 }
                 items = newItems
                 if oldSelection != newSelection {
@@ -99,9 +101,11 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
                         if let id, let index = ids.firstIndex(of: id) { changed.insert(index) }
                     }
                 }
-                if !changed.isEmpty {
-                    table.noteHeightOfRows(withIndexesChanged: changed)
-                    table.reloadData(forRowIndexes: changed, columnIndexes: IndexSet(integer: 0))
+                if !resized.isEmpty { table.noteHeightOfRows(withIndexesChanged: resized) }
+                // Straight into the visible cells: a reload also rebuilds the key-view loop.
+                for index in changed {
+                    let cell = table.view(atColumn: 0, row: index, makeIfNecessary: false)
+                    (cell as? PaletteTableCell)?.show(row(items[index], ids[index] == newSelection))
                 }
             }
             if scroll.nonce != scrollNonce {
@@ -167,9 +171,9 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
         ) -> NSView? {
             let cell =
                 tableView.makeView(withIdentifier: PaletteTableID.cell, owner: nil) as? PaletteTableCell
-                ?? PaletteTableCell(identifier: PaletteTableID.cell)
+                ?? PaletteTableCell(identifier: PaletteTableID.cell, core: core)
             let item = items[index]
-            cell.show(hosted(item, selected: ids[index] == selectedID))
+            cell.show(row(item, ids[index] == selectedID))
             return cell
         }
 
@@ -213,9 +217,13 @@ private final class PaletteTableRowView: NSTableRowView {
 }
 
 private final class PaletteTableCell: NSTableCellView {
-    private let host = NSHostingView(rootView: AnyView(EmptyView()))
+    /// The root stays put and only this changes, so a reuse never re-diffs the environment chain.
+    private let content = PaletteTableContent()
+    private let host: NSHostingView<AnyView>
 
-    init(identifier: NSUserInterfaceItemIdentifier) {
+    init(identifier: NSUserInterfaceItemIdentifier, core: AppCore?) {
+        let root = PaletteTableCellRoot(content: content)
+        host = NSHostingView(rootView: core.map { AnyView(root.paletteEnvironment($0)) } ?? AnyView(root))
         super.init(frame: .zero)
         self.identifier = identifier
         host.translatesAutoresizingMaskIntoConstraints = false
@@ -234,6 +242,18 @@ private final class PaletteTableCell: NSTableCellView {
     required init?(coder: NSCoder) { fatalError() }
 
     func show(_ view: AnyView) {
-        host.rootView = view
+        content.view = view
     }
+}
+
+@MainActor
+@Observable
+private final class PaletteTableContent {
+    var view = AnyView(EmptyView())
+}
+
+private struct PaletteTableCellRoot: View {
+    let content: PaletteTableContent
+
+    var body: some View { content.view }
 }

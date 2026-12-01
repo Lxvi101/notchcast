@@ -244,7 +244,7 @@ match the visible row order**, including the card at index 0 when present: the c
 
 ## The compact bar
 
-Compact is the default window mode; a stored choice of Expanded is kept. It is the launcher with an
+Expanded is the default window mode, as in Raycast; a stored choice of Compact is kept. It is the launcher with an
 empty query, drawn as the expanded panel's own surface at the header's height: the header row, then
 one flat square button per configured `AppSettings.compactBarCommands` entry whose feature
 `AppIndex.isCommandEnabled` reports on. General settings shows **Compact Shortcuts** only
