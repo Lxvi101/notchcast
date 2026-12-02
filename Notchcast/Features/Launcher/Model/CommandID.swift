@@ -41,6 +41,9 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     case colorWheel = "command:color-wheel"
     case convertColor = "command:convert-color"
     case generateColors = "command:generate-colors"
+    case downloadVideo = "command:mactube-download-video"
+    case downloadAudio = "command:mactube-download-audio"
+    case macTubeDownloads = "command:mactube-downloads"
     case joinNextMeeting = "command:join-next-meeting"
     case mySchedule = "command:my-schedule"
     case createEvent = "command:create-event"
@@ -137,6 +140,9 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .colorWheel: return "Color Wheel"
         case .convertColor: return "Convert Color"
         case .generateColors: return "Generate Colors"
+        case .downloadVideo: return "Download Video"
+        case .downloadAudio: return "Download Audio"
+        case .macTubeDownloads: return "MacTube Downloads"
         case .joinNextMeeting: return "Join Next Meeting"
         case .mySchedule: return "My Schedule"
         case .createEvent: return "Create Event"
@@ -206,6 +212,9 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .colorWheel: return "paintpalette.fill"
         case .convertColor: return "arrow.triangle.2.circlepath"
         case .generateColors: return "paintbrush.pointed.fill"
+        case .downloadVideo: return "play.rectangle.fill"
+        case .downloadAudio: return "music.note"
+        case .macTubeDownloads: return "tray.and.arrow.down.fill"
         case .joinNextMeeting: return "video.fill"
         case .mySchedule: return "calendar"
         case .createEvent: return "calendar.badge.plus"
@@ -257,6 +266,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
             return .brown
         case .joinNextMeeting, .mySchedule, .createEvent, .copyMeetingLink, .openInCalendar, .quit:
             return .red
+        case .downloadVideo, .downloadAudio, .macTubeDownloads: return .red
         case .showNotes, .createNote, .searchNotes: return .yellow
         case .createWindowLayout, .captureWindowLayout, .switchRoom, .createRoom,
             .switchToPreviousRoom, .tidyCurrentRoom:

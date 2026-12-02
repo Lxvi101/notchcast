@@ -188,6 +188,16 @@ enum SettingsFileSchema {
         case .keepAwakeStopPausesSchedules: return bind(settings, \.keepAwakeStopPausesSchedules)
         case .keepAwakeCommands: return launcher.commandsBinding(for: key, owner: .keepAwake)
         case .extensionsShowInLauncher: return bind(settings, \.extensionsShowInLauncher)
+        case .macTubeEnabled: return bind(settings, \.macTubeEnabled)
+        case .macTubeOutputFolder: return bind(settings, \.macTubeOutputFolder, accept: folder)
+        case .macTubeQuality: return bind(settings, \.macTubeQuality)
+        case .macTubeAudioFormat: return bind(settings, \.macTubeAudioFormat)
+        case .macTubeConcurrency:
+            return bind(settings, \.macTubeConcurrency) { MacTubeQueuePolicy.concurrencyRange.contains($0) ? $0 : nil }
+        case .macTubeEmbedsMetadata: return bind(settings, \.macTubeEmbedsMetadata)
+        case .macTubeEmbedsThumbnail: return bind(settings, \.macTubeEmbedsThumbnail)
+        case .macTubeRemovesSponsors: return bind(settings, \.macTubeRemovesSponsors)
+        case .macTubeCommands: return launcher.commandsBinding(for: key, owner: .macTube)
         }
     }
 
@@ -224,6 +234,8 @@ extension DictationIdleRelease: SettingsFileRawValue {}
 extension JoinWindow: SettingsFileRawValue {}
 extension PortKillSignal: SettingsFileRawValue {}
 extension PortPrimaryAction: SettingsFileRawValue {}
+extension MacTubeQuality: SettingsFileRawValue {}
+extension MacTubeAudioFormat: SettingsFileRawValue {}
 
 extension ClipboardRetention: SettingsFileToken {
     var settingsToken: SettingsFileJSON {

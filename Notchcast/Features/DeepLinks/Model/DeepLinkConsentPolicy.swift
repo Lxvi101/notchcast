@@ -58,7 +58,8 @@ enum DeepLinkConsentPolicy {
             .exportSettings, .importSettings, .importFromRaycast, .checkForUpdates, .settings, .about,
             .support, .openPorts, .namedPorts, .caffeinateWhile, .scheduleCaffeination, .caffeinateStatus,
             .pickColor, .extractColors, .organizeColors, .favoriteColors, .colorNames,
-            .colorWheel, .convertColor, .generateColors:
+            .colorWheel, .convertColor, .generateColors,
+            .downloadVideo, .downloadAudio, .macTubeDownloads:
             false
         }
     }

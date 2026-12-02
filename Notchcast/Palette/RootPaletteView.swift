@@ -160,6 +160,12 @@ struct RootPaletteView: View {
         case .generateColors:
             return GenerateColorsScreen(
                 coordinator: core.colorPickerCoordinator, core: core, vm: vm, openActions: openActions)
+        case .macTube:
+            return MacTubeScreen(core: core, vm: vm)
+        case .macTubePlaylist:
+            return MacTubePlaylistScreen(core: core, vm: vm)
+        case .macTubeDownloads:
+            return MacTubeDownloadsScreen(core: core, vm: vm)
         case .calculatorHistory:
             return CalculatorHistoryScreen(
                 history: calcHistory, currencyRates: currencyRates, core: core, vm: vm,

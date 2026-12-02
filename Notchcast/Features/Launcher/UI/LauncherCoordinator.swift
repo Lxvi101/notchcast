@@ -233,6 +233,12 @@ final class LauncherCoordinator {
             core.colorPickerCoordinator.showConvert()
         case .generateColors:
             core.colorPickerCoordinator.showGenerate()
+        case .downloadVideo:
+            core.macTubeCoordinator.showDownload(.video)
+        case .downloadAudio:
+            core.macTubeCoordinator.showDownload(.audio)
+        case .macTubeDownloads:
+            core.macTubeCoordinator.showDownloads()
         case .openInBrowser, .runShellCommand:
             break  // Query-driven: each runs where the typed text is, never through this funnel.
         case .joinNextMeeting:

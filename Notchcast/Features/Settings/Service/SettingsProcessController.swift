@@ -205,6 +205,8 @@ final class SettingsProcessController {
             core.dictationModels.cancelDownload()
         case .refreshDictationModels:
             core.dictationModels.refreshInstalledModels()
+        case .macTube(let request):
+            core.macTubeCoordinator.perform(request)
         case .refreshInstalledAI(let kind):
             if kind == .codex {
                 core.chatGPTSubscription.refresh()
@@ -422,6 +424,7 @@ final class SettingsProcessController {
                 installed: models.installedModels, downloading: models.downloading,
                 received: progress?.received, total: progress?.total, removing: models.removing,
                 transcribing: models.transcribing),
+            macTube: core.macTubeCoordinator.tools,
             mcpStatuses: Dictionary(
                 uniqueKeysWithValues: core.mcpSettings.servers.map {
                     ($0.id, core.mcpCoordinator.status(of: $0.id))

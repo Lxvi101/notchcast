@@ -77,6 +77,7 @@ extension SettingsTab {
                 .pickColor, .organizeColors, .favoriteColors, .convertColor, .colorNames,
                 .extractColors, .colorWheel, .generateColors
             ]
+        case .macTube: [.downloadVideo, .downloadAudio, .macTubeDownloads]
         case .calendar:
             [.joinNextMeeting, .mySchedule, .createEvent, .copyMeetingLink, .openInCalendar]
         case .ports: [.openPorts, .killListeningProcess, .namedPorts]

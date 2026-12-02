@@ -2,8 +2,8 @@ enum SettingsTab: CaseIterable, Identifiable {
     case general, iCloudSync, applications, systemSettings, systemActions, commands, quicklinks,
         appleShortcuts,
         fallbacks, clipboard, snippets, fileSearch, windowManagement, navigation, notes, calendar, emoji,
-        ports, keepAwake, colorPicker, dictation, ai, quickActions, extensions, permissions, backup,
-        about
+        ports, keepAwake, colorPicker, macTube, dictation, ai, quickActions, extensions, permissions,
+        backup, about
     /// The case, never an index: a selectable `List` flattens section and row IDs together.
     var id: Self { self }
 
@@ -35,6 +35,7 @@ enum SettingsTab: CaseIterable, Identifiable {
         case .ports: "port-manager"
         case .keepAwake: "keep-awake"
         case .colorPicker: "color-picker"
+        case .macTube: "mactube"
         case .dictation: "dictation"
         case .ai: "ai"
         case .quickActions: "quick-actions"
@@ -69,6 +70,7 @@ enum SettingsTab: CaseIterable, Identifiable {
         case .ports: return String(localized: "Port Manager")
         case .keepAwake: return String(localized: "Keep Awake")
         case .colorPicker: return String(localized: "Color Picker")
+        case .macTube: return "MacTube"
         case .calendar: return String(localized: "Calendar")
         case .extensions: return String(localized: "Extensions")
         case .permissions: return String(localized: "Permissions")
@@ -101,6 +103,7 @@ enum SettingsTab: CaseIterable, Identifiable {
         case .ports: return "network"
         case .keepAwake: return "cup.and.saucer.fill"
         case .colorPicker: return "eyedropper.halffull"
+        case .macTube: return "play.square.stack.fill"
         case .calendar: return "calendar"
         case .extensions: return "puzzlepiece.extension.fill"
         case .permissions: return "lock.shield.fill"
@@ -119,7 +122,7 @@ enum SettingsTab: CaseIterable, Identifiable {
         case .extensions, .ports: return .green
         case .notes: return .yellow
         case .systemActions, .emoji: return .orange
-        case .calendar: return .red
+        case .calendar, .macTube: return .red
         case .appleShortcuts, .dictation: return .pink
         case .ai, .colorPicker: return .purple
         case .clipboard, .quickActions: return .indigo
@@ -155,8 +158,8 @@ enum SettingsSection: CaseIterable, Identifiable {
             // Everyday tools first; AI and extensions are opt-in extras.
             return [
                 .clipboard, .snippets, .fileSearch, .windowManagement, .navigation, .notes,
-                .calendar, .emoji, .ports, .keepAwake, .colorPicker, .dictation, .ai, .quickActions,
-                .extensions
+                .calendar, .emoji, .ports, .keepAwake, .colorPicker, .macTube, .dictation, .ai,
+                .quickActions, .extensions
             ]
         case .advanced: return [.backup, .about]
         }

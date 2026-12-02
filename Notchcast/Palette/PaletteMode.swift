@@ -36,6 +36,9 @@ enum PaletteMode: String, CaseIterable, Identifiable {
     case colorNames
     case extractedColors
     case generateColors
+    case macTube
+    case macTubePlaylist
+    case macTubeDownloads
     case extensionCommand
 
     var id: String { rawValue }
@@ -77,6 +80,8 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .colorNames: return "tag"
         case .extractedColors: return "photo"
         case .generateColors: return "paintbrush.pointed"
+        case .macTube, .macTubePlaylist: return "arrow.down.circle"
+        case .macTubeDownloads: return "tray.and.arrow.down"
         case .extensionCommand: return "puzzlepiece.extension"
         }
     }
@@ -118,6 +123,9 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .colorNames: return String(localized: "Type a color to name, like #FF6363…")
         case .extractedColors: return String(localized: "Filter colors…")
         case .generateColors: return String(localized: "Describe a palette…")
+        case .macTube: return String(localized: "Paste a video or playlist link…")
+        case .macTubePlaylist: return String(localized: "Filter videos, or type 1-5, 8 to pick…")
+        case .macTubeDownloads: return String(localized: "Search downloads…")
         // Replaced by the command's own `searchBarPlaceholder` whenever it declares one.
         case .extensionCommand: return String(localized: "Search…")
         }

@@ -61,6 +61,7 @@ struct MainAppStatus: Codable, Equatable, Sendable {
     var fileIndex: FileIndexer.Status = .off
     var cloudSync = CloudSync()
     var dictationModels = DictationModels()
+    var macTube = MacTubeTools()
     var mcpStatuses: [UUID: MCPServerStatus] = [:]
     var mcpAuthentication: [UUID: MCPOAuthManager.Status] = [:]
     var updates = Updates()

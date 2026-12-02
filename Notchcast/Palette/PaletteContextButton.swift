@@ -63,6 +63,8 @@ private extension PaletteMode {
         case .colorNames: .colorNames
         case .extractedColors: .extractColors
         case .generateColors: .generateColors
+        case .macTube, .macTubePlaylist: .downloadVideo
+        case .macTubeDownloads: .macTubeDownloads
         }
     }
 }

@@ -29,6 +29,7 @@ struct SettingsDetailView: View {
             case .ports: PortsSettingsView()
             case .keepAwake: KeepAwakeSettingsView()
             case .colorPicker: ColorPickerSettingsView()
+            case .macTube: MacTubeSettingsView()
             case .calendar: CalendarSettingsView()
             case .extensions: ExtensionsSettingsView()
             case .permissions: PermissionsSettingsView()

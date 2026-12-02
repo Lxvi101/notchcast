@@ -33,6 +33,7 @@ enum SettingsAction: Codable, Sendable {
     case removeDictationModel(DictationModel)
     case cancelDictationDownload
     case refreshDictationModels
+    case macTube(MacTubeSettingsRequest)
     case refreshInstalledAI(InstalledAIKind)
     case installedAILaunchChanged(InstalledAIKind)
     case discardUnsavedMCPServer(UUID)
