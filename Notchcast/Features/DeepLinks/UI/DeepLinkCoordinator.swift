@@ -308,6 +308,8 @@ final class DeepLinkCoordinator {
         case .convertColor: core.colorPickerCoordinator.showConvert(text: text)
         case .colorNames: core.colorPickerCoordinator.showNames(text: text)
         case .generateColors: core.colorPickerCoordinator.showGenerate(prompt: text)
+        case .searchSkills: core.skillsCoordinator.showSearch(query: text)
+        case .inspectAgentPackage: core.skillsCoordinator.showPackageInspector(path: text)
         case .quickAI: core.quickAICoordinator.show(draft: text)
         case .searchSnippets: core.snippetCoordinator.showSnippets(query: text)
         case .searchCustomCommands: core.customCommandCoordinator.showCustomCommands(query: text)

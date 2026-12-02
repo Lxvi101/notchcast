@@ -36,6 +36,7 @@ open with an `## Invariants` section; read it before changing anything in that a
 [port manager](features/port-manager.md) ·
 [keep awake](features/keep-awake.md) ·
 [MacTube](features/mactube.md) ·
+[skills](features/skills.md) ·
 [file search](features/file-search.md) ·
 [menu search](features/menu-search.md) ·
 [notes](features/notes.md) ·

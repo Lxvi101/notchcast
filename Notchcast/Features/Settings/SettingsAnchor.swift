@@ -126,6 +126,11 @@ extension SettingsAnchor {
     static let calendarMenuBar = Self(tab: .calendar, title: "Menu Bar")
     static let calendarCalendars = Self(tab: .calendar, title: "Calendars")
 
+    static let skillsCommands = Self(tab: .skills, title: "Commands")
+    static let skillsCLI = Self(tab: .skills, title: "Skills CLI")
+    static let skillsInstalling = Self(tab: .skills, title: "Installing")
+    static let skillsGitHub = Self(tab: .skills, title: "GitHub")
+
     static let extensionsExtensions = Self(tab: .extensions, title: "Extensions")
     static let extensionsCompatibility = Self(tab: .extensions, title: "Compatibility")
     static let extensionsInstalled = Self(

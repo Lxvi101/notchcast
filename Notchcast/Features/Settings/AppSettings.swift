@@ -580,6 +580,18 @@ final class AppSettings {
 
     var macTubeFFmpegPath: String? {
         didSet { defaults.set(macTubeFFmpegPath, forKey: Key.macTubeFFmpegPath.rawValue) }
+    /// Empty finds npx on its own; set, it must name an executable called `npx`.
+    var skillsNpxPath: String {
+        didSet { defaults.set(skillsNpxPath, forKey: Key.skillsNpxPath.rawValue) }
+    }
+
+    var skillsDisablesTelemetry: Bool {
+        didSet { defaults.set(skillsDisablesTelemetry, forKey: Key.skillsDisablesTelemetry.rawValue) }
+    }
+
+    /// Display names, matched without case against the install picker's agents.
+    var skillsDefaultAgents: [String] {
+        didSet { defaults.set(skillsDefaultAgents, forKey: Key.skillsDefaultAgents.rawValue) }
     }
 
     /// Doubles as calendar-access consent, so only `CalendarCoordinator` may write it.
@@ -936,6 +948,9 @@ final class AppSettings {
         case .macTubeUsesChromeSignIn: adopt(\.macTubeUsesChromeSignIn, from: stored)
         case .macTubeYtDlpPath: adopt(\.macTubeYtDlpPath, from: stored)
         case .macTubeFFmpegPath: adopt(\.macTubeFFmpegPath, from: stored)
+        case .skillsNpxPath: adopt(\.skillsNpxPath, from: stored)
+        case .skillsDisablesTelemetry: adopt(\.skillsDisablesTelemetry, from: stored)
+        case .skillsDefaultAgents: adopt(\.skillsDefaultAgents, from: stored)
         case .calendarEnabled: adopt(\.calendarEnabled, from: stored)
         case .calendarShowInLauncher: adopt(\.calendarShowInLauncher, from: stored)
         case .calendarLauncherLimit: adopt(\.calendarLauncherLimit, from: stored)
@@ -1203,6 +1218,9 @@ final class AppSettings {
         macTubeUsesChromeSignIn = defaults.bool(forKey: Key.macTubeUsesChromeSignIn.rawValue)
         macTubeYtDlpPath = defaults.string(forKey: Key.macTubeYtDlpPath.rawValue)
         macTubeFFmpegPath = defaults.string(forKey: Key.macTubeFFmpegPath.rawValue)
+        skillsNpxPath = defaults.string(forKey: Key.skillsNpxPath.rawValue) ?? ""
+        skillsDisablesTelemetry = defaults.bool(forKey: Key.skillsDisablesTelemetry.rawValue)
+        skillsDefaultAgents = defaults.stringArray(forKey: Key.skillsDefaultAgents.rawValue) ?? []
         // Opt-in, like extensions: until it is asked for, EventKit is never loaded.
         calendarEnabled = defaults.bool(forKey: Key.calendarEnabled.rawValue)
         calendarShowInLauncher =

@@ -237,6 +237,7 @@ final class AppCore {
     @ObservationIgnored private(set) lazy var macTubeCoordinator = MacTubeCoordinator(
         store: MacTubeStore(), settings: settings, appIndex: appIndex, palette: palette,
         paletteCoordinator: paletteCoordinator, core: self)
+    @ObservationIgnored private(set) lazy var skillsCoordinator = SkillsCoordinator(core: self)
     @ObservationIgnored private(set) lazy var updateCoordinator = UpdateCoordinator(
         store: updateChecker, core: self)
     @ObservationIgnored private(set) lazy var supportCoordinator = SupportCoordinator(

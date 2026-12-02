@@ -65,6 +65,10 @@ private extension PaletteMode {
         case .generateColors: .generateColors
         case .macTube, .macTubePlaylist: .downloadVideo
         case .macTubeDownloads: .macTubeDownloads
+        case .skillSearch, .skillDetail, .skillInstall: .searchSkills
+        case .installedSkills: .manageSkills
+        case .agentPlugins: .managePlugins
+        case .agentPackage: .inspectAgentPackage
         }
     }
 }

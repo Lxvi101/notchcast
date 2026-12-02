@@ -125,6 +125,12 @@ enum SettingsBackupCoverage {
         AppSettingsKey.extensionCustomSearchPaths.rawValue:
             "Machine-local toolchain paths; the Mac a backup lands on may not have them, or may have "
             + "something else there.",
+        AppSettingsKey.skillsNpxPath.rawValue:
+            "Names a Node toolchain on this Mac; the Mac a backup lands on may not have it there.",
+        AppSettingsKey.skillsDefaultAgents.rawValue:
+            "Names AI agents installed on this Mac, which another Mac may not have.",
+        AppSettingsKey.skillsDisablesTelemetry.rawValue:
+            "Skills settings stay out of backups until backup supports them; iCloud Sync carries this one.",
         AppSettingsKey.extensionsEnabled.rawValue:
             "Doubles as consent to run third-party JavaScript; an import must not switch it on.",
         AppSettingsKey.allowedDeepLinks.rawValue:

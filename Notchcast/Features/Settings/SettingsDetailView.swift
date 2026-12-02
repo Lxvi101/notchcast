@@ -31,6 +31,7 @@ struct SettingsDetailView: View {
             case .colorPicker: ColorPickerSettingsView()
             case .macTube: MacTubeSettingsView()
             case .calendar: CalendarSettingsView()
+            case .skills: SkillsSettingsView()
             case .extensions: ExtensionsSettingsView()
             case .permissions: PermissionsSettingsView()
             case .backup: BackupSettingsView()

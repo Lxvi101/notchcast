@@ -22,7 +22,7 @@ enum SyncSettingScope {
             .quicklinksEnabled, .appleShortcutsEnabled, .aiEnabled, .dictationModel,
             .dictationMicrophone, .fileSearchEnabled, .fileSearchScopes, .notesEnabled,
             .notesFolder, .snippetsFolder, .navigationEnabled, .windowManagementEnabled,
-            .clipboardEnabled, .macTubeEnabled, .macTubeOutputFolder:
+            .clipboardEnabled, .macTubeEnabled, .macTubeOutputFolder, .skillsDefaultAgents:
             nil
         case .showInMenuBar: .showInMenuBar
         case .appearance, .animationsEnabled, .iconStyle: .appearance
@@ -41,7 +41,7 @@ enum SyncSettingScope {
             .dictationShortcut, .fileSearchCommands, .notesCommands, .snippetsCommands,
             .navigationCommands, .windowShortcuts, .windowAliases, .windowManagementCommands,
             .clipboardCommands, .emojiCommands, .calendarCommands, .portsCommands,
-            .keepAwakeCommands, .colorPickerCommands, .macTubeCommands:
+            .keepAwakeCommands, .colorPickerCommands, .macTubeCommands, .skillsCommands:
             .hotkeysAndAliases
         case .automaticallyCheckForUpdates, .popToRootTimeout, .escapeKeyBehavior,
             .autoSwitchInputSource, .supportReminders, .openOnCursorScreen, .paletteDraggable,
@@ -67,7 +67,8 @@ enum SyncSettingScope {
             .keepAwakeMenuBarIcon, .keepAwakeStartsOnLaunch, .keepAwakeStopPausesSchedules,
             .colorPickerFormat, .colorPickerShowsColorName, .colorPickerShowsInMenuBar,
             .macTubeQuality, .macTubeAudioFormat, .macTubeConcurrency, .macTubeEmbedsMetadata,
-            .macTubeEmbedsThumbnail, .macTubeRemovesSponsors:
+            .macTubeEmbedsThumbnail, .macTubeRemovesSponsors,
+            .skillsDisablesTelemetry:
             .otherSettings
         }
     }
