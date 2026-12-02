@@ -59,6 +59,9 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case aiCommands = "ai.commands"
     case quickActionLanguage = "quickActions.targetLanguage"
     case quickActionCommands = "quickActions.commands"
+    case skillsDisablesTelemetry = "skills.disableTelemetry"
+    case skillsDefaultAgents = "skills.defaultAgents"
+    case skillsCommands = "skills.commands"
     case dictationMode = "dictation.mode"
     case dictationShortcut = "dictation.shortcut"
     case dictationPlaysSounds = "dictation.playsSounds"
@@ -125,9 +128,6 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case calendarMenuBarHidesWhenEmpty = "calendar.menuBarHidesWhenEmpty"
     case hideCurrentEvent = "calendar.hideCurrentEventAfterMinutes"
     case calendarCommands = "calendar.commands"
-    case skillsDisablesTelemetry = "skills.disableTelemetry"
-    case skillsDefaultAgents = "skills.defaultAgents"
-    case skillsCommands = "skills.commands"
     case extensionsShowInLauncher = "extensions.showInLauncher"
 
     var section: String { String(rawValue.prefix { $0 != "." }) }
