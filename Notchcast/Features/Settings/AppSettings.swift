@@ -609,6 +609,48 @@ final class AppSettings {
         didSet { defaults.set(hideCurrentEvent.rawValue, forKey: Key.hideCurrentEvent.rawValue) }
     }
 
+    var keepAwakePreventsDisplaySleep: Bool {
+        didSet {
+            defaults.set(keepAwakePreventsDisplaySleep, forKey: Key.keepAwakePreventsDisplaySleep.rawValue)
+        }
+    }
+
+    var keepAwakeAllowsScreenSaver: Bool {
+        didSet { defaults.set(keepAwakeAllowsScreenSaver, forKey: Key.keepAwakeAllowsScreenSaver.rawValue) }
+    }
+
+    var keepAwakePreventsSystemSleep: Bool {
+        didSet {
+            defaults.set(keepAwakePreventsSystemSleep, forKey: Key.keepAwakePreventsSystemSleep.rawValue)
+        }
+    }
+
+    var keepAwakePreventsDiskSleep: Bool {
+        didSet { defaults.set(keepAwakePreventsDiskSleep, forKey: Key.keepAwakePreventsDiskSleep.rawValue) }
+    }
+
+    var keepAwakePreventsSleepOnAC: Bool {
+        didSet { defaults.set(keepAwakePreventsSleepOnAC, forKey: Key.keepAwakePreventsSleepOnAC.rawValue) }
+    }
+
+    var keepAwakeMenuBar: KeepAwakeMenuBarVisibility {
+        didSet { defaults.set(keepAwakeMenuBar.rawValue, forKey: Key.keepAwakeMenuBar.rawValue) }
+    }
+
+    var keepAwakeMenuBarIcon: KeepAwakeMenuBarIcon {
+        didSet { defaults.set(keepAwakeMenuBarIcon.rawValue, forKey: Key.keepAwakeMenuBarIcon.rawValue) }
+    }
+
+    var keepAwakeStartsOnLaunch: Bool {
+        didSet { defaults.set(keepAwakeStartsOnLaunch, forKey: Key.keepAwakeStartsOnLaunch.rawValue) }
+    }
+
+    var keepAwakeStopPausesSchedules: Bool {
+        didSet {
+            defaults.set(keepAwakeStopPausesSchedules, forKey: Key.keepAwakeStopPausesSchedules.rawValue)
+        }
+    }
+
     /// Off means fully off: no launcher entries and no registered shortcut.
     var windowManagementEnabled: Bool {
         didSet {
@@ -835,6 +877,15 @@ final class AppSettings {
         case .menuBarLinkedEventsOnly: adopt(\.menuBarLinkedEventsOnly, from: stored)
         case .calendarMenuBarHidesWhenEmpty: adopt(\.calendarMenuBarHidesWhenEmpty, from: stored)
         case .hideCurrentEvent: adopt(\.hideCurrentEvent, from: stored)
+        case .keepAwakePreventsDisplaySleep: adopt(\.keepAwakePreventsDisplaySleep, from: stored)
+        case .keepAwakeAllowsScreenSaver: adopt(\.keepAwakeAllowsScreenSaver, from: stored)
+        case .keepAwakePreventsSystemSleep: adopt(\.keepAwakePreventsSystemSleep, from: stored)
+        case .keepAwakePreventsDiskSleep: adopt(\.keepAwakePreventsDiskSleep, from: stored)
+        case .keepAwakePreventsSleepOnAC: adopt(\.keepAwakePreventsSleepOnAC, from: stored)
+        case .keepAwakeMenuBar: adopt(\.keepAwakeMenuBar, from: stored)
+        case .keepAwakeMenuBarIcon: adopt(\.keepAwakeMenuBarIcon, from: stored)
+        case .keepAwakeStartsOnLaunch: adopt(\.keepAwakeStartsOnLaunch, from: stored)
+        case .keepAwakeStopPausesSchedules: adopt(\.keepAwakeStopPausesSchedules, from: stored)
         case .aiEnabled: adopt(\.aiEnabled, from: stored)
         case .mcpEnabled: adopt(\.mcpEnabled, from: stored)
         case .quickActionsEnabled: adopt(\.quickActionsEnabled, from: stored)
@@ -1088,6 +1139,26 @@ final class AppSettings {
             defaults.object(forKey: Key.hideCurrentEvent.rawValue)
             .flatMap { $0 as? Int }
             .flatMap(HideCurrentEvent.init(rawValue:)) ?? .dontHide
+        // Display, system and disk default on, the way `caffeinate -dims` holds all three.
+        keepAwakePreventsDisplaySleep =
+            defaults.object(forKey: Key.keepAwakePreventsDisplaySleep.rawValue) == nil
+            || defaults.bool(forKey: Key.keepAwakePreventsDisplaySleep.rawValue)
+        keepAwakeAllowsScreenSaver = defaults.bool(forKey: Key.keepAwakeAllowsScreenSaver.rawValue)
+        keepAwakePreventsSystemSleep =
+            defaults.object(forKey: Key.keepAwakePreventsSystemSleep.rawValue) == nil
+            || defaults.bool(forKey: Key.keepAwakePreventsSystemSleep.rawValue)
+        keepAwakePreventsDiskSleep =
+            defaults.object(forKey: Key.keepAwakePreventsDiskSleep.rawValue) == nil
+            || defaults.bool(forKey: Key.keepAwakePreventsDiskSleep.rawValue)
+        keepAwakePreventsSleepOnAC = defaults.bool(forKey: Key.keepAwakePreventsSleepOnAC.rawValue)
+        keepAwakeMenuBar =
+            defaults.string(forKey: Key.keepAwakeMenuBar.rawValue)
+            .flatMap(KeepAwakeMenuBarVisibility.init(rawValue:)) ?? .whileActive
+        keepAwakeMenuBarIcon =
+            defaults.string(forKey: Key.keepAwakeMenuBarIcon.rawValue)
+            .flatMap(KeepAwakeMenuBarIcon.init(rawValue:)) ?? .cup
+        keepAwakeStartsOnLaunch = defaults.bool(forKey: Key.keepAwakeStartsOnLaunch.rawValue)
+        keepAwakeStopPausesSchedules = defaults.bool(forKey: Key.keepAwakeStopPausesSchedules.rawValue)
         navigationEnabled = defaults.bool(forKey: Key.navigationEnabled.rawValue)
         menuSearchDisabledApps =
             defaults.stringArray(forKey: Key.menuSearchDisabledApps.rawValue) ?? []

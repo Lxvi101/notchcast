@@ -34,6 +34,8 @@ Independently of the folder tree, every mature subsystem has converged on the sa
 │ MenuSearch{Item,Shortcut,Query,TreeNode,SnapshotPolicy,Target} ·           │
 │ WindowSwitch{Entry,Order,Query} ·                                          │
 │ OpenPortIndex · PortNames · PortExposure · ProcessArguments                │
+│ KeepAwake{Duration,TimeOfDay,Schedule,ScheduleRequest,Session,Policy,      │
+│ Options,ScreenSaverPolicy,MenuBar}                                         │
 └──────────────────────────────────┬─────────────────────────────────────────┘
                                    │ consumed by
 ┌─ EFFECT ─────────────────────────▼─────────────────────────────────────────┐
@@ -50,6 +52,8 @@ Independently of the folder tree, every mature subsystem has converged on the sa
 │ SupportReminderStore · AXMenuAccess · WindowZOrder · WindowSwitchSweep ·   │
 │ AppleShortcutRunner · SettingsFileRepository · SettingsFileMonitor ·       │
 │ WindowManagementSettingsFile · PortScanner · ProcessSignalRunner           │
+│ WindowManagementSettingsFile · PowerAssertion · KeepAwakeScheduleStore ·   │
+│ ScreenSaverLauncher                                                        │
 └──────────────────────────────────┬─────────────────────────────────────────┘
                                    │ published through
 ┌─ OBSERVABLE STATE ───────────────▼─────────────────────────────────────────┐
@@ -98,7 +102,7 @@ app: the stores (`AppIndex`, `ClipboardStore`, `SnippetsStore`, `QuicklinkStore`
 `HotKeyManager`, `HyperKeyManager`, `RunningAppsMonitor`,
 `SnippetKeywordListener`), the shared state
 (`AppSettings`, `PaletteState`, `FileSearchSession`, `MenuSearchSession`, `UninstallSession`,
-`MeetingClock`), `NotesStore`, the twenty-two feature coordinators (`CloudSyncCoordinator` owns the
+`MeetingClock`), `NotesStore`, the twenty-three feature coordinators (`CloudSyncCoordinator` owns the
 opt-in iCloud Sync session) and the
 window controllers.
 
@@ -140,9 +144,9 @@ store starts the helper on demand and reaps it after the selected idle delay or 
 `NotchcastLaunch` (`@main`) pins the interface language, then runs `NotchcastApp`, which declares
 only two `MenuBarExtra` scenes: Notchcast's own item and the
 calendar's, each inserted by one preference and independent of the other; everything else visible is
-driven imperatively from AppKit. Notes' item and the AI usage gauge are `NSStatusItem`s their
-coordinators add and remove (`NotesCoordinator`, `PlanUsageCoordinator`), since a gauge drawn per
-read and a menu of hosted rows are AppKit's to own. Extension menu extras are dynamic
+driven imperatively from AppKit. Notes' item, the AI usage gauge and Keep Awake's cup are
+`NSStatusItem`s their coordinators add and remove (`NotesCoordinator`, `PlanUsageCoordinator`,
+`KeepAwakeCoordinator`), since a gauge drawn per read and a menu of hosted rows are AppKit's to own. Extension menu extras are dynamic
 `NSStatusItem`s owned entirely by `Features/Extensions/`, through `ExtensionManager`, with no scene
 or lifecycle wiring in the core.
 

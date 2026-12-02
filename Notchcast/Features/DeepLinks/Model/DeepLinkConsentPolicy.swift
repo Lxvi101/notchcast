@@ -46,7 +46,9 @@ enum DeepLinkConsentPolicy {
         switch id {
         case .fixGrammar, .rewrite, .translate, .summarize, .pasteSequentially, .openCamera,
             .joinNextMeeting, .copyMeetingLink, .openInCalendar, .captureWindowLayout, .openInBrowser,
-            .runShellCommand, .switchToPreviousRoom, .tidyCurrentRoom, .killListeningProcess, .quit:
+            .runShellCommand, .switchToPreviousRoom, .tidyCurrentRoom, .killListeningProcess, .quit,
+            .caffeinate,
+            .decaffeinate, .toggleCaffeinate, .caffeinateFor, .caffeinateUntil:
             true
         case .quickAI, .aiChat, .calculatorHistory, .clipboardHistory, .searchEmoji, .searchFiles,
             .searchMenuItems, .switchWindows, .switchWindowsBackwards, .createCustomCommand,
@@ -54,7 +56,7 @@ enum DeepLinkConsentPolicy {
             .searchNotes, .createWindowLayout, .switchRoom, .createRoom, .createQuicklink,
             .searchQuicklinks, .importQuicklinks, .exportQuicklinks, .searchSnippets, .createSnippet,
             .exportSettings, .importSettings, .importFromRaycast, .checkForUpdates, .settings, .about,
-            .support, .openPorts, .namedPorts:
+            .support, .openPorts, .namedPorts, .caffeinateWhile, .scheduleCaffeination, .caffeinateStatus:
             false
         }
     }

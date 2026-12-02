@@ -54,6 +54,10 @@ private extension PaletteMode {
         case .dictionary: .define
         case .openPorts: .openPorts
         case .namedPorts: .namedPorts
+        case .caffeinateFor: .caffeinateFor
+        case .caffeinateUntil: .caffeinateUntil
+        case .caffeinateWhile: .caffeinateWhile
+        case .caffeinationSchedules: .scheduleCaffeination
         }
     }
 }

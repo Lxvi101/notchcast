@@ -198,6 +198,12 @@ struct LauncherScreen: PaletteScreen {
         {
             return accessory
         }
+        if let accessory = KeepAwakeArgumentsAccessory.make(
+            entry: entry, vm: vm, metrics: core.settings.interfaceSize.metrics, focus: focus,
+            onSubmit: { activate(at: selection) })
+        {
+            return accessory
+        }
         return ExtensionArgumentsAccessory.make(
             entry: entry, coordinator: core.extensionCoordinator,
             values: { name in headerFieldBinding(entry: entry, name: name) },

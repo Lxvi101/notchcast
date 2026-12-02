@@ -130,6 +130,16 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case portsShowInMenuBar = "ports.showInMenuBar"
     case portNames = "ports.names"
     case portsCommands = "ports.commands"
+    case keepAwakePreventsDisplaySleep = "keepAwake.preventsDisplaySleep"
+    case keepAwakeAllowsScreenSaver = "keepAwake.allowsScreenSaver"
+    case keepAwakePreventsSystemSleep = "keepAwake.preventsSystemSleep"
+    case keepAwakePreventsDiskSleep = "keepAwake.preventsDiskSleep"
+    case keepAwakePreventsSleepOnAC = "keepAwake.preventsSleepOnPowerAdapter"
+    case keepAwakeMenuBar = "keepAwake.menuBar"
+    case keepAwakeMenuBarIcon = "keepAwake.menuBarIcon"
+    case keepAwakeStartsOnLaunch = "keepAwake.startsOnLaunch"
+    case keepAwakeStopPausesSchedules = "keepAwake.stopPausesSchedules"
+    case keepAwakeCommands = "keepAwake.commands"
     case extensionsShowInLauncher = "extensions.showInLauncher"
 
     var section: String { String(rawValue.prefix { $0 != "." }) }

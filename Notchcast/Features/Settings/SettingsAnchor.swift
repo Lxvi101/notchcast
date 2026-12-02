@@ -107,6 +107,10 @@ extension SettingsAnchor {
 
     static let portsCommands = Self(tab: .ports, title: "Commands")
     static let portsOptions = Self(tab: .ports, title: "Options")
+    static let keepAwakeCommands = Self(tab: .keepAwake, title: "Commands")
+    static let keepAwakeWhileCaffeinated = Self(tab: .keepAwake, title: "While Caffeinated")
+    static let keepAwakeMenuBar = Self(tab: .keepAwake, title: "Menu Bar")
+    static let keepAwakeBehavior = Self(tab: .keepAwake, title: "Behavior")
 
     static let calendarCalendar = Self(tab: .calendar, title: "Calendar")
     static let calendarCommands = Self(tab: .calendar, title: "Commands")

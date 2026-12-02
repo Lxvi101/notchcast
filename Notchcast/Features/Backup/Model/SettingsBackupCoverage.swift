@@ -77,6 +77,15 @@ enum SettingsBackupCoverage {
         "menuBarLinkedEventsOnly": .menuBarLinkedEventsOnly,
         "calendarMenuBarHidesWhenEmpty": .calendarMenuBarHidesWhenEmpty,
         "hideCurrentEvent": .hideCurrentEvent,
+        "keepAwakePreventsDisplaySleep": .keepAwakePreventsDisplaySleep,
+        "keepAwakeAllowsScreenSaver": .keepAwakeAllowsScreenSaver,
+        "keepAwakePreventsSystemSleep": .keepAwakePreventsSystemSleep,
+        "keepAwakePreventsDiskSleep": .keepAwakePreventsDiskSleep,
+        "keepAwakePreventsSleepOnAC": .keepAwakePreventsSleepOnAC,
+        "keepAwakeMenuBar": .keepAwakeMenuBar,
+        "keepAwakeMenuBarIcon": .keepAwakeMenuBarIcon,
+        "keepAwakeStartsOnLaunch": .keepAwakeStartsOnLaunch,
+        "keepAwakeStopPausesSchedules": .keepAwakeStopPausesSchedules,
         "supportReminders": .supportReminders
     ]
 

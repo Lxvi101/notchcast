@@ -137,6 +137,14 @@ struct RootPaletteView: View {
             return NamedPortsScreen(
                 coordinator: core.portCoordinator, settings: settings, vm: vm,
                 openActions: openActions)
+        case .caffeinateFor, .caffeinateUntil:
+            return KeepAwakeTimedScreen(
+                kind: vm.mode == .caffeinateFor ? .duration : .time,
+                coordinator: core.keepAwakeCoordinator, core: core, query: vm.query, now: Date())
+        case .caffeinateWhile:
+            return KeepAwakeAppsScreen(coordinator: core.keepAwakeCoordinator, core: core, query: vm.query)
+        case .caffeinationSchedules:
+            return KeepAwakeSchedulesScreen(coordinator: core.keepAwakeCoordinator, core: core, vm: vm)
         case .calculatorHistory:
             return CalculatorHistoryScreen(
                 history: calcHistory, currencyRates: currencyRates, core: core, vm: vm,

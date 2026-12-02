@@ -86,6 +86,10 @@ final class LauncherCoordinator {
                 core.portCoordinator.killListeningProcess(port: port)
                 return
             }
+            if id.takesKeepAwakeArgument {
+                core.keepAwakeCoordinator.run(id, argument: arguments[KeepAwakeArgumentsAccessory.fieldID])
+                return
+            }
             runCommand(id)
             return
         }
@@ -210,6 +214,9 @@ final class LauncherCoordinator {
             core.portCoordinator.killListeningProcess(port: nil)
         case .namedPorts:
             core.portCoordinator.showNamedPorts()
+        case .caffeinate, .decaffeinate, .toggleCaffeinate, .caffeinateFor, .caffeinateUntil,
+            .caffeinateWhile, .scheduleCaffeination, .caffeinateStatus:
+            core.keepAwakeCoordinator.run(id)
         case .openInBrowser, .runShellCommand:
             break  // Query-driven: each runs where the typed text is, never through this funnel.
         case .joinNextMeeting:
@@ -318,6 +325,8 @@ final class LauncherCoordinator {
             return CustomCommandArgumentsAccessory.values(for: command, vm: palette)
         case .command where CommandCatalog.command(for: entry) == .killListeningProcess:
             return PortArgumentAccessory.values(for: entry, vm: palette)
+        case .command where CommandCatalog.command(for: entry)?.takesKeepAwakeArgument == true:
+            return KeepAwakeArgumentsAccessory.value(for: entry, vm: palette)
         default:
             var values: [String: String] = [:]
             for argument in extensionCoordinator.commandArguments(for: entry) ?? [] {

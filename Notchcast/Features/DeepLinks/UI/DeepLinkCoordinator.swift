@@ -312,6 +312,7 @@ final class DeepLinkCoordinator {
         case .switchWindows: core.windowSwitchCoordinator.show(query: text)
         case .openPorts: paletteCoordinator.togglePalette(mode: .openPorts, seeding: text)
         case .namedPorts: paletteCoordinator.togglePalette(mode: .namedPorts, seeding: text)
+        case .caffeinateFor, .caffeinateUntil: core.keepAwakeCoordinator.run(id, argument: text)
         default: return false
         }
         return true

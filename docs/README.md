@@ -33,6 +33,7 @@ open with an `## Invariants` section; read it before changing anything in that a
 [emoji](features/emoji.md) ·
 [dictionary](features/dictionary.md) ·
 [port manager](features/port-manager.md) ·
+[keep awake](features/keep-awake.md) ·
 [file search](features/file-search.md) ·
 [menu search](features/menu-search.md) ·
 [notes](features/notes.md) ·

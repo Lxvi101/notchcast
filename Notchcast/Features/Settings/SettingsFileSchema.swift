@@ -172,6 +172,16 @@ enum SettingsFileSchema {
         case .portsShowInMenuBar: return bind(settings, \.portsShowInMenuBar)
         case .portNames: return bind(settings, \.portNames)
         case .portsCommands: return launcher.commandsBinding(for: key, owner: .ports)
+        case .keepAwakePreventsDisplaySleep: return bind(settings, \.keepAwakePreventsDisplaySleep)
+        case .keepAwakeAllowsScreenSaver: return bind(settings, \.keepAwakeAllowsScreenSaver)
+        case .keepAwakePreventsSystemSleep: return bind(settings, \.keepAwakePreventsSystemSleep)
+        case .keepAwakePreventsDiskSleep: return bind(settings, \.keepAwakePreventsDiskSleep)
+        case .keepAwakePreventsSleepOnAC: return bind(settings, \.keepAwakePreventsSleepOnAC)
+        case .keepAwakeMenuBar: return bind(settings, \.keepAwakeMenuBar)
+        case .keepAwakeMenuBarIcon: return bind(settings, \.keepAwakeMenuBarIcon)
+        case .keepAwakeStartsOnLaunch: return bind(settings, \.keepAwakeStartsOnLaunch)
+        case .keepAwakeStopPausesSchedules: return bind(settings, \.keepAwakeStopPausesSchedules)
+        case .keepAwakeCommands: return launcher.commandsBinding(for: key, owner: .keepAwake)
         case .extensionsShowInLauncher: return bind(settings, \.extensionsShowInLauncher)
         }
     }
@@ -199,6 +209,8 @@ extension ClipboardDefaultAction: SettingsFileRawValue {}
 extension SnippetDefaultAction: SettingsFileRawValue {}
 extension EmojiSkinTone: SettingsFileRawValue {}
 extension EmojiGridColumns: SettingsFileRawValue {}
+extension KeepAwakeMenuBarVisibility: SettingsFileRawValue {}
+extension KeepAwakeMenuBarIcon: SettingsFileRawValue {}
 extension DictationModel: SettingsFileRawValue {}
 extension DictationMode: SettingsFileRawValue {}
 extension DictationDestination: SettingsFileRawValue {}

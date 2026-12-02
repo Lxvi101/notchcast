@@ -27,6 +27,10 @@ enum PaletteMode: String, CaseIterable, Identifiable {
     case dictionary
     case openPorts
     case namedPorts
+    case caffeinateFor
+    case caffeinateUntil
+    case caffeinateWhile
+    case caffeinationSchedules
     case extensionCommand
 
     var id: String { rawValue }
@@ -59,6 +63,10 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .dictionary: return "book.closed"
         case .openPorts: return "network"
         case .namedPorts: return "tag"
+        case .caffeinateFor: return "timer"
+        case .caffeinateUntil: return "clock"
+        case .caffeinateWhile: return "app.badge.checkmark"
+        case .caffeinationSchedules: return "calendar.badge.clock"
         case .extensionCommand: return "puzzlepiece.extension"
         }
     }
@@ -90,6 +98,11 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .openPorts: return String(localized: "Search open ports…")
         case .namedPorts:
             return String(localized: "Search named ports, or type a port and a name…")
+        case .caffeinateFor: return String(localized: "Type a duration, like 1h 30m…")
+        case .caffeinateUntil: return String(localized: "Type a time, like 5pm…")
+        case .caffeinateWhile: return String(localized: "Search running apps…")
+        case .caffeinationSchedules:
+            return String(localized: "Type days and times, like Weekdays 9:00 to 17:00…")
         // Replaced by the command's own `searchBarPlaceholder` whenever it declares one.
         case .extensionCommand: return String(localized: "Search…")
         }

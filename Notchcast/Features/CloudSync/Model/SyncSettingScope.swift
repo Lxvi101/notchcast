@@ -40,7 +40,8 @@ enum SyncSettingScope {
             .builtInCommands, .quicklinkCommands, .aiCommands, .quickActionCommands,
             .dictationShortcut, .fileSearchCommands, .notesCommands, .snippetsCommands,
             .navigationCommands, .windowShortcuts, .windowAliases, .windowManagementCommands,
-            .clipboardCommands, .emojiCommands, .calendarCommands, .portsCommands:
+            .clipboardCommands, .emojiCommands, .calendarCommands, .portsCommands,
+            .keepAwakeCommands:
             .hotkeysAndAliases
         case .automaticallyCheckForUpdates, .popToRootTimeout, .escapeKeyBehavior,
             .autoSwitchInputSource, .supportReminders, .openOnCursorScreen, .paletteDraggable,
@@ -60,7 +61,10 @@ enum SyncSettingScope {
             .joinWindowMinutes, .autoJoinConfirms, .autoJoinNamedProvidersOnly, .meetingBrowser,
             .calendarMenuBarDisplay, .menuBarEvents, .menuBarLinkedEventsOnly,
             .calendarMenuBarHidesWhenEmpty, .hideCurrentEvent, .extensionsShowInLauncher,
-            .portKillSignal, .portPrimaryAction, .portsShowInMenuBar, .portNames:
+            .portKillSignal, .portPrimaryAction, .portsShowInMenuBar, .portNames,
+            .keepAwakePreventsDisplaySleep, .keepAwakeAllowsScreenSaver, .keepAwakePreventsSystemSleep,
+            .keepAwakePreventsDiskSleep, .keepAwakePreventsSleepOnAC, .keepAwakeMenuBar,
+            .keepAwakeMenuBarIcon, .keepAwakeStartsOnLaunch, .keepAwakeStopPausesSchedules:
             .otherSettings
         }
     }
