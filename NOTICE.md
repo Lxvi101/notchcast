@@ -11,6 +11,50 @@ renamed. The full history of changes is in this repository's Git log.
 Notchcast is licensed under the GNU Affero General Public License v3 (see [LICENSE](LICENSE)). It
 also redistributes the third-party material recorded below, under the terms stated for each.
 
+## Keep Awake, Color Picker, Port Manager and Skills
+
+These four built-in features are Swift ports of the behaviour of Raycast store extensions
+(Coffee, Color Picker, Port Manager and Skills, in <https://github.com/raycast/extensions>),
+rewritten for Notchcast. The Skills feature's agent table follows the Skills CLI
+(<https://github.com/vercel-labs/skills>, MIT). Both are under the MIT licence:
+
+```
+MIT License
+
+Copyright (c) 2021 Raycast
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Color names: `Notchcast/Resources/ColorNames.tsv`
+
+Generated from the color-namer package by Zeke Sikelianos (<https://github.com/colorjs/color-namer>,
+MIT, same terms as above). It includes "Name that Color" by Chirag Mehta
+(<https://chir.ag/projects/ntc>), licensed under Creative Commons Attribution 2.5
+(<https://creativecommons.org/licenses/by/2.5/>).
+
+## MacTube
+
+The MacTube downloader runs yt-dlp (<https://github.com/yt-dlp/yt-dlp>, Unlicense) and, when
+present, FFmpeg as separate programs. Neither is bundled; Notchcast can download the official
+yt-dlp release on request and verifies its published checksum.
+
 ## Dictation model resources
 
 Notchcast's dictation code uses Apple's frameworks only. No speech model is bundled with the app.

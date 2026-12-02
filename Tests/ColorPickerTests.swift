@@ -172,7 +172,7 @@ struct ColorPickerTests {
         expect(capped.items.count, ColorHistory.cap, "plain history ages out at the cap")
         expect(capped.item(id: kept.id) != nil, "a favourite never ages out")
         expect(
-            capped.items.filter { !$0.isKept }.first?.date, start + Double(ColorHistory.cap + 20),
+            capped.items.first(where: { !$0.isKept })?.date, start + Double(ColorHistory.cap + 20),
             "the newest pick survives the trim")
 
         var grouped = ColorHistory()
