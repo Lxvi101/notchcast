@@ -112,10 +112,6 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case emojiSkinTone = "emoji.skinTone"
     case emojiGridColumns = "emoji.gridColumns"
     case emojiCommands = "emoji.commands"
-    case colorPickerFormat = "colorPicker.format"
-    case colorPickerShowsColorName = "colorPicker.showsColorName"
-    case colorPickerShowsInMenuBar = "colorPicker.showsInMenuBar"
-    case colorPickerCommands = "colorPicker.commands"
     case calendarShowInLauncher = "calendar.showInLauncher"
     case calendarLauncherLimit = "calendar.launcherLimit"
     case calendarSpan = "calendar.span"
@@ -129,6 +125,10 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case calendarMenuBarHidesWhenEmpty = "calendar.menuBarHidesWhenEmpty"
     case hideCurrentEvent = "calendar.hideCurrentEventAfterMinutes"
     case calendarCommands = "calendar.commands"
+    case colorPickerFormat = "colorPicker.format"
+    case colorPickerShowsColorName = "colorPicker.showsColorName"
+    case colorPickerShowsInMenuBar = "colorPicker.showsInMenuBar"
+    case colorPickerCommands = "colorPicker.commands"
     case extensionsShowInLauncher = "extensions.showInLauncher"
 
     var section: String { String(rawValue.prefix { $0 != "." }) }
