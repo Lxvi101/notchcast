@@ -228,7 +228,10 @@ private struct InstalledSkillDetail: View {
                 SkillsInfoRow(
                     label: String(localized: "Updating"),
                     value: String(
-                        localized: "The Skills CLI’s update command can change other agents’ installs, so it isn’t run from here.")))
+                        localized: """
+                            The Skills CLI’s update command can change other agents’ installs, so it isn’t run \
+                            from here.
+                            """)))
         }
         var metadata: [SkillsInfoRow] = []
         if let description = document?.description ?? skill.description {
@@ -237,10 +240,14 @@ private struct InstalledSkillDetail: View {
         if let license = document?.license {
             metadata.append(SkillsInfoRow(label: String(localized: "License"), value: license))
         }
-        let management =
-            skill.managedBySkillsCLI
-            ? String(localized: "Skills CLI")
-            : skill.isRecordedLocal ? String(localized: "Local source (read-only)") : String(localized: "Local or externally managed")
+        let management: String
+        if skill.managedBySkillsCLI {
+            management = String(localized: "Skills CLI")
+        } else if skill.isRecordedLocal {
+            management = String(localized: "Local source (read-only)")
+        } else {
+            management = String(localized: "Local or externally managed")
+        }
         var local = [SkillsInfoRow(label: String(localized: "Management"), value: management)]
         if skill.isRecordedLocal, let source = skill.displaySource {
             local.append(SkillsInfoRow(label: String(localized: "Recorded Source"), value: source))

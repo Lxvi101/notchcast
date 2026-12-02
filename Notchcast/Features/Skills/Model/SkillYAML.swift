@@ -61,7 +61,9 @@ struct SkillYAMLParser {
 
     private static func tokenize(_ source: String) throws(SkillYAMLError) -> [Line] {
         var result: [Line] = []
-        let normalized = source.replacingOccurrences(of: "\r\n", with: "\n")
+        var normalized = source.replacingOccurrences(of: "\r\n", with: "\n")
+        // The final line break ends the last line; it does not start an empty one.
+        if normalized.hasSuffix("\n") { normalized.removeLast() }
         for (offset, raw) in normalized.split(separator: "\n", omittingEmptySubsequences: false)
             .enumerated()
         {
@@ -235,7 +237,7 @@ struct SkillYAMLParser {
         }
         var plain = trimmed
         while let next = peekRaw(), next.indent > parentIndent, !Self.isBlank(next),
-            Self.splitKey(next.text) == nil || next.indent > line.indent
+            Self.splitKey(next.text) == nil
         {
             if Self.isSequenceItem(next.text), next.indent <= line.indent { break }
             plain += " " + Self.stripComment(next.text).trimmingCharacters(in: .whitespaces)

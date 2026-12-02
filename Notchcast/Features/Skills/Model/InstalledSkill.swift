@@ -51,7 +51,7 @@ enum SkillOwnershipPolicy {
             hash.range(of: "^[0-9a-fA-F]{40}$", options: .regularExpression) != nil
         else { return false }
         let canonical = (canonicalDirectory as NSString).appendingPathComponent(name)
-        return (path as NSString).standardizingPath == (canonical as NSString).standardizingPath
+        return LexicalPath.normalized(path) == LexicalPath.normalized(canonical)
     }
 
     static func isVerified(folderHash: String?, lock: SkillLockEntry?) -> Bool {

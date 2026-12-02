@@ -118,7 +118,8 @@ enum SkillsCommandRunner {
         }
 
         func text(isError: Bool) -> String {
-            lock.withLock { String(decoding: isError ? errors : output, as: UTF8.self) }
+            let data = lock.withLock { isError ? errors : output }
+            return String(bytes: data, encoding: .utf8) ?? ""
         }
     }
 }

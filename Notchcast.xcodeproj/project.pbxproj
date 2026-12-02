@@ -786,6 +786,7 @@
 		C6CD0C75979C3644162CD597 /* ChatFind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54E22C96648F356BB6AF995E /* ChatFind.swift */; };
 		C6F5AC6BEB05F238F78E4667 /* CustomWindowSizesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0FC741E20835BED72284F57 /* CustomWindowSizesSection.swift */; };
 		C70BAD0B4194AD9631836826 /* ClipboardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A7A63A25E5C46C5C6D1B532 /* ClipboardStore.swift */; };
+		C718BB986D16598DCDCFCBB6 /* LexicalPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C5F56A780DFF041962EC53 /* LexicalPath.swift */; };
 		C748539C388A9D2AA747FD7A /* CalcPercent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935B2FAA2EE18621BD57D4CB /* CalcPercent.swift */; };
 		C74B1001B4F13B53292E66FA /* CameraCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28821DFA41941BBCD5EA8CC9 /* CameraCoordinator.swift */; };
 		C76FEB4BC4B4215546D34CF6 /* DictionarySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D89BFC0C55B95B7A93A667CC /* DictionarySession.swift */; };
@@ -1931,6 +1932,7 @@
 		D851CF339C25D3E84A84B00E /* SkillDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillDocument.swift; sourceTree = "<group>"; };
 		D854E83D53790AA2C9C41BBE /* RoomParkingLedger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomParkingLedger.swift; sourceTree = "<group>"; };
 		D89BFC0C55B95B7A93A667CC /* DictionarySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionarySession.swift; sourceTree = "<group>"; };
+		D9C5F56A780DFF041962EC53 /* LexicalPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexicalPath.swift; sourceTree = "<group>"; };
 		D9EBBF3D6F63FFFED2DB2746 /* CloudSyncStateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncStateStore.swift; sourceTree = "<group>"; };
 		DA4DAD67934B576442DC5533 /* SkillContentLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillContentLocator.swift; sourceTree = "<group>"; };
 		DA4E487B24C91D37604C821D /* TextDiffEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextDiffEngine.swift; sourceTree = "<group>"; };
@@ -3843,6 +3845,7 @@
 				0766B549029EC886D0D06D75 /* AgentPlugin.swift */,
 				3673C4CD75E32A22F8A101CF /* GitTreeHash.swift */,
 				BB568A9A7634BCEB140B4A64 /* InstalledSkill.swift */,
+				D9C5F56A780DFF041962EC53 /* LexicalPath.swift */,
 				B1678010B872F0CAA33198A4 /* RegistrySkill.swift */,
 				E1149F9C3A3616274F1775FA /* SkillAgent.swift */,
 				2E259C633F6182B8517EB467 /* SkillAudit.swift */,
@@ -5091,6 +5094,7 @@
 				73B632EF470E22504F4ECEBC /* LauncherSettingsFile.swift in Sources */,
 				83F4957BD2B4C5E6ECDAC960 /* LauncherSuggestions.swift in Sources */,
 				68AD00A0DDA7DA8FFC4FFDAD /* LeadCard.swift in Sources */,
+				C718BB986D16598DCDCFCBB6 /* LexicalPath.swift in Sources */,
 				F8A991ABB638EA64BE074C84 /* LocalizedResource.swift in Sources */,
 				75A1484041CB9C9B0944B8F0 /* LoopbackListener.swift in Sources */,
 				134F9C440AB7EAAD8A8765DC /* MCPComposerAddress.swift in Sources */,

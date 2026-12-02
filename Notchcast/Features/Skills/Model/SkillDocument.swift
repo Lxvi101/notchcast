@@ -47,13 +47,13 @@ struct SkillDocument: Equatable, Sendable {
 
     /// The opening `---` must be the first line (after a BOM); the next `---` line closes it.
     static func split(_ raw: String) -> (frontmatter: String?, body: String) {
-        var text = Substring(raw)
+        // "\r\n" is one Character in Swift, so it would never split on "\n".
+        var text = Substring(raw.replacingOccurrences(of: "\r\n", with: "\n"))
         if text.unicodeScalars.first == "\u{FEFF}" { text = text.dropFirst() }
         let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
         guard let first = lines.first, isDelimiter(first) else { return (nil, raw) }
         for index in lines.indices.dropFirst() where isDelimiter(lines[index]) {
-            let frontmatter = lines[1..<index].map { String($0.trimmingSuffix("\r")) }
-                .joined(separator: "\n")
+            let frontmatter = lines[1..<index].joined(separator: "\n")
             let body = lines[(index + 1)...].joined(separator: "\n")
             return (frontmatter, body)
         }
@@ -63,11 +63,5 @@ struct SkillDocument: Equatable, Sendable {
     private static func isDelimiter(_ line: Substring) -> Bool {
         guard line.hasPrefix("---") else { return false }
         return line.dropFirst(3).allSatisfy(\.isWhitespace)
-    }
-}
-
-extension Substring {
-    fileprivate func trimmingSuffix(_ suffix: Character) -> Substring {
-        last == suffix ? dropLast() : self
     }
 }

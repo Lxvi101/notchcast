@@ -51,10 +51,10 @@ enum SkillLock {
     /// A local source reads from `~`, never offered as a link; a remote URL loses `.git`.
     static func displaySource(_ entry: SkillLockEntry, home: String) -> String {
         guard entry.isLocal else { return entry.source }
-        let standardHome = (home as NSString).standardizingPath
-        let source = (entry.source as NSString).standardizingPath
-        if source == standardHome { return "~" }
-        if source.hasPrefix(standardHome + "/") { return "~" + source.dropFirst(standardHome.count) }
+        let normalizedHome = LexicalPath.normalized(home)
+        let source = LexicalPath.normalized(entry.source)
+        if source == normalizedHome { return "~" }
+        if source.hasPrefix(normalizedHome + "/") { return "~" + source.dropFirst(normalizedHome.count) }
         return entry.source
     }
 

@@ -43,9 +43,9 @@ struct AgentPackageScreen: PaletteScreen {
             PopoverMenuItem(title: String(localized: "Inspect Again"), systemImage: "arrow.clockwise", shortcut: "↵") {
                 session.pathChanged(vm.query, immediately: true)
             },
-            PopoverMenuItem(title: String(localized: "Choose Folder…"), systemImage: "folder.badge.questionmark", shortcut: "⌘O") {
-                coordinator.choosePackageFolder()
-            }
+            PopoverMenuItem(
+                title: String(localized: "Choose Folder…"), systemImage: "folder.badge.questionmark", shortcut: "⌘O"
+            ) { coordinator.choosePackageFolder() }
         ]
         if let root = session.inspection?.root {
             items += [

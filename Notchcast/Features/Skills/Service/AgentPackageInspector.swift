@@ -90,25 +90,10 @@ struct AgentPackageInspector: Sendable {
         }
 
         static func inside(_ base: String, _ target: String) -> Bool {
-            let target = normalized(target)
-            return target == base || target.hasPrefix(base == "/" ? "/" : base + "/")
+            LexicalPath.isInside(target, base)
         }
 
         func lexists(_ path: String) -> Bool { InstalledSkillScanner.lexists(path) }
-
-        /// `.` and `..` resolved by spelling alone; unlike `standardizingPath` it keeps `/private`.
-        static func normalized(_ path: String) -> String {
-            var parts: [Substring] = []
-            for part in path.split(separator: "/") {
-                if part == "." { continue }
-                if part == ".." {
-                    if !parts.isEmpty { parts.removeLast() }
-                    continue
-                }
-                parts.append(part)
-            }
-            return "/" + parts.joined(separator: "/")
-        }
 
         static func isPlainDirectory(_ path: String) -> Bool {
             (try? FileManager.default.attributesOfItem(atPath: path))?[.type] as? FileAttributeType == .typeDirectory
@@ -135,7 +120,7 @@ struct AgentPackageInspector: Sendable {
 
         /// A path that stays in the package even through a missing tail under a linked parent.
         func containedPath(_ value: String) -> Bool {
-            let path = Self.normalized(join(value))
+            let path = LexicalPath.normalized(join(value))
             guard Self.inside(root, path) else { return false }
             var ancestor = path
             while Self.inside(root, ancestor) {
@@ -314,7 +299,7 @@ struct AgentPackageInspector: Sendable {
             if cwd == dataVariable || cwd.hasPrefix(dataVariable + "/") {
                 let dataRoot = join(".plugin-data")
                 let suffix = String(cwd.dropFirst(dataVariable.count))
-                let resolved = Self.normalized(dataRoot + suffix)
+                let resolved = LexicalPath.normalized(dataRoot + suffix)
                 return Self.inside(dataRoot, resolved) ? [] : [String(localized: "cwd escapes PLUGIN_DATA")]
             }
             let relativeCwd =

@@ -96,7 +96,11 @@ enum AgentPluginParser {
         guard let data, let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
             let enabled = object["enabledPlugins"] as? [String: Any]
         else { return [:] }
-        return enabled.compactMapValues { $0 as? Bool }
+        // A JSON 1 bridges to `Bool` too, so only a real boolean counts.
+        return enabled.compactMapValues { value in
+            guard let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() else { return nil }
+            return number.boolValue
+        }
     }
 
     static func claudePlugin(_ install: ClaudeInstall, enabled: Bool?) -> AgentPlugin {

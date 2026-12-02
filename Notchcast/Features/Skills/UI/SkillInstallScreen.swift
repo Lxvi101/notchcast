@@ -114,9 +114,10 @@ struct SkillInstallScreen: PaletteScreen {
         return AnyView(
             VStack(spacing: 0) {
                 if session.isReplacing, case .conflict(_, let source) = session.match {
+                    let installed = source ?? String(localized: "an unknown source")
                     Text(
                         verbatim: String(
-                            localized: "Installed from \(source ?? String(localized: "an unknown source")); this replaces it with \(skill.source)."))
+                            localized: "Installed from \(installed); this replaces it with \(skill.source)."))
                         .font(.callout)
                         .foregroundStyle(Theme.Colors.warning)
                         .frame(maxWidth: .infinity, alignment: .leading)
