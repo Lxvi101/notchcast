@@ -335,7 +335,7 @@ struct KeepAwakeTests {
         check(
             "another day's window is not today's",
             KeepAwakePolicy.window(schedules: [friday], at: wednesdayNoon, calendar: calendar) == nil)
-        // Berlin falls back on 2026-10-25, a Sunday; a window that day still lands on its wall times.
+        // Berlin falls back on Sunday 2026-10-25; a window that day still lands on its wall times.
         let sunday = KeepAwakeSchedule(weekday: 1, start: time(9), end: time(17))!
         check(
             "a DST change keeps the wall-clock start",

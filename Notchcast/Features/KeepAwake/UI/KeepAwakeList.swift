@@ -16,7 +16,7 @@ struct KeepAwakeRow: Equatable, Identifiable {
     var isChecked = false
 }
 
-/// The rows grouped under headers; headers are drawn, never selected, so selection counts rows only.
+/// Rows under a header; headers are drawn, never selected, so selection counts rows only.
 struct KeepAwakeSection: Equatable {
     let title: String
     let rows: [KeepAwakeRow]

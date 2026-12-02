@@ -99,7 +99,7 @@ struct KeepAwakeTimeOfDay: Hashable, Comparable, Codable, Sendable {
         }
     }
 
-    /// The first moment after `now` that the typed time names; an ambiguous one takes the nearer half.
+    /// The first moment after `now` the typed time names; an ambiguous one takes the nearer half.
     static func nextOccurrence(of text: String, after now: Date, calendar: Calendar) -> Date? {
         guard let reading = read(text) else { return nil }
         let candidates =

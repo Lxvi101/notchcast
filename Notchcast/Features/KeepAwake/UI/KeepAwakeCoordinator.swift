@@ -13,7 +13,7 @@ final class KeepAwakeCoordinator {
     /// The user's own session; a schedule's window is derived, never stored.
     @ObservationIgnored private var manual: KeepAwakeSession?
     @ObservationIgnored private var assertions: [PowerAssertion] = []
-    /// What `assertions` were taken for, so an unchanged resolution keeps them rather than re-taking.
+    /// What `assertions` were taken for, so an unchanged resolution keeps them as they are.
     @ObservationIgnored private var held: Held?
     @ObservationIgnored private var wakeTask: Task<Void, Never>?
     @ObservationIgnored private var screenSaverTask: Task<Void, Never>?
@@ -125,13 +125,7 @@ final class KeepAwakeCoordinator {
                 tone: .success)
         case .refuse(let until):
             let moment = KeepAwakeText.moment(until, now: now)
-            report(
-                String(
-                    localized: """
-                        A schedule keeps your Mac awake until \(moment). \
-                        Pause it in Schedule Caffeination to decaffeinate.
-                        """),
-                tone: .danger)
+            report(String(localized: "A schedule keeps your Mac awake until \(moment)"), tone: .danger)
         }
     }
 
@@ -187,7 +181,8 @@ final class KeepAwakeCoordinator {
         schedules.set(request.schedules)
         reconcile()
         core.palette.query = ""
-        report(String(localized: "Schedule saved"), tone: .success)
+        // Over the palette, so the saved rows stay in view.
+        core.showMessage(String(localized: "Schedule saved"), tone: .success)
     }
 
     func setSchedulePaused(_ paused: Bool, weekday: Int) {
@@ -283,7 +278,7 @@ final class KeepAwakeCoordinator {
             Task { @MainActor in self?.appTerminated(processID) }
         }
         appObservation = (processID, NotificationToken(token, center: center))
-        // It may have quit between being picked and being watched, and no notification would follow.
+        // It may have quit between being picked and being watched, which no notification reports.
         if NSRunningApplication(processIdentifier: processID)?.isTerminated ?? true {
             Task { @MainActor [weak self] in self?.appTerminated(processID) }
         }
@@ -318,7 +313,7 @@ final class KeepAwakeCoordinator {
         return NotificationToken(token, center: center)
     }
 
-    /// The kernel's timeouts count elapsed time, so after a clock jump they are re-taken from `ends`.
+    /// Kernel timeouts count elapsed time, so after a clock jump they are re-taken from `ends`.
     private func retake() {
         held = nil
         reconcile()

@@ -27,7 +27,7 @@ menu bar cup, and a Settings pane. Everything lives in `Features/KeepAwake/`.
   window in force takes over again. A window's session starts at the window's own start, so
   re-resolving inside it yields an equal session and keeps the assertions already held.
 - **Decaffeinate never fights a schedule.** Inside an unpaused window, Decaffeinate refuses with a
-  HUD naming the end of the window, unless **Decaffeinate pauses a running schedule** is on, which
+  HUD naming the end of the window (pause it on the schedules screen), unless **Decaffeinate pauses a running schedule** is on, which
   pauses that weekday and stops. A pause stays until Resume, on later weeks too, as the schedule
   screen shows it.
 - **A session ends with Notchcast.** Sessions are not persisted: a relaunch resumes only what the

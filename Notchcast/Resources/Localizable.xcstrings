@@ -18365,54 +18365,54 @@
         }
       }
     },
-    "A schedule keeps your Mac awake until %@. Pause it in Schedule Caffeination to decaffeinate." : {
+    "A schedule keeps your Mac awake until %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein Zeitplan hält deinen Mac bis %@ wach. Pausiere ihn unter „Wachhalten planen“, um das Wachhalten zu beenden."
+            "value" : "Ein Zeitplan hält deinen Mac bis %@ wach"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una programación mantiene tu Mac despierto hasta las %@. Ponla en pausa en Programar mantener despierto para desactivarlo."
+            "value" : "Una programación mantiene tu Mac despierto hasta %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un horaire garde votre Mac éveillé jusqu’à %@. Mettez-le en pause dans Planifier l’éveil pour arrêter."
+            "value" : "Un horaire garde votre Mac éveillé jusqu’à %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "スケジュールにより %@ までMacのスリープが防止されています。解除するには「スリープ防止をスケジュール」で一時停止してください。"
+            "value" : "スケジュールにより %@ までスリープが防止されています"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "일정에 따라 %@까지 Mac이 잠자기 상태로 전환되지 않습니다. 해제하려면 잠자기 방지 일정에서 일시 정지하세요."
+            "value" : "일정에 따라 %@까지 잠자기가 방지됩니다"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um agendamento mantém seu Mac acordado até %@. Pause-o em Agendar manter acordado para desativar."
+            "value" : "Um agendamento mantém seu Mac acordado até %@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Расписание не даёт Mac уснуть до %@. Приостановите его в разделе «Расписание без сна», чтобы разрешить сон."
+            "value" : "Расписание не даёт Mac уснуть до %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "某个计划会让你的 Mac 保持唤醒到 %@。请在“计划保持唤醒”中暂停它以取消。"
+            "value" : "某个计划让你的 Mac 保持唤醒到 %@"
           }
         }
       }

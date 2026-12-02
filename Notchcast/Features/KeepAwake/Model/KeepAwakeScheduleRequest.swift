@@ -1,7 +1,6 @@
 import Foundation
 
-/// A typed schedule: "Weekdays from 09:00 to 17:00", "Mon-Fri 9am-5pm",
-/// "every day except Saturday and Sunday from 9:00 to 17:30".
+/// A typed schedule: "Weekdays from 09:00 to 17:00", "Mon-Fri 9am-5pm", "daily except Sun 9-17".
 struct KeepAwakeScheduleRequest: Equatable, Sendable {
     /// `Calendar` weekdays, ascending.
     let weekdays: [Int]
@@ -61,7 +60,7 @@ struct KeepAwakeScheduleRequest: Equatable, Sendable {
         guard times.count == 2 else { return .failure(.missingTimes) }
         let start = times[0].time
         var end = times[1].time
-        // "9 to 5" means an afternoon end, so an unmarked hour that would end too early moves on 12.
+        // "9 to 5" ends in the afternoon: an unmarked end that would come too early moves on 12.
         if end <= start, !times[1].isExplicit,
             let afternoon = KeepAwakeTimeOfDay(hour: end.hour + 12, minute: end.minute), afternoon > start
         {

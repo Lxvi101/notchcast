@@ -57,6 +57,7 @@ enum KeepAwakeText {
         if weekdays == all { return String(localized: "Every day") }
         if weekdays == [2, 3, 4, 5, 6] { return String(localized: "Weekdays") }
         if weekdays == [1, 7] { return String(localized: "Weekends") }
+        if weekdays.count == 1, let day = weekdays.first { return weekdayName(day, calendar: calendar) }
         let ordered = KeepAwakeSchedule.weekdays.map { ($0 - calendar.firstWeekday + 7) % 7 }
         let sorted = weekdays.sorted { ordered[$0 - 1] < ordered[$1 - 1] }
         let names = calendar.shortStandaloneWeekdaySymbols
