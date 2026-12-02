@@ -526,7 +526,7 @@ struct ClipboardTests {
             return
         }
         expect(
-            ColorFormat.offered(for: translucent) == ColorFormat.allCases,
+            ColorFormat.offered(for: translucent) == ColorFormat.clipboardFormats,
             "a colour with alpha is offered every notation")
         expect(
             ColorFormat.hexWithAlpha.string(for: translucent) == "#FF573380",
@@ -562,7 +562,7 @@ struct ClipboardTests {
             ColorFormat.oklch.string(for: orange) == "oklch(68% 0.21 33.7deg)",
             "and an opaque colour states none")
         expect(
-            ColorFormat.offered(for: orange).count == ColorFormat.allCases.count - 2,
+            ColorFormat.offered(for: orange).count == ColorFormat.clipboardFormats.count - 2,
             "only the two alpha-named spellings are dropped from an opaque colour")
     }
 

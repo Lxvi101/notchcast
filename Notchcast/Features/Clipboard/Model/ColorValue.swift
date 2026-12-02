@@ -1,7 +1,7 @@
 import Foundation
 
 /// A parsed colour, stored as the sRGB components every format derives from.
-struct ColorValue: Equatable, Sendable {
+struct ColorValue: Hashable, Sendable {
     /// Each 0…1, already clamped; alpha is 1 for a notation that carries none.
     let red: Double
     let green: Double
