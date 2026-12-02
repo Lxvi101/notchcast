@@ -1,7 +1,7 @@
 import Foundation
 
 /// Why a lookup or download stopped, sorted so the reader is told what can actually help.
-struct MacTubeFailure: Codable, Sendable, Equatable {
+struct MacTubeFailure: Error, Codable, Sendable, Equatable {
     enum Kind: String, Codable, Sendable {
         case signInRequired
         case drmProtected

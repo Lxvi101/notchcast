@@ -168,6 +168,16 @@ enum SettingsFileSchema {
         case .hideCurrentEvent: return bind(settings, \.hideCurrentEvent)
         case .calendarCommands: return launcher.commandsBinding(for: key, owner: .calendar)
         case .extensionsShowInLauncher: return bind(settings, \.extensionsShowInLauncher)
+        case .macTubeEnabled: return bind(settings, \.macTubeEnabled)
+        case .macTubeOutputFolder: return bind(settings, \.macTubeOutputFolder, accept: folder)
+        case .macTubeQuality: return bind(settings, \.macTubeQuality)
+        case .macTubeAudioFormat: return bind(settings, \.macTubeAudioFormat)
+        case .macTubeConcurrency:
+            return bind(settings, \.macTubeConcurrency) { MacTubeQueuePolicy.concurrencyRange.contains($0) ? $0 : nil }
+        case .macTubeEmbedsMetadata: return bind(settings, \.macTubeEmbedsMetadata)
+        case .macTubeEmbedsThumbnail: return bind(settings, \.macTubeEmbedsThumbnail)
+        case .macTubeRemovesSponsors: return bind(settings, \.macTubeRemovesSponsors)
+        case .macTubeCommands: return launcher.commandsBinding(for: key, owner: .macTube)
         }
     }
 
@@ -199,6 +209,8 @@ extension DictationMode: SettingsFileRawValue {}
 extension DictationDestination: SettingsFileRawValue {}
 extension DictationIdleRelease: SettingsFileRawValue {}
 extension JoinWindow: SettingsFileRawValue {}
+extension MacTubeQuality: SettingsFileRawValue {}
+extension MacTubeAudioFormat: SettingsFileRawValue {}
 
 extension ClipboardRetention: SettingsFileToken {
     var settingsToken: SettingsFileJSON {

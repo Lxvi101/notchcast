@@ -108,8 +108,8 @@ enum SettingsSearchCatalog {
     static let entries: [SettingsSearchEntry] =
         general + iCloudSync + applications + systemSettings + systemActions + commands + quicklinks
         + appleShortcuts + fallbacks + clipboard + snippets + fileSearch + windowManagement
-        + navigation + notes + calendar + emoji + ai + quickActions + dictation + extensions + permissions
-        + backup + about
+        + navigation + notes + calendar + emoji + macTube + ai + quickActions + dictation + extensions
+        + permissions + backup + about
 
     private static let general: [SettingsSearchEntry] = [
         .init(pane: .general, keywords: ["preferences", "settings"]),
@@ -551,6 +551,25 @@ enum SettingsSearchCatalog {
         .init(
             .clipboardDisabledApplications, "Clear history",
             keywords: ["delete", "erase", "wipe"])
+    ]
+
+    private static let macTube: [SettingsSearchEntry] = [
+        .init(pane: .macTube, keywords: ["youtube", "yt-dlp", "video", "audio", "playlist", "download"]),
+        .init(.macTubeMacTube, "Enable MacTube", keywords: ["youtube", "downloader"]),
+        .init(.macTubeDownloads, "Save To", keywords: ["folder", "location", "output", "downloads"]),
+        .init(.macTubeDownloads, "Video Quality", keywords: ["resolution", "1080p", "4k", "720p"]),
+        .init(.macTubeDownloads, "Audio Format", keywords: ["mp3", "m4a", "opus", "flac", "music"]),
+        .init(.macTubeDownloads, "Downloads at Once", keywords: ["concurrent", "parallel", "simultaneous"]),
+        .init(.macTubeProcessing, "Embed Metadata", keywords: ["tags", "chapters", "artist"]),
+        .init(.macTubeProcessing, "Embed Thumbnail", keywords: ["cover", "artwork"]),
+        .init(.macTubeProcessing, "Remove Sponsor Segments", keywords: ["sponsorblock", "ads", "skip"]),
+        .init(.macTubeProcessing, "Use Chrome Sign-In", keywords: ["cookies", "account", "login", "private"]),
+        .init(.macTubeTools, "yt-dlp", keywords: ["install", "update", "path"]),
+        .init(.macTubeTools, "ffmpeg", keywords: ["merge", "convert", "homebrew", "path"]),
+        .init(.macTubeTools, "JavaScript Runtime", keywords: ["deno", "node", "bun", "youtube"]),
+        .init(
+            group: .macTubeCommands, "MacTube commands",
+            keywords: ["shortcut", "hotkey", "download video", "download audio", "downloads"])
     ]
 
     private static let emoji: [SettingsSearchEntry] = [

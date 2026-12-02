@@ -199,6 +199,12 @@ final class LauncherCoordinator {
             Task { await core.cameraCoordinator.show() }
         case .define:
             core.dictionaryCoordinator.show()
+        case .downloadVideo:
+            core.macTubeCoordinator.showDownload(.video)
+        case .downloadAudio:
+            core.macTubeCoordinator.showDownload(.audio)
+        case .macTubeDownloads:
+            core.macTubeCoordinator.showDownloads()
         case .openInBrowser, .runShellCommand:
             break  // Query-driven: each runs where the typed text is, never through this funnel.
         case .joinNextMeeting:

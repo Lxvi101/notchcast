@@ -198,6 +198,24 @@ enum SettingsBackupCoverage {
             "Follows the language the person at this Mac reads, not the one who wrote the backup.",
         AppSettingsKey.snippetsFolder.rawValue:
             "Names a folder on this Mac; the one a backup lands on may not have it.",
+        AppSettingsKey.macTubeEnabled.rawValue: "MacTube preferences stay local until backup supports them.",
+        AppSettingsKey.macTubeOutputFolder.rawValue:
+            "Names a folder on this Mac; the one a backup lands on may not have it.",
+        AppSettingsKey.macTubeQuality.rawValue: "MacTube preferences stay local until backup supports them.",
+        AppSettingsKey.macTubeAudioFormat.rawValue: "MacTube preferences stay local until backup supports them.",
+        AppSettingsKey.macTubeConcurrency.rawValue: "MacTube preferences stay local until backup supports them.",
+        AppSettingsKey.macTubeEmbedsMetadata.rawValue:
+            "MacTube preferences stay local until backup supports them.",
+        AppSettingsKey.macTubeEmbedsThumbnail.rawValue:
+            "MacTube preferences stay local until backup supports them.",
+        AppSettingsKey.macTubeRemovesSponsors.rawValue:
+            "MacTube preferences stay local until backup supports them.",
+        AppSettingsKey.macTubeUsesChromeSignIn.rawValue:
+            "Lets a downloader read this browser's cookies; an import must not grant that.",
+        AppSettingsKey.macTubeYtDlpPath.rawValue:
+            "Names a program to run on this Mac; an import must never decide which one.",
+        AppSettingsKey.macTubeFFmpegPath.rawValue:
+            "Names a program to run on this Mac; an import must never decide which one.",
         AppSettingsKey.notesFolder.rawValue:
             "Names a folder on this Mac; the one a backup lands on may not have it.",
         AppSettingsKey.settingsFileEnabled.rawValue:

@@ -225,6 +225,10 @@ final class AppCore {
     @ObservationIgnored private(set) lazy var cameraCoordinator = CameraCoordinator(core: self)
     @ObservationIgnored private(set) lazy var dictionaryCoordinator = DictionaryCoordinator(
         paletteCoordinator: paletteCoordinator)
+    /// Main app only: it builds the palette, and every yt-dlp process belongs to this process.
+    @ObservationIgnored private(set) lazy var macTubeCoordinator = MacTubeCoordinator(
+        store: MacTubeStore(), settings: settings, appIndex: appIndex, palette: palette,
+        paletteCoordinator: paletteCoordinator, core: self)
     @ObservationIgnored private(set) lazy var updateCoordinator = UpdateCoordinator(
         store: updateChecker, core: self)
     @ObservationIgnored private(set) lazy var supportCoordinator = SupportCoordinator(
@@ -317,6 +321,7 @@ final class AppCore {
             windowSwitchCoordinator.applyEnabled()
             menuSearchCoordinator.applyEnabled()
             fileSearchCoordinator.applyPolicy()
+            macTubeCoordinator.applyEnabled()
             notesCoordinator.applyEnabled()
             aiChatCoordinator.applyEnabled()
             planUsageCoordinator.applyEnabled()
@@ -683,6 +688,7 @@ final class AppCore {
         // Caps Lock first: its remap is the one teardown that outlives the process.
         hyperKey.prepareForTermination()
         windowLayoutCoordinator.prepareForTermination()
+        macTubeCoordinator.prepareForTermination()
         roomCoordinator.prepareForTermination()
         inputSourceSwitcher.endSession()
         textInjector.prepareForTermination()
@@ -820,6 +826,12 @@ final class AppCore {
                 $0.menuSearchCoordinator.applyEnabled()
             })
         track({ _ = $0.notesEnabled }, reproject: { $0.notesCoordinator.applyEnabled() })
+        track({ _ = $0.macTubeEnabled }, reproject: { $0.macTubeCoordinator.applyEnabled() })
+        track(
+            {
+                _ = $0.macTubeYtDlpPath
+                _ = $0.macTubeFFmpegPath
+            }, reproject: { $0.macTubeCoordinator.applyToolChoices() })
         track(
             { _ = $0.notesShowsInMenuBar }, reproject: { $0.notesCoordinator.applyMenuBarItem() })
         track({ _ = $0.aiEnabled }, reproject: { $0.aiChatCoordinator.applyEnabled() })

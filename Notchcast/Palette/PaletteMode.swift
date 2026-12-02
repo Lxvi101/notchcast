@@ -25,6 +25,9 @@ enum PaletteMode: String, CaseIterable, Identifiable {
     case snippets
     case snippetEditor
     case dictionary
+    case macTube
+    case macTubePlaylist
+    case macTubeDownloads
     case extensionCommand
 
     var id: String { rawValue }
@@ -55,6 +58,8 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .quicklinks, .quicklinkEditor: return Quicklink.sfSymbol
         case .snippets, .snippetEditor: return "curlybraces"
         case .dictionary: return "book.closed"
+        case .macTube, .macTubePlaylist: return "arrow.down.circle"
+        case .macTubeDownloads: return "tray.and.arrow.down"
         case .extensionCommand: return "puzzlepiece.extension"
         }
     }
@@ -83,6 +88,9 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .snippets: return String(localized: "Search snippets…")
         case .snippetEditor: return String(localized: "Snippet editor")
         case .dictionary: return String(localized: "Look up a word…")
+        case .macTube: return String(localized: "Paste a video or playlist link…")
+        case .macTubePlaylist: return String(localized: "Filter videos, or type 1-5, 8 to pick…")
+        case .macTubeDownloads: return String(localized: "Search downloads…")
         // Replaced by the command's own `searchBarPlaceholder` whenever it declares one.
         case .extensionCommand: return String(localized: "Search…")
         }

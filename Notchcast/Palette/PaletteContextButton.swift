@@ -52,6 +52,8 @@ private extension PaletteMode {
         case .snippets: .searchSnippets
         case .snippetEditor: .createSnippet
         case .dictionary: .define
+        case .macTube, .macTubePlaylist: .downloadVideo
+        case .macTubeDownloads: .macTubeDownloads
         }
     }
 }

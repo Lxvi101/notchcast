@@ -22,6 +22,9 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     case createCustomCommand = "command:create-custom-command"
     case searchCustomCommands = "command:search-custom-commands"
     case define = "command:define"
+    case downloadVideo = "command:mactube-download-video"
+    case downloadAudio = "command:mactube-download-audio"
+    case macTubeDownloads = "command:mactube-downloads"
     case joinNextMeeting = "command:join-next-meeting"
     case mySchedule = "command:my-schedule"
     case createEvent = "command:create-event"
@@ -99,6 +102,9 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .createCustomCommand: return "Create Custom Command"
         case .searchCustomCommands: return "Search Custom Commands"
         case .define: return "Define Word"
+        case .downloadVideo: return "Download Video"
+        case .downloadAudio: return "Download Audio"
+        case .macTubeDownloads: return "MacTube Downloads"
         case .joinNextMeeting: return "Join Next Meeting"
         case .mySchedule: return "My Schedule"
         case .createEvent: return "Create Event"
@@ -149,6 +155,9 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .openInBrowser: return "globe"
         case .runShellCommand, .createCustomCommand, .searchCustomCommands: return "terminal.fill"
         case .define: return "book.closed.fill"
+        case .downloadVideo: return "play.rectangle.fill"
+        case .downloadAudio: return "music.note"
+        case .macTubeDownloads: return "tray.and.arrow.down.fill"
         case .joinNextMeeting: return "video.fill"
         case .mySchedule: return "calendar"
         case .createEvent: return "calendar.badge.plus"
@@ -197,6 +206,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .define, .searchSnippets, .createSnippet: return .brown
         case .joinNextMeeting, .mySchedule, .createEvent, .copyMeetingLink, .openInCalendar, .quit:
             return .red
+        case .downloadVideo, .downloadAudio, .macTubeDownloads: return .red
         case .showNotes, .createNote, .searchNotes: return .yellow
         case .createWindowLayout, .captureWindowLayout, .switchRoom, .createRoom,
             .switchToPreviousRoom, .tidyCurrentRoom:

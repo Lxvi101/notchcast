@@ -126,6 +126,15 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case hideCurrentEvent = "calendar.hideCurrentEventAfterMinutes"
     case calendarCommands = "calendar.commands"
     case extensionsShowInLauncher = "extensions.showInLauncher"
+    case macTubeEnabled = "macTube.enabled"
+    case macTubeOutputFolder = "macTube.outputFolder"
+    case macTubeQuality = "macTube.videoQuality"
+    case macTubeAudioFormat = "macTube.audioFormat"
+    case macTubeConcurrency = "macTube.downloadsAtOnce"
+    case macTubeEmbedsMetadata = "macTube.embedsMetadata"
+    case macTubeEmbedsThumbnail = "macTube.embedsThumbnail"
+    case macTubeRemovesSponsors = "macTube.removesSponsorSegments"
+    case macTubeCommands = "macTube.commands"
 
     var section: String { String(rawValue.prefix { $0 != "." }) }
 

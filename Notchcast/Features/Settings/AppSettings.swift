@@ -505,6 +505,53 @@ final class AppSettings {
         }
     }
 
+    var macTubeEnabled: Bool {
+        didSet { defaults.set(macTubeEnabled, forKey: Key.macTubeEnabled.rawValue) }
+    }
+
+    /// Nil saves into `~/Downloads/MacTube`.
+    var macTubeOutputFolder: String? {
+        didSet { defaults.set(macTubeOutputFolder, forKey: Key.macTubeOutputFolder.rawValue) }
+    }
+
+    var macTubeQuality: MacTubeQuality {
+        didSet { defaults.set(macTubeQuality.rawValue, forKey: Key.macTubeQuality.rawValue) }
+    }
+
+    var macTubeAudioFormat: MacTubeAudioFormat {
+        didSet { defaults.set(macTubeAudioFormat.rawValue, forKey: Key.macTubeAudioFormat.rawValue) }
+    }
+
+    var macTubeConcurrency: Int {
+        didSet { defaults.set(macTubeConcurrency, forKey: Key.macTubeConcurrency.rawValue) }
+    }
+
+    var macTubeEmbedsMetadata: Bool {
+        didSet { defaults.set(macTubeEmbedsMetadata, forKey: Key.macTubeEmbedsMetadata.rawValue) }
+    }
+
+    var macTubeEmbedsThumbnail: Bool {
+        didSet { defaults.set(macTubeEmbedsThumbnail, forKey: Key.macTubeEmbedsThumbnail.rawValue) }
+    }
+
+    var macTubeRemovesSponsors: Bool {
+        didSet { defaults.set(macTubeRemovesSponsors, forKey: Key.macTubeRemovesSponsors.rawValue) }
+    }
+
+    /// Lets yt-dlp read Chrome's cookies, which macOS guards behind its own Keychain prompt.
+    var macTubeUsesChromeSignIn: Bool {
+        didSet { defaults.set(macTubeUsesChromeSignIn, forKey: Key.macTubeUsesChromeSignIn.rawValue) }
+    }
+
+    /// Nil finds the tool on its own: Homebrew, PATH, then Notchcast's managed copy.
+    var macTubeYtDlpPath: String? {
+        didSet { defaults.set(macTubeYtDlpPath, forKey: Key.macTubeYtDlpPath.rawValue) }
+    }
+
+    var macTubeFFmpegPath: String? {
+        didSet { defaults.set(macTubeFFmpegPath, forKey: Key.macTubeFFmpegPath.rawValue) }
+    }
+
     /// Doubles as calendar-access consent, so only `CalendarCoordinator` may write it.
     var calendarEnabled: Bool {
         didSet { defaults.set(calendarEnabled, forKey: Key.calendarEnabled.rawValue) }
@@ -799,6 +846,17 @@ final class AppSettings {
         case .extensionsShowInLauncher: adopt(\.extensionsShowInLauncher, from: stored)
         case .extensionPackageManager: adopt(\.extensionPackageManager, from: stored)
         case .extensionCustomSearchPaths: adopt(\.extensionCustomSearchPaths, from: stored)
+        case .macTubeEnabled: adopt(\.macTubeEnabled, from: stored)
+        case .macTubeOutputFolder: adopt(\.macTubeOutputFolder, from: stored)
+        case .macTubeQuality: adopt(\.macTubeQuality, from: stored)
+        case .macTubeAudioFormat: adopt(\.macTubeAudioFormat, from: stored)
+        case .macTubeConcurrency: adopt(\.macTubeConcurrency, from: stored)
+        case .macTubeEmbedsMetadata: adopt(\.macTubeEmbedsMetadata, from: stored)
+        case .macTubeEmbedsThumbnail: adopt(\.macTubeEmbedsThumbnail, from: stored)
+        case .macTubeRemovesSponsors: adopt(\.macTubeRemovesSponsors, from: stored)
+        case .macTubeUsesChromeSignIn: adopt(\.macTubeUsesChromeSignIn, from: stored)
+        case .macTubeYtDlpPath: adopt(\.macTubeYtDlpPath, from: stored)
+        case .macTubeFFmpegPath: adopt(\.macTubeFFmpegPath, from: stored)
         case .calendarEnabled: adopt(\.calendarEnabled, from: stored)
         case .calendarShowInLauncher: adopt(\.calendarShowInLauncher, from: stored)
         case .calendarLauncherLimit: adopt(\.calendarLauncherLimit, from: stored)
@@ -1020,6 +1078,28 @@ final class AppSettings {
             .flatMap(ExtensionPackageManager.init(rawValue:)) ?? .automatic
         extensionCustomSearchPaths =
             defaults.stringArray(forKey: Key.extensionCustomSearchPaths.rawValue) ?? []
+        macTubeEnabled =
+            defaults.object(forKey: Key.macTubeEnabled.rawValue) == nil
+            || defaults.bool(forKey: Key.macTubeEnabled.rawValue)
+        macTubeOutputFolder = defaults.string(forKey: Key.macTubeOutputFolder.rawValue)
+        macTubeQuality =
+            defaults.string(forKey: Key.macTubeQuality.rawValue).flatMap(MacTubeQuality.init) ?? .best
+        macTubeAudioFormat =
+            defaults.string(forKey: Key.macTubeAudioFormat.rawValue).flatMap(MacTubeAudioFormat.init) ?? .mp3
+        // Two at once unless chosen; a stored value outside 1–4 is pulled back into it.
+        macTubeConcurrency =
+            defaults.object(forKey: Key.macTubeConcurrency.rawValue) == nil
+            ? 2 : min(max(defaults.integer(forKey: Key.macTubeConcurrency.rawValue), 1), 4)
+        macTubeEmbedsMetadata =
+            defaults.object(forKey: Key.macTubeEmbedsMetadata.rawValue) == nil
+            || defaults.bool(forKey: Key.macTubeEmbedsMetadata.rawValue)
+        macTubeEmbedsThumbnail =
+            defaults.object(forKey: Key.macTubeEmbedsThumbnail.rawValue) == nil
+            || defaults.bool(forKey: Key.macTubeEmbedsThumbnail.rawValue)
+        macTubeRemovesSponsors = defaults.bool(forKey: Key.macTubeRemovesSponsors.rawValue)
+        macTubeUsesChromeSignIn = defaults.bool(forKey: Key.macTubeUsesChromeSignIn.rawValue)
+        macTubeYtDlpPath = defaults.string(forKey: Key.macTubeYtDlpPath.rawValue)
+        macTubeFFmpegPath = defaults.string(forKey: Key.macTubeFFmpegPath.rawValue)
         // Opt-in, like extensions: until it is asked for, EventKit is never loaded.
         calendarEnabled = defaults.bool(forKey: Key.calendarEnabled.rawValue)
         calendarShowInLauncher =
