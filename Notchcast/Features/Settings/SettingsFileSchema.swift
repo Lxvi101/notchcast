@@ -167,6 +167,11 @@ enum SettingsFileSchema {
         case .calendarMenuBarHidesWhenEmpty: return bind(settings, \.calendarMenuBarHidesWhenEmpty)
         case .hideCurrentEvent: return bind(settings, \.hideCurrentEvent)
         case .calendarCommands: return launcher.commandsBinding(for: key, owner: .calendar)
+        case .portKillSignal: return bind(settings, \.portKillSignal)
+        case .portPrimaryAction: return bind(settings, \.portPrimaryAction)
+        case .portsShowInMenuBar: return bind(settings, \.portsShowInMenuBar)
+        case .portNames: return bind(settings, \.portNames)
+        case .portsCommands: return launcher.commandsBinding(for: key, owner: .ports)
         case .extensionsShowInLauncher: return bind(settings, \.extensionsShowInLauncher)
         }
     }
@@ -199,6 +204,8 @@ extension DictationMode: SettingsFileRawValue {}
 extension DictationDestination: SettingsFileRawValue {}
 extension DictationIdleRelease: SettingsFileRawValue {}
 extension JoinWindow: SettingsFileRawValue {}
+extension PortKillSignal: SettingsFileRawValue {}
+extension PortPrimaryAction: SettingsFileRawValue {}
 
 extension ClipboardRetention: SettingsFileToken {
     var settingsToken: SettingsFileJSON {

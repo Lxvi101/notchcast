@@ -44,6 +44,10 @@ extension SettingsBackup {
             notesRendersMarkdown: s.notesRendersMarkdown,
             notesShowsFormattingBar: s.notesShowsFormattingBar,
             notesShowsInMenuBar: s.notesShowsInMenuBar,
+            portKillSignal: s.portKillSignal.rawValue,
+            portPrimaryAction: s.portPrimaryAction.rawValue,
+            portsShowInMenuBar: s.portsShowInMenuBar,
+            portNames: s.portNames.stored,
             customCommandsEnabled: s.customCommandsEnabled,
             customCommandsShowInLauncher: s.customCommandsShowInLauncher,
             snippetsShowInLauncher: s.snippetsShowInLauncher,
@@ -336,6 +340,22 @@ extension SettingsBackup {
         }
         if let flag = s.notesShowsInMenuBar {
             settings.notesShowsInMenuBar = flag
+            count += 1
+        }
+        if let raw = s.portKillSignal, let signal = PortKillSignal(rawValue: raw) {
+            settings.portKillSignal = signal
+            count += 1
+        }
+        if let raw = s.portPrimaryAction, let action = PortPrimaryAction(rawValue: raw) {
+            settings.portPrimaryAction = action
+            count += 1
+        }
+        if let flag = s.portsShowInMenuBar {
+            settings.portsShowInMenuBar = flag
+            count += 1
+        }
+        if let names = s.portNames {
+            settings.portNames = PortNames(stored: names)
             count += 1
         }
         if let flag = s.customCommandsEnabled {

@@ -310,6 +310,8 @@ final class DeepLinkCoordinator {
         case .searchCustomCommands: core.customCommandCoordinator.showCustomCommands(query: text)
         case .searchMenuItems: core.menuSearchCoordinator.show(query: text)
         case .switchWindows: core.windowSwitchCoordinator.show(query: text)
+        case .openPorts: paletteCoordinator.togglePalette(mode: .openPorts, seeding: text)
+        case .namedPorts: paletteCoordinator.togglePalette(mode: .namedPorts, seeding: text)
         default: return false
         }
         return true

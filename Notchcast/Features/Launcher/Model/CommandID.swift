@@ -22,6 +22,9 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     case createCustomCommand = "command:create-custom-command"
     case searchCustomCommands = "command:search-custom-commands"
     case define = "command:define"
+    case openPorts = "command:open-ports"
+    case killListeningProcess = "command:kill-listening-process"
+    case namedPorts = "command:named-ports"
     case joinNextMeeting = "command:join-next-meeting"
     case mySchedule = "command:my-schedule"
     case createEvent = "command:create-event"
@@ -99,6 +102,9 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .createCustomCommand: return "Create Custom Command"
         case .searchCustomCommands: return "Search Custom Commands"
         case .define: return "Define Word"
+        case .openPorts: return "Open Ports"
+        case .killListeningProcess: return "Kill Process Listening on Port"
+        case .namedPorts: return "Named Ports"
         case .joinNextMeeting: return "Join Next Meeting"
         case .mySchedule: return "My Schedule"
         case .createEvent: return "Create Event"
@@ -149,6 +155,9 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .openInBrowser: return "globe"
         case .runShellCommand, .createCustomCommand, .searchCustomCommands: return "terminal.fill"
         case .define: return "book.closed.fill"
+        case .openPorts: return "network"
+        case .killListeningProcess: return "xmark.octagon.fill"
+        case .namedPorts: return "tag.fill"
         case .joinNextMeeting: return "video.fill"
         case .mySchedule: return "calendar"
         case .createEvent: return "calendar.badge.plus"
@@ -202,6 +211,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
             .switchToPreviousRoom, .tidyCurrentRoom:
             return .mint
         case .exportSettings, .importSettings, .importFromRaycast: return .cyan
+        case .openPorts, .killListeningProcess, .namedPorts: return .green
         case .support: return .pink
         }
     }

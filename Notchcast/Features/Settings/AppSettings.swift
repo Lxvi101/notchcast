@@ -420,6 +420,23 @@ final class AppSettings {
         didSet { defaults.set(notesFolder, forKey: Key.notesFolder.rawValue) }
     }
 
+    var portKillSignal: PortKillSignal {
+        didSet { defaults.set(portKillSignal.rawValue, forKey: Key.portKillSignal.rawValue) }
+    }
+
+    var portPrimaryAction: PortPrimaryAction {
+        didSet { defaults.set(portPrimaryAction.rawValue, forKey: Key.portPrimaryAction.rawValue) }
+    }
+
+    var portsShowInMenuBar: Bool {
+        didSet { defaults.set(portsShowInMenuBar, forKey: Key.portsShowInMenuBar.rawValue) }
+    }
+
+    /// A dictionary in defaults, so two processes naming different ports merge rather than clash.
+    var portNames: PortNames {
+        didSet { defaults.set(portNames.stored, forKey: Key.portNames.rawValue) }
+    }
+
     /// Off by default: connecting a server is consent to run code Notchcast did not write.
     var mcpEnabled: Bool {
         didSet { defaults.set(mcpEnabled, forKey: Key.mcpEnabled.rawValue) }
@@ -772,6 +789,10 @@ final class AppSettings {
         case .notesShowsFormattingBar: adopt(\.notesShowsFormattingBar, from: stored)
         case .notesShowsInMenuBar: adopt(\.notesShowsInMenuBar, from: stored)
         case .notesFolder: adopt(\.notesFolder, from: stored)
+        case .portKillSignal: adopt(\.portKillSignal, from: stored)
+        case .portPrimaryAction: adopt(\.portPrimaryAction, from: stored)
+        case .portsShowInMenuBar: adopt(\.portsShowInMenuBar, from: stored)
+        case .portNames: adopt(\.portNames, from: stored)
         case .customCommandsEnabled: adopt(\.customCommandsEnabled, from: stored)
         case .customCommandsShowInLauncher: adopt(\.customCommandsShowInLauncher, from: stored)
         case .snippetsEnabled: adopt(\.snippetsEnabled, from: stored)
@@ -994,6 +1015,15 @@ final class AppSettings {
             || defaults.bool(forKey: Key.notesShowsFormattingBar.rawValue)
         notesShowsInMenuBar = defaults.bool(forKey: Key.notesShowsInMenuBar.rawValue)
         notesFolder = defaults.string(forKey: Key.notesFolder.rawValue)
+        portKillSignal =
+            defaults.string(forKey: Key.portKillSignal.rawValue).flatMap(PortKillSignal.init)
+            ?? .ask
+        portPrimaryAction =
+            defaults.string(forKey: Key.portPrimaryAction.rawValue).flatMap(PortPrimaryAction.init)
+            ?? .kill
+        portsShowInMenuBar = defaults.bool(forKey: Key.portsShowInMenuBar.rawValue)
+        portNames = PortNames(
+            stored: defaults.dictionary(forKey: Key.portNames.rawValue) as? [String: String] ?? [:])
         aiEnabled = defaults.bool(forKey: Key.aiEnabled.rawValue)
         mcpEnabled = defaults.bool(forKey: Key.mcpEnabled.rawValue)
         customCommandsEnabled = defaults.bool(forKey: Key.customCommandsEnabled.rawValue)

@@ -52,6 +52,8 @@ private extension PaletteMode {
         case .snippets: .searchSnippets
         case .snippetEditor: .createSnippet
         case .dictionary: .define
+        case .openPorts: .openPorts
+        case .namedPorts: .namedPorts
         }
     }
 }

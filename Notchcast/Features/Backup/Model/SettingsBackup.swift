@@ -59,6 +59,10 @@ struct SettingsBackup: Codable {
         var notesRendersMarkdown: Bool?
         var notesShowsFormattingBar: Bool?
         var notesShowsInMenuBar: Bool?
+        var portKillSignal: String?
+        var portPrimaryAction: String?
+        var portsShowInMenuBar: Bool?
+        var portNames: [String: String]?
         // `snippetsEnabled` is absent: an import must not enable keystroke listening.
         var customCommandsEnabled: Bool?
         var customCommandsShowInLauncher: Bool?

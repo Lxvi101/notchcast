@@ -108,8 +108,8 @@ enum SettingsSearchCatalog {
     static let entries: [SettingsSearchEntry] =
         general + iCloudSync + applications + systemSettings + systemActions + commands + quicklinks
         + appleShortcuts + fallbacks + clipboard + snippets + fileSearch + windowManagement
-        + navigation + notes + calendar + emoji + ai + quickActions + dictation + extensions + permissions
-        + backup + about
+        + navigation + notes + calendar + emoji + ports + ai + quickActions + dictation + extensions
+        + permissions + backup + about
 
     private static let general: [SettingsSearchEntry] = [
         .init(pane: .general, keywords: ["preferences", "settings"]),
@@ -566,6 +566,24 @@ enum SettingsSearchCatalog {
         .init(
             .emojiAppearance, "Column Count",
             keywords: ["columns", "density", "zoom", "six", "eight", "ten"])
+    ]
+
+    private static let ports: [SettingsSearchEntry] = [
+        .init(
+            pane: .ports,
+            keywords: ["port", "localhost", "lsof", "listening", "tcp", "server", "kill"]),
+        .init(
+            group: .portsCommands, "Port Manager commands",
+            keywords: ["open ports", "named ports", "kill process", "shortcut", "hotkey"]),
+        .init(
+            .portsOptions, "Kill Signal",
+            keywords: ["sigterm", "sigkill", "terminate", "force kill", "ask"]),
+        .init(
+            .portsOptions, "Primary Action",
+            keywords: ["return", "enter", "default action", "open in browser", "copy"]),
+        .init(
+            .portsOptions, "Show Open Ports in Menu Bar",
+            keywords: ["status bar", "menu bar icon", "status item"])
     ]
 
     private static let calendar: [SettingsSearchEntry] = [
