@@ -62,7 +62,7 @@ enum MacTubeArguments {
         return merges ? "bv*[height<=\(height)]+ba/\(single)" : single
     }
 
-    /// `<folder>/[<playlist>/][NNN - ]<title> [<id>].<ext>`, the id keeping same-titled items apart.
+    /// `<folder>/[<playlist>/][NNN - ]<title> [<id>].<ext>`; the id keeps same titles apart.
     static func outputTemplate(folder: String, video: MacTubeVideo) -> String {
         var directory = URL(filePath: folder, directoryHint: .isDirectory)
         if let playlist = video.playlistTitle {

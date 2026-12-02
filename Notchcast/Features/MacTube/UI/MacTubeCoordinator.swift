@@ -390,7 +390,7 @@ final class MacTubeCoordinator {
 
     // MARK: - Tools
 
-    /// Scans once per set of chosen paths, waiting out an update so no run starts a half-written file.
+    /// Scans once per set of chosen paths, after any update, so nothing runs a half-written file.
     @discardableResult
     func ensureTools() async -> MacTubeTools {
         if let updateTask { await updateTask.value }

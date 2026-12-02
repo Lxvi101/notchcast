@@ -179,14 +179,14 @@ final class MacTubeProcess: Sendable {
             guard count > 0 else { break }
             for byte in buffer[0..<count] {
                 if byte == 0x0A || byte == 0x0D {
-                    if !pending.isEmpty { emit(String(decoding: pending, as: UTF8.self)) }
+                    if !pending.isEmpty { emit(String(bytes: pending, encoding: .utf8) ?? "") }
                     pending.removeAll(keepingCapacity: true)
                 } else {
                     pending.append(byte)
                 }
             }
         }
-        if !pending.isEmpty { emit(String(decoding: pending, as: UTF8.self)) }
+        if !pending.isEmpty { emit(String(bytes: pending, encoding: .utf8) ?? "") }
     }
 
     private static func waitForExit(_ processID: pid_t) -> Int32 {

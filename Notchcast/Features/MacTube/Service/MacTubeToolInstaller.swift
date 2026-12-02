@@ -30,7 +30,7 @@ enum MacTubeToolInstaller {
         try requireSuccess(sumsResponse)
         guard
             let expected = MacTubeToolPolicy.checksum(
-                for: MacTubeToolPolicy.releaseAsset, in: String(decoding: sums, as: UTF8.self))
+                for: MacTubeToolPolicy.releaseAsset, in: String(bytes: sums, encoding: .utf8) ?? "")
         else { throw Failure(errorDescription: String(localized: "yt-dlp’s release has no checksum.")) }
 
         let (download, response) = try await session.download(from: assetURL)

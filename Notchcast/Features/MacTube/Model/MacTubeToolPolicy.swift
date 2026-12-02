@@ -31,7 +31,7 @@ enum MacTubeToolPolicy {
         candidates(named: name, custom: custom, path: path, managed: managed).first(where: isExecutable)
     }
 
-    /// The child's PATH: package folders first, so yt-dlp finds ffmpeg even when launched from Finder.
+    /// The child's PATH: package folders first, so yt-dlp finds ffmpeg when opened from Finder.
     static func searchPath(inherited: String?) -> String {
         let inherited = (inherited ?? "").split(separator: ":").map(String.init)
         var seen = Set<String>()

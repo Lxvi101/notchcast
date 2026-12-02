@@ -25,8 +25,8 @@ enum MacTubeLinkRow: Identifiable, Equatable {
         case .install: String(localized: "Install yt-dlp")
         case .video, .audio: String(localized: "Download")
         case .pickVideos: String(localized: "Choose Videos")
-        case .retry(let chromeSignIn):
-            chromeSignIn ? String(localized: "Try with Chrome Sign-In") : String(localized: "Try Again")
+        case .retry(true): String(localized: "Try with Chrome Sign-In")
+        case .retry(false): String(localized: "Try Again")
         case .showDownloads: String(localized: "Show Downloads")
         }
     }

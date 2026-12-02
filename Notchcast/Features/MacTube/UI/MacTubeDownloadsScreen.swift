@@ -49,7 +49,8 @@ struct MacTubeDownloadsScreen: PaletteScreen {
             switch job.status {
             case .downloading, .processing: String(localized: "Pause")
             case .paused: String(localized: "Resume")
-            case .failed, .cancelled: job.canRetry ? String(localized: "Retry") : String(localized: "Remove")
+            case .failed where !job.canRetry: String(localized: "Remove")
+            case .failed, .cancelled: String(localized: "Retry")
             case .queued, .completed: String(localized: "Cancel Download")
             }
         case .saved: String(localized: "Open File")

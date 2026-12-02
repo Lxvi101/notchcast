@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Download Video and Download Audio: the search field is the link, the rows are what to save it as.
+/// Download Video and Download Audio: the field is the link, the rows are what to save it as.
 struct MacTubeScreen: PaletteScreen {
     let core: AppCore
     let vm: PaletteState
@@ -318,8 +318,8 @@ struct MacTubeScreen: PaletteScreen {
         case .video(let quality): quality.title
         case .audio(let format): format.title
         case .pickVideos: String(localized: "Choose Videos…")
-        case .retry(let chromeSignIn):
-            chromeSignIn ? String(localized: "Try with Chrome Sign-In") : String(localized: "Try Again")
+        case .retry(true): String(localized: "Try with Chrome Sign-In")
+        case .retry(false): String(localized: "Try Again")
         case .showDownloads: CommandID.macTubeDownloads.name
         }
     }

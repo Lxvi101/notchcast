@@ -13,7 +13,7 @@ struct MacTubeLink: Sendable, Equatable {
 
     var isPlaylist: Bool { playlistTitle != nil }
 
-    /// Reads `--dump-single-json --flat-playlist`, whose entries are stubs rather than full records.
+    /// Reads `--dump-single-json --flat-playlist`, whose entries are stubs, not full records.
     static func parse(_ data: Data, requested: URL) throws(ParseError) -> MacTubeLink {
         guard let root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
             throw .unreadable

@@ -19,7 +19,7 @@ final class MacTubeSession {
     /// Which half of a download the command asked for; the screen leads with it.
     var kind = MacTubeMediaKind.video
     private(set) var lookup: Lookup?
-    /// Whether the current lookup read Chrome's cookies, so its retry knows not to offer them again.
+    /// Whether the current lookup read Chrome's cookies, so a retry doesn't offer them again.
     private(set) var usesChromeSignIn = false
     /// Picked playlist items, by id; a fresh playlist starts with every item picked.
     var picked: Set<String> = []

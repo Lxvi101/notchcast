@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A playlist's items to pick from: type to filter, or type ranges such as `1-12, 18` to pick by place.
+/// A playlist's items to pick from: type to filter, or ranges such as `1-12, 18` to pick by place.
 struct MacTubePlaylistScreen: PaletteScreen {
     enum Row: Identifiable, Equatable {
         case pickRange(IndexSet)
@@ -76,7 +76,7 @@ struct MacTubePlaylistScreen: PaletteScreen {
         coordinator.download(picked, as: kind, quality: quality, audioFormat: audioFormat)
     }
 
-    /// ⌘↵ toggles, as it does on Uninstall's list, so ↵ stays the one action for the whole pick.
+    /// ⌘↵ toggles, as on Uninstall's list, so ↵ stays the one action for the whole pick.
     func secondary(at selection: Int) -> Bool {
         guard case .item(let video) = row(at: selection) else { return false }
         session.togglePicked(video.id)

@@ -11,7 +11,7 @@ enum MacTubeToolScanner {
         directory.appending(path: "yt-dlp", directoryHint: .notDirectory)
     }
 
-    /// The environment every MacTube child runs in: PATH that finds Homebrew, and unbuffered output.
+    /// Every MacTube child's environment: a PATH that finds Homebrew, and unbuffered output.
     static func environment() -> [String: String] {
         var environment = ProcessInfo.processInfo.environment
         environment["PATH"] = MacTubeToolPolicy.searchPath(inherited: environment["PATH"])

@@ -50,7 +50,7 @@ enum MacTubeQueuePolicy {
         return retried
     }
 
-    /// Newest first, one row per file, so downloading a file again moves it rather than doubling it.
+    /// Newest first, one row per file, so a file downloaded again moves rather than doubles.
     static func recording(
         _ item: MacTubeHistoryItem, in history: [MacTubeHistoryItem]
     ) -> [MacTubeHistoryItem] {
