@@ -48,6 +48,7 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
         scrollView.automaticallyAdjustsContentInsets = false
         scrollView.verticalScrollElasticity = .allowed
         context.coordinator.table = table
+        table.onWidthChange = { [weak coordinator = context.coordinator] in coordinator?.remeasure() }
         return scrollView
     }
 
@@ -127,6 +128,15 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
             }
         }
 
+        /// Heights are measured at the table's width, which macOS 15 settles only after the first ask.
+        func remeasure() {
+            guard let table, table.bounds.width != measuredWidth, !items.isEmpty else { return }
+            NSAnimationContext.runAnimationGroup { context in
+                context.duration = 0
+                table.noteHeightOfRows(withIndexesChanged: IndexSet(integersIn: 0..<items.count))
+            }
+        }
+
         private func scrollToOrigin(_ table: NSTableView) {
             guard let scrollView = table.enclosingScrollView else { return }
             let origin = NSPoint(x: 0, y: -scrollView.contentInsets.top)
@@ -152,6 +162,7 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
 
         func tableView(_ tableView: NSTableView, heightOfRow index: Int) -> CGFloat {
             let width = tableView.bounds.width
+            guard width >= PaletteTableID.minimumMeasuringWidth else { return 1 }
             if width != measuredWidth {
                 measuredWidth = width
                 heights.removeAll()
@@ -191,11 +202,22 @@ struct PaletteTable<Item: Equatable>: NSViewRepresentable {
 private enum PaletteTableID {
     static let column = NSUserInterfaceItemIdentifier("palette-row")
     static let cell = NSUserInterfaceItemIdentifier("palette-cell")
+    /// Narrower is a table not laid out yet; a row measured there wraps to many lines.
+    static let minimumMeasuringWidth: CGFloat = 100
 }
 
 /// Keeps first responder in the search field: the list is driven by the palette's selection.
 private final class PaletteTableView: NSTableView {
+    var onWidthChange: (() -> Void)?
+
     override var acceptsFirstResponder: Bool { false }
+
+    override func setFrameSize(_ newSize: NSSize) {
+        let changed = newSize.width != frame.width
+        super.setFrameSize(newSize)
+        if changed { onWidthChange?() }
+    }
+
     override func validateProposedFirstResponder(_ responder: NSResponder, for event: NSEvent?) -> Bool {
         responder !== self
     }
