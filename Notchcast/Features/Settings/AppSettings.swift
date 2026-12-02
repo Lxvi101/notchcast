@@ -580,6 +580,8 @@ final class AppSettings {
 
     var macTubeFFmpegPath: String? {
         didSet { defaults.set(macTubeFFmpegPath, forKey: Key.macTubeFFmpegPath.rawValue) }
+    }
+
     /// Empty finds npx on its own; set, it must name an executable called `npx`.
     var skillsNpxPath: String {
         didSet { defaults.set(skillsNpxPath, forKey: Key.skillsNpxPath.rawValue) }
