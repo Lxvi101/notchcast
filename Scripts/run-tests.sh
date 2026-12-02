@@ -383,6 +383,7 @@ run FallbackTests          Notchcast/Features/Launcher/Model/Fallback.swift \
                            Notchcast/DesignSystem/IconTint.swift
 run DictionaryTests        Notchcast/Features/Dictionary/Model/DictionaryEntry.swift \
                            Notchcast/Features/Dictionary/Model/DictionaryMarkup.swift
+run PortManagerTests       Notchcast/Features/Ports/Model/*.swift
 run DictationTests         Notchcast/Features/Dictation/Model/DictationModel.swift Notchcast/Features/Dictation/Model/DictationIdleRelease.swift Notchcast/Features/Dictation/Model/DictationLanguage.swift Notchcast/Features/Dictation/Model/DictationTextFormatter.swift
 run DictationCueTests      Notchcast/Features/Dictation/Service/DictationCueRunner.swift
 run DictationFieldTests    Notchcast/Features/Dictation/Model/DictationModel.swift \

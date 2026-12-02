@@ -129,6 +129,14 @@ struct RootPaletteView: View {
                 vm: vm, openActions: openActions, metrics: metrics)
         case .dictionary:
             return DictionaryScreen(session: dictionary, core: core, vm: vm)
+        case .openPorts:
+            return OpenPortsScreen(
+                coordinator: core.portCoordinator, settings: settings, vm: vm, metrics: metrics,
+                openActions: openActions)
+        case .namedPorts:
+            return NamedPortsScreen(
+                coordinator: core.portCoordinator, settings: settings, vm: vm,
+                openActions: openActions)
         case .calculatorHistory:
             return CalculatorHistoryScreen(
                 history: calcHistory, currencyRates: currencyRates, core: core, vm: vm,
