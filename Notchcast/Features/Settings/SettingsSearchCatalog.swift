@@ -108,7 +108,8 @@ enum SettingsSearchCatalog {
     static let entries: [SettingsSearchEntry] =
         general + iCloudSync + applications + systemSettings + systemActions + commands + quicklinks
         + appleShortcuts + fallbacks + clipboard + snippets + fileSearch + windowManagement
-        + navigation + notes + calendar + emoji + ai + quickActions + dictation + extensions + permissions
+        + navigation + notes + calendar + emoji + keepAwake + ai + quickActions + dictation + extensions
+        + permissions
         + backup + about
 
     private static let general: [SettingsSearchEntry] = [
@@ -566,6 +567,42 @@ enum SettingsSearchCatalog {
         .init(
             .emojiAppearance, "Column Count",
             keywords: ["columns", "density", "zoom", "six", "eight", "ten"])
+    ]
+
+    private static let keepAwake: [SettingsSearchEntry] = [
+        .init(
+            pane: .keepAwake,
+            keywords: ["caffeinate", "awake", "sleep", "prevent sleep", "no sleep"]),
+        .init(
+            group: .keepAwakeCommands, "Keep Awake commands",
+            keywords: ["shortcut", "hotkey", "launcher", "caffeinate", "decaffeinate", "schedule"]),
+        .init(
+            .keepAwakeWhileCaffeinated, "Prevent display sleep",
+            keywords: ["screen", "monitor", "dim", "caffeinate"]),
+        .init(
+            .keepAwakeWhileCaffeinated, "Allow screen saver",
+            keywords: ["screensaver", "lock screen", "idle"]),
+        .init(
+            .keepAwakeWhileCaffeinated, "Prevent system sleep",
+            keywords: ["idle", "caffeinate"]),
+        .init(
+            .keepAwakeWhileCaffeinated, "Prevent disk sleep",
+            keywords: ["drive", "spin down", "hard disk"]),
+        .init(
+            .keepAwakeWhileCaffeinated, "Prevent sleep on power adapter",
+            keywords: ["ac", "charger", "lid", "clamshell", "plugged in"]),
+        .init(
+            .keepAwakeMenuBar, "Show in Menu Bar",
+            keywords: ["status item", "cup", "icon", "hide"]),
+        .init(
+            .keepAwakeMenuBar, "Menu Bar Icon",
+            keywords: ["cup", "mug", "symbol", "glyph"]),
+        .init(
+            .keepAwakeBehavior, "Caffeinate when Notchcast opens",
+            keywords: ["launch", "login", "startup", "automatic"]),
+        .init(
+            .keepAwakeBehavior, "Decaffeinate pauses a running schedule",
+            keywords: ["schedule", "pause", "stop"])
     ]
 
     private static let calendar: [SettingsSearchEntry] = [

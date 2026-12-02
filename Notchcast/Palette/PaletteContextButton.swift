@@ -52,6 +52,10 @@ private extension PaletteMode {
         case .snippets: .searchSnippets
         case .snippetEditor: .createSnippet
         case .dictionary: .define
+        case .caffeinateFor: .caffeinateFor
+        case .caffeinateUntil: .caffeinateUntil
+        case .caffeinateWhile: .caffeinateWhile
+        case .caffeinationSchedules: .scheduleCaffeination
         }
     }
 }

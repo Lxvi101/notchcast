@@ -30,7 +30,7 @@ struct KeepAwakeScheduleRequest: Equatable, Sendable {
         while index < tokens.count {
             let token = tokens[index]
             defer { index += 1 }
-            if let days = group(token, next: tokens[safe: index + 1]) {
+            if let days = group(token, next: tokens[ifPresent: index + 1]) {
                 if token == "every" { index += 1 }
                 excepting ? excluded.formUnion(days) : included.formUnion(days)
                 continue
@@ -42,8 +42,8 @@ struct KeepAwakeScheduleRequest: Equatable, Sendable {
             }
             if let day = weekday(token, dayNames: dayNames) {
                 var days: Set<Int> = [day]
-                if let range = tokens[safe: index + 1], rangeWords.contains(range),
-                    let last = tokens[safe: index + 2].flatMap({ weekday($0, dayNames: dayNames) })
+                if let range = tokens[ifPresent: index + 1], rangeWords.contains(range),
+                    let last = tokens[ifPresent: index + 2].flatMap({ weekday($0, dayNames: dayNames) })
                 {
                     days = span(from: day, to: last)
                     index += 2
@@ -51,8 +51,8 @@ struct KeepAwakeScheduleRequest: Equatable, Sendable {
                 excepting ? excluded.formUnion(days) : included.formUnion(days)
                 continue
             }
-            if let reading = time(token, meridiem: tokens[safe: index + 1]) {
-                if let next = tokens[safe: index + 1], meridiems.contains(next) { index += 1 }
+            if let reading = time(token, meridiem: tokens[ifPresent: index + 1]) {
+                if let next = tokens[ifPresent: index + 1], meridiems.contains(next) { index += 1 }
                 times.append(reading)
                 continue
             }
@@ -128,7 +128,7 @@ struct KeepAwakeScheduleRequest: Equatable, Sendable {
 }
 
 extension Array {
-    fileprivate subscript(safe index: Int) -> Element? {
+    fileprivate subscript(ifPresent index: Int) -> Element? {
         indices.contains(index) ? self[index] : nil
     }
 }

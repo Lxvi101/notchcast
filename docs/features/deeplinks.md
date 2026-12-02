@@ -117,6 +117,8 @@ ignored, because each built-in already knows whether it shows a screen.
 | `quicklink/<uuid>`           | `arguments` by argument name; `fallbackText` fills the first required one                    |
 | `custom-command/<uuid>`      | `arguments` as `["a", "b"]`, or by argument name; `fallbackText` is `$1`                     |
 | `system-action/set-volume`   | `arguments` `{volume}`, `["50"]` or `fallbackText`: `0`–`100`, `%` allowed; skips the picker |
+| `command/caffeinate-for`     | `fallbackText` is the duration, like `1h 30m`; with none, the screen opens                   |
+| `command/caffeinate-until`   | `fallbackText` is the time, like `5pm`; with none, the screen opens                          |
 | `window-size`                | `arguments` `{width, height, anchor, x, y}`: `1200` is points, `60%` a share of the screen   |
 
 The search screens are `clipboard-history`, `search-emoji`, `calculator-history`,

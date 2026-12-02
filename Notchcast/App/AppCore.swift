@@ -225,6 +225,8 @@ final class AppCore {
     @ObservationIgnored private(set) lazy var cameraCoordinator = CameraCoordinator(core: self)
     @ObservationIgnored private(set) lazy var dictionaryCoordinator = DictionaryCoordinator(
         paletteCoordinator: paletteCoordinator)
+    @ObservationIgnored private(set) lazy var keepAwakeCoordinator = KeepAwakeCoordinator(
+        settings: settings, paletteCoordinator: paletteCoordinator, core: self)
     @ObservationIgnored private(set) lazy var updateCoordinator = UpdateCoordinator(
         store: updateChecker, core: self)
     @ObservationIgnored private(set) lazy var supportCoordinator = SupportCoordinator(
@@ -360,6 +362,7 @@ final class AppCore {
             }
             updateCoordinator.applyEnabled()
             calendarCoordinator.applyEnabled()
+            keepAwakeCoordinator.start()
             Task { await emojiIndex.load(languages: SystemLanguages.preferred) }
             currencyRates.start()
             updateChecker.onUpdateAvailable = { [weak self] in self?.updateCoordinator.offer($0) }
@@ -841,6 +844,19 @@ final class AppCore {
             { _ = $0.quickActionsEnabled },
             reproject: { $0.quickActionCoordinator.applyEnabled() })
         track({ _ = $0.calendarEnabled }, reproject: { $0.calendarCoordinator.applyEnabled() })
+        track(
+            {
+                _ = $0.keepAwakePreventsDisplaySleep
+                _ = $0.keepAwakeAllowsScreenSaver
+                _ = $0.keepAwakePreventsSystemSleep
+                _ = $0.keepAwakePreventsDiskSleep
+                _ = $0.keepAwakePreventsSleepOnAC
+            }, reproject: { $0.keepAwakeCoordinator.applyOptions() })
+        track(
+            {
+                _ = $0.keepAwakeMenuBar
+                _ = $0.keepAwakeMenuBarIcon
+            }, reproject: { $0.keepAwakeCoordinator.applyMenuBar() })
         track(
             {
                 _ = $0.calendarShowInLauncher

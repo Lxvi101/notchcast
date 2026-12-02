@@ -8,8 +8,10 @@ struct KeepAwakeDuration: Equatable, Sendable {
     static let maximumSeconds = 366 * 86_400
 
     /// The menu bar's quick choices, in seconds.
-    static let presets: [KeepAwakeDuration] = [10 * 60, 30 * 60, 3600, 2 * 3600, 4 * 3600, 8 * 3600, 12 * 3600]
-        .map { KeepAwakeDuration(checked: $0) }
+    static let presets: [KeepAwakeDuration] = [
+        10 * 60, 30 * 60, 3600, 2 * 3600, 4 * 3600, 8 * 3600, 12 * 3600
+    ]
+    .map { KeepAwakeDuration(checked: $0) }
 
     init?(seconds: Int) {
         guard seconds > 0, seconds <= Self.maximumSeconds else { return nil }

@@ -38,8 +38,10 @@ struct KeepAwakeTimeOfDay: Hashable, Comparable, Codable, Sendable {
     static func read(_ text: String) -> Reading? {
         var rest = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         switch rest {
-        case "noon", "midday": return KeepAwakeTimeOfDay(hour: 12, minute: 0).map { Reading(time: $0, isExplicit: true) }
-        case "midnight": return KeepAwakeTimeOfDay(hour: 0, minute: 0).map { Reading(time: $0, isExplicit: true) }
+        case "noon", "midday":
+            return KeepAwakeTimeOfDay(hour: 12, minute: 0).map { Reading(time: $0, isExplicit: true) }
+        case "midnight":
+            return KeepAwakeTimeOfDay(hour: 0, minute: 0).map { Reading(time: $0, isExplicit: true) }
         default: break
         }
         let meridiem = Self.meridiem(stripping: &rest)
@@ -48,12 +50,16 @@ struct KeepAwakeTimeOfDay: Hashable, Comparable, Codable, Sendable {
         if let isPM = meridiem {
             guard (1...12).contains(hour) else { return nil }
             let converted = hour % 12 + (isPM ? 12 : 0)
-            return KeepAwakeTimeOfDay(hour: converted, minute: minute).map { Reading(time: $0, isExplicit: true) }
+            return KeepAwakeTimeOfDay(hour: converted, minute: minute).map {
+                Reading(time: $0, isExplicit: true)
+            }
         }
         // 24 reads as midnight; past 12 or zero-padded reads as a 24-hour clock.
         let hour24 = hour == 24 && minute == 0 ? 0 : hour
         let explicit = hour == 0 || hour > 12 || leadingZero
-        return KeepAwakeTimeOfDay(hour: hour24, minute: minute).map { Reading(time: $0, isExplicit: explicit) }
+        return KeepAwakeTimeOfDay(hour: hour24, minute: minute).map {
+            Reading(time: $0, isExplicit: explicit)
+        }
     }
 
     /// "am"/"pm" with or without dots, also a lone "a"/"p" after the digits.
@@ -99,8 +105,11 @@ struct KeepAwakeTimeOfDay: Hashable, Comparable, Codable, Sendable {
         let candidates =
             reading.isExplicit
             ? [reading.time]
-            : [reading.time, KeepAwakeTimeOfDay(hour: (reading.time.hour + 12) % 24, minute: reading.time.minute)]
-                .compactMap { $0 }
+            : [
+                reading.time,
+                KeepAwakeTimeOfDay(hour: (reading.time.hour + 12) % 24, minute: reading.time.minute)
+            ]
+            .compactMap { $0 }
         return candidates.compactMap { $0.nextDate(after: now, calendar: calendar) }.min()
     }
 

@@ -99,6 +99,16 @@ struct SettingsBackup: Codable {
         var menuBarLinkedEventsOnly: Bool?
         var calendarMenuBarHidesWhenEmpty: Bool?
         var hideCurrentEvent: Int?
+        // Carried: each only shapes a session the user starts, and opening one grants nothing.
+        var keepAwakePreventsDisplaySleep: Bool?
+        var keepAwakeAllowsScreenSaver: Bool?
+        var keepAwakePreventsSystemSleep: Bool?
+        var keepAwakePreventsDiskSleep: Bool?
+        var keepAwakePreventsSleepOnAC: Bool?
+        var keepAwakeMenuBar: String?
+        var keepAwakeMenuBarIcon: String?
+        var keepAwakeStartsOnLaunch: Bool?
+        var keepAwakeStopPausesSchedules: Bool?
         // Safe to carry: it silences a prompt rather than granting anything.
         var supportReminders: Bool?
     }

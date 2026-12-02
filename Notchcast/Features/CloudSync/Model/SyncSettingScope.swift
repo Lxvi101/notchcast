@@ -40,7 +40,7 @@ enum SyncSettingScope {
             .builtInCommands, .quicklinkCommands, .aiCommands, .quickActionCommands,
             .dictationShortcut, .fileSearchCommands, .notesCommands, .snippetsCommands,
             .navigationCommands, .windowShortcuts, .windowAliases, .windowManagementCommands,
-            .clipboardCommands, .emojiCommands, .calendarCommands:
+            .clipboardCommands, .emojiCommands, .calendarCommands, .keepAwakeCommands:
             .hotkeysAndAliases
         case .automaticallyCheckForUpdates, .popToRootTimeout, .escapeKeyBehavior,
             .autoSwitchInputSource, .supportReminders, .openOnCursorScreen, .paletteDraggable,
@@ -59,7 +59,10 @@ enum SyncSettingScope {
             .emojiGridColumns, .calendarShowInLauncher, .calendarLauncherLimit, .calendarSpan,
             .joinWindowMinutes, .autoJoinConfirms, .autoJoinNamedProvidersOnly, .meetingBrowser,
             .calendarMenuBarDisplay, .menuBarEvents, .menuBarLinkedEventsOnly,
-            .calendarMenuBarHidesWhenEmpty, .hideCurrentEvent, .extensionsShowInLauncher:
+            .calendarMenuBarHidesWhenEmpty, .hideCurrentEvent, .extensionsShowInLauncher,
+            .keepAwakePreventsDisplaySleep, .keepAwakeAllowsScreenSaver, .keepAwakePreventsSystemSleep,
+            .keepAwakePreventsDiskSleep, .keepAwakePreventsSleepOnAC, .keepAwakeMenuBar,
+            .keepAwakeMenuBarIcon, .keepAwakeStartsOnLaunch, .keepAwakeStopPausesSchedules:
             .otherSettings
         }
     }

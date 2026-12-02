@@ -129,6 +129,14 @@ struct RootPaletteView: View {
                 vm: vm, openActions: openActions, metrics: metrics)
         case .dictionary:
             return DictionaryScreen(session: dictionary, core: core, vm: vm)
+        case .caffeinateFor, .caffeinateUntil:
+            return KeepAwakeTimedScreen(
+                kind: vm.mode == .caffeinateFor ? .duration : .time,
+                coordinator: core.keepAwakeCoordinator, core: core, query: vm.query, now: Date())
+        case .caffeinateWhile:
+            return KeepAwakeAppsScreen(coordinator: core.keepAwakeCoordinator, core: core, query: vm.query)
+        case .caffeinationSchedules:
+            return KeepAwakeSchedulesScreen(coordinator: core.keepAwakeCoordinator, core: core, vm: vm)
         case .calculatorHistory:
             return CalculatorHistoryScreen(
                 history: calcHistory, currencyRates: currencyRates, core: core, vm: vm,

@@ -77,6 +77,15 @@ extension SettingsBackup {
             menuBarLinkedEventsOnly: s.menuBarLinkedEventsOnly,
             calendarMenuBarHidesWhenEmpty: s.calendarMenuBarHidesWhenEmpty,
             hideCurrentEvent: s.hideCurrentEvent.rawValue,
+            keepAwakePreventsDisplaySleep: s.keepAwakePreventsDisplaySleep,
+            keepAwakeAllowsScreenSaver: s.keepAwakeAllowsScreenSaver,
+            keepAwakePreventsSystemSleep: s.keepAwakePreventsSystemSleep,
+            keepAwakePreventsDiskSleep: s.keepAwakePreventsDiskSleep,
+            keepAwakePreventsSleepOnAC: s.keepAwakePreventsSleepOnAC,
+            keepAwakeMenuBar: s.keepAwakeMenuBar.rawValue,
+            keepAwakeMenuBarIcon: s.keepAwakeMenuBarIcon.rawValue,
+            keepAwakeStartsOnLaunch: s.keepAwakeStartsOnLaunch,
+            keepAwakeStopPausesSchedules: s.keepAwakeStopPausesSchedules,
             supportReminders: s.supportRemindersEnabled)
 
         let hk = core.hotKeys
@@ -472,8 +481,34 @@ extension SettingsBackup {
             settings.hideCurrentEvent = hide
             count += 1
         }
+        count += applyKeepAwake(s, to: settings)
         if let flag = s.supportReminders {
             settings.supportRemindersEnabled = flag
+            count += 1
+        }
+        return count
+    }
+
+    private func applyKeepAwake(_ s: SettingsData, to settings: AppSettings) -> Int {
+        var count = 0
+        func apply(_ value: Bool?, to path: ReferenceWritableKeyPath<AppSettings, Bool>) {
+            guard let value else { return }
+            settings[keyPath: path] = value
+            count += 1
+        }
+        apply(s.keepAwakePreventsDisplaySleep, to: \.keepAwakePreventsDisplaySleep)
+        apply(s.keepAwakeAllowsScreenSaver, to: \.keepAwakeAllowsScreenSaver)
+        apply(s.keepAwakePreventsSystemSleep, to: \.keepAwakePreventsSystemSleep)
+        apply(s.keepAwakePreventsDiskSleep, to: \.keepAwakePreventsDiskSleep)
+        apply(s.keepAwakePreventsSleepOnAC, to: \.keepAwakePreventsSleepOnAC)
+        apply(s.keepAwakeStartsOnLaunch, to: \.keepAwakeStartsOnLaunch)
+        apply(s.keepAwakeStopPausesSchedules, to: \.keepAwakeStopPausesSchedules)
+        if let visibility = s.keepAwakeMenuBar.flatMap(KeepAwakeMenuBarVisibility.init(rawValue:)) {
+            settings.keepAwakeMenuBar = visibility
+            count += 1
+        }
+        if let icon = s.keepAwakeMenuBarIcon.flatMap(KeepAwakeMenuBarIcon.init(rawValue:)) {
+            settings.keepAwakeMenuBarIcon = icon
             count += 1
         }
         return count

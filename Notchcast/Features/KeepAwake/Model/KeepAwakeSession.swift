@@ -20,7 +20,9 @@ struct KeepAwakeSession: Equatable, Sendable {
     }
 
     static func lasting(_ duration: KeepAwakeDuration, now: Date) -> Self {
-        Self(reason: .duration(duration), started: now, ends: now.addingTimeInterval(TimeInterval(duration.seconds)))
+        Self(
+            reason: .duration(duration), started: now,
+            ends: now.addingTimeInterval(TimeInterval(duration.seconds)))
     }
 
     static func until(_ end: Date, now: Date) -> Self? {

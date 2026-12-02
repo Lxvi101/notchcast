@@ -22,6 +22,14 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     case createCustomCommand = "command:create-custom-command"
     case searchCustomCommands = "command:search-custom-commands"
     case define = "command:define"
+    case caffeinate = "command:caffeinate"
+    case decaffeinate = "command:decaffeinate"
+    case toggleCaffeinate = "command:toggle-caffeinate"
+    case caffeinateFor = "command:caffeinate-for"
+    case caffeinateUntil = "command:caffeinate-until"
+    case caffeinateWhile = "command:caffeinate-while"
+    case scheduleCaffeination = "command:schedule-caffeination"
+    case caffeinateStatus = "command:caffeinate-status"
     case joinNextMeeting = "command:join-next-meeting"
     case mySchedule = "command:my-schedule"
     case createEvent = "command:create-event"
@@ -99,6 +107,14 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .createCustomCommand: return "Create Custom Command"
         case .searchCustomCommands: return "Search Custom Commands"
         case .define: return "Define Word"
+        case .caffeinate: return "Caffeinate"
+        case .decaffeinate: return "Decaffeinate"
+        case .toggleCaffeinate: return "Toggle Caffeinate"
+        case .caffeinateFor: return "Caffeinate for…"
+        case .caffeinateUntil: return "Caffeinate Until"
+        case .caffeinateWhile: return "Caffeinate While"
+        case .scheduleCaffeination: return "Schedule Caffeination"
+        case .caffeinateStatus: return "Caffeinate Status"
         case .joinNextMeeting: return "Join Next Meeting"
         case .mySchedule: return "My Schedule"
         case .createEvent: return "Create Event"
@@ -149,6 +165,14 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .openInBrowser: return "globe"
         case .runShellCommand, .createCustomCommand, .searchCustomCommands: return "terminal.fill"
         case .define: return "book.closed.fill"
+        case .caffeinate: return "cup.and.saucer.fill"
+        case .decaffeinate: return "moon.zzz.fill"
+        case .toggleCaffeinate: return "cup.and.heat.waves.fill"
+        case .caffeinateFor: return "timer"
+        case .caffeinateUntil: return "clock.fill"
+        case .caffeinateWhile: return "app.badge.checkmark.fill"
+        case .scheduleCaffeination: return "calendar.badge.clock"
+        case .caffeinateStatus: return "bolt.badge.clock.fill"
         case .joinNextMeeting: return "video.fill"
         case .mySchedule: return "calendar"
         case .createEvent: return "calendar.badge.plus"
@@ -195,6 +219,9 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
             return .graphite
         case .openCamera, .settings, .about: return .gray
         case .define, .searchSnippets, .createSnippet: return .brown
+        case .caffeinate, .decaffeinate, .toggleCaffeinate, .caffeinateFor, .caffeinateUntil,
+            .caffeinateWhile, .scheduleCaffeination, .caffeinateStatus:
+            return .brown
         case .joinNextMeeting, .mySchedule, .createEvent, .copyMeetingLink, .openInCalendar, .quit:
             return .red
         case .showNotes, .createNote, .searchNotes: return .yellow

@@ -105,6 +105,11 @@ extension SettingsAnchor {
     static let emojiCommands = Self(tab: .emoji, title: "Commands")
     static let emojiAppearance = Self(tab: .emoji, title: "Appearance")
 
+    static let keepAwakeCommands = Self(tab: .keepAwake, title: "Commands")
+    static let keepAwakeWhileCaffeinated = Self(tab: .keepAwake, title: "While Caffeinated")
+    static let keepAwakeMenuBar = Self(tab: .keepAwake, title: "Menu Bar")
+    static let keepAwakeBehavior = Self(tab: .keepAwake, title: "Behavior")
+
     static let calendarCalendar = Self(tab: .calendar, title: "Calendar")
     static let calendarCommands = Self(tab: .calendar, title: "Commands")
     static let calendarJoining = Self(tab: .calendar, title: "Joining")

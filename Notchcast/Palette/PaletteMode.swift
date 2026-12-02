@@ -25,6 +25,10 @@ enum PaletteMode: String, CaseIterable, Identifiable {
     case snippets
     case snippetEditor
     case dictionary
+    case caffeinateFor
+    case caffeinateUntil
+    case caffeinateWhile
+    case caffeinationSchedules
     case extensionCommand
 
     var id: String { rawValue }
@@ -55,6 +59,10 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .quicklinks, .quicklinkEditor: return Quicklink.sfSymbol
         case .snippets, .snippetEditor: return "curlybraces"
         case .dictionary: return "book.closed"
+        case .caffeinateFor: return "timer"
+        case .caffeinateUntil: return "clock"
+        case .caffeinateWhile: return "app.badge.checkmark"
+        case .caffeinationSchedules: return "calendar.badge.clock"
         case .extensionCommand: return "puzzlepiece.extension"
         }
     }
@@ -83,6 +91,11 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .snippets: return String(localized: "Search snippets…")
         case .snippetEditor: return String(localized: "Snippet editor")
         case .dictionary: return String(localized: "Look up a word…")
+        case .caffeinateFor: return String(localized: "Type a duration, like 1h 30m…")
+        case .caffeinateUntil: return String(localized: "Type a time, like 5pm…")
+        case .caffeinateWhile: return String(localized: "Search running apps…")
+        case .caffeinationSchedules:
+            return String(localized: "Type days and times, like Weekdays 9:00 to 17:00…")
         // Replaced by the command's own `searchBarPlaceholder` whenever it declares one.
         case .extensionCommand: return String(localized: "Search…")
         }

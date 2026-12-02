@@ -83,7 +83,8 @@ struct KeepAwakeTests {
         let duration = KeepAwakeDuration(seconds: 93_784)!
         check(
             "components split a long duration",
-            duration.days == 1 && duration.hours == 2 && duration.minutes == 3 && duration.remainingSeconds == 4)
+            duration.days == 1 && duration.hours == 2 && duration.minutes == 3
+                && duration.remainingSeconds == 4)
         check("presets are the menu's seven", KeepAwakeDuration.presets.map(\.seconds).first == 600)
     }
 
@@ -145,7 +146,9 @@ struct KeepAwakeTests {
         check(
             "the same minute is not after now",
             next("17:00", after: date(2026, 12, 2, 17)) == date(2026, 12, 3, 17))
-        check("an ambiguous 12 at noon means midnight", next("12", after: wednesdayNoon) == date(2026, 12, 3, 0))
+        check(
+            "an ambiguous 12 at noon means midnight", next("12", after: wednesdayNoon) == date(2026, 12, 3, 0)
+        )
         check("nonsense has no occurrence", next("later", after: wednesdayNoon) == nil)
         // Berlin skips 02:00–03:00 on 2026-03-29.
         let beforeSpring = date(2026, 3, 29, 1)
@@ -176,7 +179,9 @@ struct KeepAwakeTests {
         check(
             "every day except the weekend",
             request("every day except Saturday and Sunday from 09:00 to 17:00")?.weekdays == [2, 3, 4, 5, 6])
-        check("except alone starts from every day", request("except Sunday 9:00-17:00")?.weekdays == [2, 3, 4, 5, 6, 7])
+        check(
+            "except alone starts from every day",
+            request("except Sunday 9:00-17:00")?.weekdays == [2, 3, 4, 5, 6, 7])
         check("no days means every day", request("09:00 to 17:00")?.weekdays == Array(1...7))
         check("a dashed day range", request("Mon-Fri 9am-5pm")?.weekdays == [2, 3, 4, 5, 6])
         check("a dashed range reads its times", request("Mon-Fri 9am-5pm")?.end == time(17))
@@ -224,8 +229,12 @@ struct KeepAwakeTests {
             "a missing pause flag reads as running",
             KeepAwakeSchedule.decodeList(Data(#"[{"weekday":2,"start":540,"end":600}]"#.utf8)).first?.isPaused
                 == false)
-        check("an end before the start makes no schedule", KeepAwakeSchedule(weekday: 2, start: time(10), end: time(9)) == nil)
-        check("weekday 8 makes no schedule", KeepAwakeSchedule(weekday: 8, start: time(9), end: time(10)) == nil)
+        check(
+            "an end before the start makes no schedule",
+            KeepAwakeSchedule(weekday: 2, start: time(10), end: time(9)) == nil)
+        check(
+            "weekday 8 makes no schedule", KeepAwakeSchedule(weekday: 8, start: time(9), end: time(10)) == nil
+        )
         let ordered = KeepAwakeSchedule.normalized(
             [
                 KeepAwakeSchedule(weekday: 1, start: time(9), end: time(10))!,
@@ -246,7 +255,8 @@ struct KeepAwakeTests {
         check("nothing asked holds nothing", none.active == nil && none.wake == nil)
 
         let manual = KeepAwakeSession.lasting(KeepAwakeDuration(seconds: 600)!, now: wednesdayNoon)
-        let timed = KeepAwakePolicy.resolve(manual: manual, schedules: [], now: wednesdayNoon, calendar: calendar)
+        let timed = KeepAwakePolicy.resolve(
+            manual: manual, schedules: [], now: wednesdayNoon, calendar: calendar)
         check("a timed session is active", timed.active == manual)
         check("a timed session wakes at its end", timed.wake == wednesdayNoon.addingTimeInterval(600))
 
@@ -258,7 +268,9 @@ struct KeepAwakeTests {
             manual: nil, schedules: [wednesdayWork], now: wednesdayNoon, calendar: calendar)
         check("a window in force is active", scheduled.active?.reason == .schedule(weekday: 4))
         check("a window's session ends with it", scheduled.active?.ends == date(2026, 12, 2, 17))
-        check("a window's session starts with it, so it stays equal", scheduled.active?.started == date(2026, 12, 2, 9))
+        check(
+            "a window's session starts with it, so it stays equal",
+            scheduled.active?.started == date(2026, 12, 2, 9))
         check("a window wakes at its end", scheduled.wake == date(2026, 12, 2, 17))
 
         let overridden = KeepAwakePolicy.resolve(
@@ -273,7 +285,9 @@ struct KeepAwakeTests {
         paused.isPaused = true
         let pausedResolution = KeepAwakePolicy.resolve(
             manual: nil, schedules: [paused], now: wednesdayNoon, calendar: calendar)
-        check("a paused window holds nothing and arms nothing", pausedResolution.active == nil && pausedResolution.wake == nil)
+        check(
+            "a paused window holds nothing and arms nothing",
+            pausedResolution.active == nil && pausedResolution.wake == nil)
 
         let indefinite = KeepAwakeSession.indefinite(now: wednesdayNoon)
         let forever = KeepAwakePolicy.resolve(
@@ -282,42 +296,76 @@ struct KeepAwakeTests {
 
         let app = KeepAwakeSession.whileRunning(name: "Xcode", processID: 42, now: wednesdayNoon)
         check("an app session never times out", app.isLive(at: date(2030, 1, 1, 0)))
-        check("an until in the past is refused", KeepAwakeSession.until(wednesdayNoon, now: wednesdayNoon) == nil)
+        check(
+            "an until in the past is refused",
+            KeepAwakeSession.until(wednesdayNoon, now: wednesdayNoon) == nil)
         check(
             "remaining seconds round up",
             manual.remainingSeconds(at: wednesdayNoon.addingTimeInterval(0.5)) == 600)
-        check("an indefinite session has no remaining time", indefinite.remainingSeconds(at: wednesdayNoon) == nil)
+        check(
+            "an indefinite session has no remaining time",
+            indefinite.remainingSeconds(at: wednesdayNoon) == nil)
     }
 
     static func testBoundaries() {
         func next(_ schedules: [KeepAwakeSchedule], after now: Date) -> Date? {
             KeepAwakePolicy.nextBoundary(schedules: schedules, after: now, calendar: calendar)
         }
-        check("before a window, its start is next", next([wednesdayWork], after: date(2026, 12, 2, 8)) == date(2026, 12, 2, 9))
-        check("inside a window, its end is next", next([wednesdayWork], after: wednesdayNoon) == date(2026, 12, 2, 17))
-        check("after a window, next week's start is next", next([wednesdayWork], after: date(2026, 12, 2, 18)) == date(2026, 12, 9, 9))
+        check(
+            "before a window, its start is next",
+            next([wednesdayWork], after: date(2026, 12, 2, 8)) == date(2026, 12, 2, 9))
+        check(
+            "inside a window, its end is next",
+            next([wednesdayWork], after: wednesdayNoon) == date(2026, 12, 2, 17))
+        check(
+            "after a window, next week's start is next",
+            next([wednesdayWork], after: date(2026, 12, 2, 18)) == date(2026, 12, 9, 9))
         let friday = KeepAwakeSchedule(weekday: 6, start: time(10), end: time(11))!
-        check("the nearest day wins", next([friday, wednesdayWork], after: date(2026, 12, 2, 18)) == date(2026, 12, 4, 10))
-        check("a window's exact start counts as inside", KeepAwakePolicy.window(schedules: [wednesdayWork], at: date(2026, 12, 2, 9), calendar: calendar) != nil)
-        check("a window's exact end counts as outside", KeepAwakePolicy.window(schedules: [wednesdayWork], at: date(2026, 12, 2, 17), calendar: calendar) == nil)
-        check("another day's window is not today's", KeepAwakePolicy.window(schedules: [friday], at: wednesdayNoon, calendar: calendar) == nil)
+        check(
+            "the nearest day wins",
+            next([friday, wednesdayWork], after: date(2026, 12, 2, 18)) == date(2026, 12, 4, 10))
+        check(
+            "a window's exact start counts as inside",
+            KeepAwakePolicy.window(schedules: [wednesdayWork], at: date(2026, 12, 2, 9), calendar: calendar)
+                != nil)
+        check(
+            "a window's exact end counts as outside",
+            KeepAwakePolicy.window(schedules: [wednesdayWork], at: date(2026, 12, 2, 17), calendar: calendar)
+                == nil)
+        check(
+            "another day's window is not today's",
+            KeepAwakePolicy.window(schedules: [friday], at: wednesdayNoon, calendar: calendar) == nil)
         // Berlin falls back on 2026-10-25, a Sunday; a window that day still lands on its wall times.
         let sunday = KeepAwakeSchedule(weekday: 1, start: time(9), end: time(17))!
-        check("a DST change keeps the wall-clock start", next([sunday], after: date(2026, 10, 25, 1)) == date(2026, 10, 25, 9))
+        check(
+            "a DST change keeps the wall-clock start",
+            next([sunday], after: date(2026, 10, 25, 1)) == date(2026, 10, 25, 9))
     }
 
     static func testStopDecision() {
-        func decide(_ schedules: [KeepAwakeSchedule], at now: Date, pauses: Bool) -> KeepAwakePolicy.StopDecision {
-            KeepAwakePolicy.stopDecision(schedules: schedules, now: now, calendar: calendar, pausesSchedules: pauses)
+        func decide(
+            _ schedules: [KeepAwakeSchedule], at now: Date, pauses: Bool
+        ) -> KeepAwakePolicy.StopDecision {
+            KeepAwakePolicy.stopDecision(
+                schedules: schedules, now: now, calendar: calendar, pausesSchedules: pauses)
         }
         check("no window just stops", decide([], at: wednesdayNoon, pauses: false) == .stop)
-        check("a window outside its hours just stops", decide([wednesdayWork], at: date(2026, 12, 2, 18), pauses: false) == .stop)
-        check("a running window refuses", decide([wednesdayWork], at: wednesdayNoon, pauses: false) == .refuse(until: date(2026, 12, 2, 17)))
-        check("with the setting on, it pauses that day", decide([wednesdayWork], at: wednesdayNoon, pauses: true) == .pauseAndStop(weekday: 4))
+        check(
+            "a window outside its hours just stops",
+            decide([wednesdayWork], at: date(2026, 12, 2, 18), pauses: false) == .stop)
+        check(
+            "a running window refuses",
+            decide([wednesdayWork], at: wednesdayNoon, pauses: false) == .refuse(until: date(2026, 12, 2, 17))
+        )
+        check(
+            "with the setting on, it pauses that day",
+            decide([wednesdayWork], at: wednesdayNoon, pauses: true) == .pauseAndStop(weekday: 4))
     }
 
     static func testOptions() {
-        check("the defaults hold display, idle and disk", KeepAwakeOptions().assertions == [.displayIdle, .systemIdle, .diskIdle])
+        check(
+            "the defaults hold display, idle and disk",
+            KeepAwakeOptions().assertions == [.displayIdle, .systemIdle, .diskIdle])
         var all = KeepAwakeOptions()
         all.preventsSleepOnAC = true
         check("AC adds the system assertion", all.assertions.last == .system)
@@ -326,7 +374,9 @@ struct KeepAwakeTests {
         none.preventsSystemSleep = false
         none.preventsDiskSleep = false
         check("nothing chosen still keeps the system awake", none.assertions == [.systemIdle])
-        check("assertion names are IOKit's", KeepAwakeOptions.Assertion.displayIdle.rawValue == "PreventUserIdleDisplaySleep")
+        check(
+            "assertion names are IOKit's",
+            KeepAwakeOptions.Assertion.displayIdle.rawValue == "PreventUserIdleDisplaySleep")
         var saver = KeepAwakeOptions()
         saver.allowsScreenSaver = true
         check("the screen saver is watched while the display is held", saver.watchesScreenSaver)
@@ -337,12 +387,24 @@ struct KeepAwakeTests {
     static func testScreenSaver() {
         typealias Policy = KeepAwakeScreenSaverPolicy
         check("Never means off", Policy.step(idle: 9999, delay: 0, isLocked: false, isRunning: false) == .off)
-        check("no delay means off", Policy.step(idle: 9999, delay: nil, isLocked: false, isRunning: false) == .off)
-        check("idle past the delay launches", Policy.step(idle: 600, delay: 300, isLocked: false, isRunning: false) == .launch)
-        check("idle short of it waits the rest", Policy.step(idle: 100, delay: 300, isLocked: false, isRunning: false) == .wait(200))
-        check("a near miss waits the minimum", Policy.step(idle: 299, delay: 300, isLocked: false, isRunning: false) == .wait(5))
-        check("a locked screen waits a full delay", Policy.step(idle: 600, delay: 300, isLocked: true, isRunning: false) == .wait(300))
-        check("a running screen saver waits a full delay", Policy.step(idle: 600, delay: 300, isLocked: false, isRunning: true) == .wait(300))
+        check(
+            "no delay means off",
+            Policy.step(idle: 9999, delay: nil, isLocked: false, isRunning: false) == .off)
+        check(
+            "idle past the delay launches",
+            Policy.step(idle: 600, delay: 300, isLocked: false, isRunning: false) == .launch)
+        check(
+            "idle short of it waits the rest",
+            Policy.step(idle: 100, delay: 300, isLocked: false, isRunning: false) == .wait(200))
+        check(
+            "a near miss waits the minimum",
+            Policy.step(idle: 299, delay: 300, isLocked: false, isRunning: false) == .wait(5))
+        check(
+            "a locked screen waits a full delay",
+            Policy.step(idle: 600, delay: 300, isLocked: true, isRunning: false) == .wait(300))
+        check(
+            "a running screen saver waits a full delay",
+            Policy.step(idle: 600, delay: 300, isLocked: false, isRunning: true) == .wait(300))
     }
 
     static func testMenuBar() {
@@ -350,7 +412,9 @@ struct KeepAwakeTests {
         check("while caffeinated hides idle", !KeepAwakeMenuBarVisibility.whileActive.shows(isActive: false))
         check("while caffeinated shows active", KeepAwakeMenuBarVisibility.whileActive.shows(isActive: true))
         check("never hides active", !KeepAwakeMenuBarVisibility.never.shows(isActive: true))
-        check("an active cup is filled", KeepAwakeMenuBarIcon.cup.symbol(isActive: true) == "cup.and.saucer.fill")
+        check(
+            "an active cup is filled",
+            KeepAwakeMenuBarIcon.cup.symbol(isActive: true) == "cup.and.saucer.fill")
         check("an idle mug is outlined", KeepAwakeMenuBarIcon.mug.symbol(isActive: false) == "mug")
     }
 }
