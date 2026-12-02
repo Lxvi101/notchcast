@@ -129,6 +129,21 @@ struct RootPaletteView: View {
                 vm: vm, openActions: openActions, metrics: metrics)
         case .dictionary:
             return DictionaryScreen(session: dictionary, core: core, vm: vm)
+        case .colors:
+            return ColorLibraryScreen(
+                coordinator: core.colorPickerCoordinator, core: core, vm: vm, openActions: openActions)
+        case .convertColor:
+            return ConvertColorScreen(
+                coordinator: core.colorPickerCoordinator, core: core, vm: vm, openActions: openActions)
+        case .colorNames:
+            return ColorNamesScreen(
+                coordinator: core.colorPickerCoordinator, core: core, vm: vm, openActions: openActions)
+        case .extractedColors:
+            return ExtractedColorsScreen(
+                coordinator: core.colorPickerCoordinator, core: core, vm: vm, openActions: openActions)
+        case .generateColors:
+            return GenerateColorsScreen(
+                coordinator: core.colorPickerCoordinator, core: core, vm: vm, openActions: openActions)
         case .calculatorHistory:
             return CalculatorHistoryScreen(
                 history: calcHistory, currencyRates: currencyRates, core: core, vm: vm,

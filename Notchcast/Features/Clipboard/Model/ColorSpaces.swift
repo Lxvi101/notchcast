@@ -126,7 +126,8 @@ extension ColorValue {
     /// Display P3 shares sRGB's transfer curve, so only the primaries differ.
     var displayP3: (red: Double, green: Double, blue: Double) {
         let (r, g, b) = linearComponents
-        let p3 = Self.encoded(Self.multiply(Self.xyzToLinearP3, Self.multiply(Self.linearSRGBToXYZ, (r, g, b))))
+        let xyz = Self.multiply(Self.linearSRGBToXYZ, (r, g, b))
+        let p3 = Self.encoded(Self.multiply(Self.xyzToLinearP3, xyz))
         return (p3.0, p3.1, p3.2)
     }
 

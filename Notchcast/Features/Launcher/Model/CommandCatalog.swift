@@ -67,6 +67,11 @@ extension SettingsTab {
             ]
         case .clipboard: [.clipboardHistory, .pasteSequentially]
         case .emoji: [.searchEmoji]
+        case .colorPicker:
+            [
+                .pickColor, .organizeColors, .favoriteColors, .convertColor, .colorNames,
+                .extractColors, .colorWheel, .generateColors
+            ]
         case .calendar:
             [.joinNextMeeting, .mySchedule, .createEvent, .copyMeetingLink, .openInCalendar]
         default: []

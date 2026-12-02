@@ -262,7 +262,9 @@ struct ColorPickerTests {
         let swatches = DominantColors.extract(rgba: image)
         expect(swatches.count, 2, "two colours, the transparent green ignored")
         expect(
-            swatches.first.map { near($0.color, ColorValue(red: 250 / 255, green: 10 / 255, blue: 10 / 255), within: 1 / 255) }
+            swatches.first.map {
+                near($0.color, ColorValue(red: 250 / 255, green: 10 / 255, blue: 10 / 255), within: 1 / 255)
+            }
                 == true,
             "the most common colour leads, at its exact mean")
         expect(abs((swatches.first?.share ?? 0) - 0.7) < 1e-9, "its share counts opaque pixels only")
@@ -290,15 +292,17 @@ struct ColorPickerTests {
 
     static func export() {
         let colors = [ColorValue(red: 1, green: 0, blue: 0), ColorValue(red: 0, green: 0, blue: 1)]
-        expect(ColorExport.list.text(for: colors, format: .hex), "#FF0000;#0000FF", "a list joins with ;")
         expect(
-            ColorExport.json.text(for: colors, format: .hex),
+            ColorExport.list.text(for: colors, spelledAs: ColorFormat.hex.string(for:)),
+            "#FF0000;#0000FF", "a list joins with ;")
+        expect(
+            ColorExport.json.text(for: colors, spelledAs: ColorFormat.hex.string(for:)),
             "{\n  \"colors\": [\n    \"#FF0000\",\n    \"#0000FF\"\n  ]\n}", "JSON is pretty")
         expect(
-            ColorExport.cssVariables.text(for: colors, format: .hex),
+            ColorExport.cssVariables.text(for: colors, spelledAs: ColorFormat.hex.string(for:)),
             ":root {\n  --color-1: #FF0000;\n  --color-2: #0000FF;\n}", "variables number from 1")
         expect(
-            ColorExport.cssClasses.text(for: colors, format: .rgb),
+            ColorExport.cssClasses.text(for: colors, spelledAs: ColorFormat.rgb.string(for:)),
             ".color-1 {\n  color: rgb(255 0 0);\n}\n\n.color-2 {\n  color: rgb(0 0 255);\n}",
             "classes use the chosen format")
     }

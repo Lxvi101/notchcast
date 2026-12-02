@@ -350,9 +350,10 @@ each side of a `/` is counted separately, or `rgb(0 255 / 0.5)` reads an alpha a
 `Double` also parses `nan`, `inf` and Swift literals CSS never writes, and every notation ends in
 an `Int(_:)` that traps on a non-finite value, so the reject sits at the parse boundary.
 
-`ColorFormat` offers four notations: hex, `rgba()`, `hsl()` and `oklch()`, plus the two spellings
-named for their alpha, which `offered(for:)` drops from an opaque colour: six rows at most, four
-for an opaque one. The digits themselves are `ColorDigits`, private to that file: writing a colour
+`ColorFormat.clipboardFormats` are the four notations offered here: hex, `rgba()`, `hsl()` and
+`oklch()`, plus the two spellings named for their alpha, which `offered(for:)` drops from an opaque
+colour: six rows at most, four for an opaque one. `ColorFormat`'s other cases are Color Picker's
+copy formats ([color-picker.md](color-picker.md)), offered there and never here. The digits themselves are `ColorDigits`, private to that file: writing a colour
 is the format's business, not the value's. The rest of CSS Color 4 (the space-separated forms,
 `hwb()`, `lab()`, `lch()`, `oklab()`) and the `NSColor`/`UIColor`/SwiftUI spellings were all built
 and then removed: they
@@ -363,7 +364,8 @@ offered notation and re-parses it, bar `oklch()`: it states fewer digits than th
 sweep compares to.
 
 `ColorSpaces.swift` holds Oklab and its polar form, both ways: matrices and cube roots, no tables.
-Oklab is private to it: `oklch()` is the one thing it exists for. A neutral is stated with no hue at
+It also holds CIE Lab/LCH, Display P3 and HSV for Color Picker, and Color Picker's name lookup
+measures distance in its Oklab. A neutral is stated with no hue at
 all, since `atan2` over two rounding errors still names a direction.
 
 The notations are a menu of their own under the launcher card, and **nowhere else**: a history

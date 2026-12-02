@@ -109,7 +109,9 @@ enum ColorInput {
 
     /// A plain number, or a percentage of `percentOf`; `bare` divides a unitless one.
     private static func number(_ text: String, percentOf whole: Double, bare: Double = 1) -> Double? {
-        guard text.allSatisfy({ $0.isASCII && ($0.isNumber || ".-+%e".contains($0)) }) else { return nil }
+        guard text.allSatisfy({ $0.isASCII && ($0.isNumber || ".-+%e".contains($0)) }) else {
+            return nil
+        }
         if text.hasSuffix("%") {
             return Double(text.dropLast()).flatMap { $0.isFinite ? $0 / 100 * whole : nil }
         }

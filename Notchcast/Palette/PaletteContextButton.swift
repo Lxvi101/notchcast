@@ -52,6 +52,11 @@ private extension PaletteMode {
         case .snippets: .searchSnippets
         case .snippetEditor: .createSnippet
         case .dictionary: .define
+        case .colors: .organizeColors
+        case .convertColor: .convertColor
+        case .colorNames: .colorNames
+        case .extractedColors: .extractColors
+        case .generateColors: .generateColors
         }
     }
 }

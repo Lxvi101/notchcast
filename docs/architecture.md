@@ -32,6 +32,7 @@ Independently of the folder tree, every mature subsystem has converged on the sa
 │ MeetingLink · MeetingEvent · UpcomingWindow · MeetingDay · MenuBarSummary  │
 │ AutoJoinPolicy · EventDraft · SupportReminderSchedule ·                    │
 │ MenuSearch{Item,Shortcut,Query,TreeNode,SnapshotPolicy,Target} ·           │
+│ ColorPicker/Model/* ·                                                      │
 │ WindowSwitch{Entry,Order,Query}                                            │
 └──────────────────────────────────┬─────────────────────────────────────────┘
                                    │ consumed by
@@ -139,9 +140,9 @@ store starts the helper on demand and reaps it after the selected idle delay or 
 `NotchcastLaunch` (`@main`) pins the interface language, then runs `NotchcastApp`, which declares
 only two `MenuBarExtra` scenes: Notchcast's own item and the
 calendar's, each inserted by one preference and independent of the other; everything else visible is
-driven imperatively from AppKit. Notes' item and the AI usage gauge are `NSStatusItem`s their
-coordinators add and remove (`NotesCoordinator`, `PlanUsageCoordinator`), since a gauge drawn per
-read and a menu of hosted rows are AppKit's to own. Extension menu extras are dynamic
+driven imperatively from AppKit. Notes' item, the AI usage gauge and Color Picker's item are
+`NSStatusItem`s their coordinators add and remove (`NotesCoordinator`, `PlanUsageCoordinator`,
+`ColorPickerCoordinator`), since a gauge drawn per read and a menu of hosted rows are AppKit's to own. Extension menu extras are dynamic
 `NSStatusItem`s owned entirely by `Features/Extensions/`, through `ExtensionManager`, with no scene
 or lifecycle wiring in the core.
 

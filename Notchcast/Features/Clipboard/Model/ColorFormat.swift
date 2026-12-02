@@ -48,8 +48,10 @@ enum ColorFormat: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .hex: return ColorDigits.hex(color, includingAlpha: false)
         case .hexWithAlpha: return ColorDigits.hex(color, includingAlpha: true)
-        case .hexLowercase: return ColorDigits.hex(color, includingAlpha: color.hasAlpha).lowercased()
-        case .hexNoPrefix: return String(ColorDigits.hex(color, includingAlpha: color.hasAlpha).dropFirst())
+        case .hexLowercase:
+            return ColorDigits.hex(color, includingAlpha: color.hasAlpha).lowercased()
+        case .hexNoPrefix:
+            return String(ColorDigits.hex(color, includingAlpha: color.hasAlpha).dropFirst())
         case .rgb:
             return "rgb(\(ColorDigits.channel(color.red)) \(ColorDigits.channel(color.green)) "
                 + "\(ColorDigits.channel(color.blue))\(ColorDigits.slashAlpha(color)))"

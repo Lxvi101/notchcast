@@ -154,6 +154,11 @@ enum SettingsFileSchema {
         case .emojiSkinTone: return bind(settings, \.emojiSkinTone)
         case .emojiGridColumns: return bind(settings, \.emojiGridColumns)
         case .emojiCommands: return launcher.commandsBinding(for: key, owner: .emoji)
+        case .colorPickerFormat:
+            return bind(settings, \.colorPickerFormat) { ColorFormat.pickerFormats.contains($0) ? $0 : nil }
+        case .colorPickerShowsColorName: return bind(settings, \.colorPickerShowsColorName)
+        case .colorPickerShowsInMenuBar: return bind(settings, \.colorPickerShowsInMenuBar)
+        case .colorPickerCommands: return launcher.commandsBinding(for: key, owner: .colorPicker)
         case .calendarShowInLauncher: return bind(settings, \.calendarShowInLauncher)
         case .calendarLauncherLimit: return bind(settings, \.calendarLauncherLimit)
         case .calendarSpan: return bind(settings, \.calendarSpan)
@@ -194,6 +199,7 @@ extension ClipboardDefaultAction: SettingsFileRawValue {}
 extension SnippetDefaultAction: SettingsFileRawValue {}
 extension EmojiSkinTone: SettingsFileRawValue {}
 extension EmojiGridColumns: SettingsFileRawValue {}
+extension ColorFormat: SettingsFileRawValue {}
 extension DictationModel: SettingsFileRawValue {}
 extension DictationMode: SettingsFileRawValue {}
 extension DictationDestination: SettingsFileRawValue {}

@@ -199,6 +199,22 @@ final class LauncherCoordinator {
             Task { await core.cameraCoordinator.show() }
         case .define:
             core.dictionaryCoordinator.show()
+        case .pickColor:
+            Task { await core.colorPickerCoordinator.pickColor() }
+        case .extractColors:
+            core.colorPickerCoordinator.extractFromFinderSelection()
+        case .organizeColors:
+            core.colorPickerCoordinator.showLibrary(.all)
+        case .favoriteColors:
+            core.colorPickerCoordinator.showLibrary(.favorites)
+        case .colorNames:
+            core.colorPickerCoordinator.showNames()
+        case .colorWheel:
+            core.colorPickerCoordinator.showWheel()
+        case .convertColor:
+            core.colorPickerCoordinator.showConvert()
+        case .generateColors:
+            core.colorPickerCoordinator.showGenerate()
         case .openInBrowser, .runShellCommand:
             break  // Query-driven: each runs where the typed text is, never through this funnel.
         case .joinNextMeeting:

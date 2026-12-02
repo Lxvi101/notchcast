@@ -206,6 +206,19 @@ final class AppSettings {
         didSet { defaults.set(emojiGridColumns.rawValue, forKey: Key.emojiGridColumns.rawValue) }
     }
 
+    /// How Color Picker writes a colour it copies; plain hex keeps alpha when there is some.
+    var colorPickerFormat: ColorFormat {
+        didSet { defaults.set(colorPickerFormat.rawValue, forKey: Key.colorPickerFormat.rawValue) }
+    }
+
+    var colorPickerShowsColorName: Bool {
+        didSet { defaults.set(colorPickerShowsColorName, forKey: Key.colorPickerShowsColorName.rawValue) }
+    }
+
+    var colorPickerShowsInMenuBar: Bool {
+        didSet { defaults.set(colorPickerShowsInMenuBar, forKey: Key.colorPickerShowsInMenuBar.rawValue) }
+    }
+
     /// How long a closed palette keeps its state before popping back to the root launcher.
     var popToRootTimeout: PopToRootTimeout {
         didSet { defaults.set(popToRootTimeout.rawValue, forKey: Key.popToRootTimeout.rawValue) }
@@ -741,6 +754,9 @@ final class AppSettings {
         case .hyperKeySecureInputCompatibility: adopt(\.hyperKeySecureInputCompatibility, from: stored)
         case .emojiSkinTone: adopt(\.emojiSkinTone, from: stored)
         case .emojiGridColumns: adopt(\.emojiGridColumns, from: stored)
+        case .colorPickerFormat: adopt(\.colorPickerFormat, from: stored)
+        case .colorPickerShowsColorName: adopt(\.colorPickerShowsColorName, from: stored)
+        case .colorPickerShowsInMenuBar: adopt(\.colorPickerShowsInMenuBar, from: stored)
         case .showInMenuBar: adopt(\.showInMenuBar, from: stored)
         case .automaticallyCheckForUpdates: adopt(\.automaticallyCheckForUpdates, from: stored)
         case .popToRootTimeout: adopt(\.popToRootTimeout, from: stored)
@@ -906,6 +922,12 @@ final class AppSettings {
         emojiGridColumns =
             EmojiGridColumns(rawValue: defaults.integer(forKey: Key.emojiGridColumns.rawValue))
             ?? .default
+        colorPickerFormat =
+            defaults.string(forKey: Key.colorPickerFormat.rawValue)
+            .flatMap(ColorFormat.init(rawValue:)).flatMap { ColorFormat.pickerFormats.contains($0) ? $0 : nil }
+            ?? .hex
+        colorPickerShowsColorName = defaults.bool(forKey: Key.colorPickerShowsColorName.rawValue)
+        colorPickerShowsInMenuBar = defaults.bool(forKey: Key.colorPickerShowsInMenuBar.rawValue)
         popToRootTimeout =
             PopToRootTimeout(rawValue: defaults.integer(forKey: Key.popToRootTimeout.rawValue))
             ?? .immediately

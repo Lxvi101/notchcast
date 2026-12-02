@@ -225,6 +225,8 @@ final class AppCore {
     @ObservationIgnored private(set) lazy var cameraCoordinator = CameraCoordinator(core: self)
     @ObservationIgnored private(set) lazy var dictionaryCoordinator = DictionaryCoordinator(
         paletteCoordinator: paletteCoordinator)
+    @ObservationIgnored private(set) lazy var colorPickerCoordinator = ColorPickerCoordinator(
+        settings: settings, appIndex: appIndex, paletteCoordinator: paletteCoordinator, core: self)
     @ObservationIgnored private(set) lazy var updateCoordinator = UpdateCoordinator(
         store: updateChecker, core: self)
     @ObservationIgnored private(set) lazy var supportCoordinator = SupportCoordinator(
@@ -321,6 +323,7 @@ final class AppCore {
             aiChatCoordinator.applyEnabled()
             planUsageCoordinator.applyEnabled()
             mcpCoordinator.applyEnabled()
+            applyColorPickerPresence()
             customQuickActions.onChange = { [weak self] _ in
                 self?.quickActionCoordinator.applyCustomQuickActionsPresence()
             }
@@ -750,6 +753,12 @@ final class AppCore {
 
     // MARK: - Feature switches
 
+    /// The coordinator reads no file until a colour is used, so building it here costs nothing.
+    private func applyColorPickerPresence() {
+        colorPickerCoordinator.applyMenuBarItem()
+        colorPickerCoordinator.applyAIPresence()
+    }
+
     /// Both roles: what a shown surface or a recorder's conflict check reads.
     private func observeSharedSettings() {
         track({ _ = $0.appearance }, reproject: { $0.applyAppearance() })
@@ -822,6 +831,11 @@ final class AppCore {
         track({ _ = $0.notesEnabled }, reproject: { $0.notesCoordinator.applyEnabled() })
         track(
             { _ = $0.notesShowsInMenuBar }, reproject: { $0.notesCoordinator.applyMenuBarItem() })
+        track(
+            {
+                _ = $0.colorPickerShowsInMenuBar
+                _ = $0.aiEnabled
+            }, reproject: { $0.applyColorPickerPresence() })
         track({ _ = $0.aiEnabled }, reproject: { $0.aiChatCoordinator.applyEnabled() })
         track({ _ = $0.aiEnabled }, reproject: { $0.planUsageCoordinator.applyEnabled() })
         track(
@@ -1138,5 +1152,14 @@ final class AppCore {
 
     func editClipboardText(_ text: String) async -> String? {
         await dialogs.editClipboardText(text)
+    }
+
+    func askText(
+        title: String, message: String? = nil, placeholder: String, text: String = "",
+        confirmTitle: String
+    ) async -> String? {
+        await dialogs.askText(
+            title: title, message: message, placeholder: placeholder, text: text,
+            confirmTitle: confirmTitle)
     }
 }

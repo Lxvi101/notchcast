@@ -26,8 +26,8 @@ enum ColorExport: CaseIterable, Sendable {
         }
     }
 
-    func text(for colors: [ColorValue], format: ColorFormat) -> String {
-        let values = colors.map { format.string(for: $0) }
+    func text(for colors: [ColorValue], spelledAs spell: (ColorValue) -> String) -> String {
+        let values = colors.map(spell)
         switch self {
         case .list:
             return values.joined(separator: ";")

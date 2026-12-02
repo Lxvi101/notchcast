@@ -105,6 +105,9 @@ extension SettingsAnchor {
     static let emojiCommands = Self(tab: .emoji, title: "Commands")
     static let emojiAppearance = Self(tab: .emoji, title: "Appearance")
 
+    static let colorPickerCommands = Self(tab: .colorPicker, title: "Commands")
+    static let colorPickerOptions = Self(tab: .colorPicker, title: "Options")
+
     static let calendarCalendar = Self(tab: .calendar, title: "Calendar")
     static let calendarCommands = Self(tab: .calendar, title: "Commands")
     static let calendarJoining = Self(tab: .calendar, title: "Joining")
