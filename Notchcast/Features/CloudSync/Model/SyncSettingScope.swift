@@ -41,7 +41,7 @@ enum SyncSettingScope {
             .dictationShortcut, .fileSearchCommands, .notesCommands, .snippetsCommands,
             .navigationCommands, .windowShortcuts, .windowAliases, .windowManagementCommands,
             .clipboardCommands, .emojiCommands, .calendarCommands, .portsCommands,
-            .keepAwakeCommands:
+            .keepAwakeCommands, .colorPickerCommands:
             .hotkeysAndAliases
         case .automaticallyCheckForUpdates, .popToRootTimeout, .escapeKeyBehavior,
             .autoSwitchInputSource, .supportReminders, .openOnCursorScreen, .paletteDraggable,
@@ -64,7 +64,8 @@ enum SyncSettingScope {
             .portKillSignal, .portPrimaryAction, .portsShowInMenuBar, .portNames,
             .keepAwakePreventsDisplaySleep, .keepAwakeAllowsScreenSaver, .keepAwakePreventsSystemSleep,
             .keepAwakePreventsDiskSleep, .keepAwakePreventsSleepOnAC, .keepAwakeMenuBar,
-            .keepAwakeMenuBarIcon, .keepAwakeStartsOnLaunch, .keepAwakeStopPausesSchedules:
+            .keepAwakeMenuBarIcon, .keepAwakeStartsOnLaunch, .keepAwakeStopPausesSchedules,
+            .colorPickerFormat, .colorPickerShowsColorName, .colorPickerShowsInMenuBar:
             .otherSettings
         }
     }

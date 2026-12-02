@@ -111,6 +111,8 @@ extension SettingsAnchor {
     static let keepAwakeWhileCaffeinated = Self(tab: .keepAwake, title: "While Caffeinated")
     static let keepAwakeMenuBar = Self(tab: .keepAwake, title: "Menu Bar")
     static let keepAwakeBehavior = Self(tab: .keepAwake, title: "Behavior")
+    static let colorPickerCommands = Self(tab: .colorPicker, title: "Commands")
+    static let colorPickerOptions = Self(tab: .colorPicker, title: "Options")
 
     static let calendarCalendar = Self(tab: .calendar, title: "Calendar")
     static let calendarCommands = Self(tab: .calendar, title: "Commands")

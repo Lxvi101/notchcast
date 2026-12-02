@@ -140,6 +140,10 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case keepAwakeStartsOnLaunch = "keepAwake.startsOnLaunch"
     case keepAwakeStopPausesSchedules = "keepAwake.stopPausesSchedules"
     case keepAwakeCommands = "keepAwake.commands"
+    case colorPickerFormat = "colorPicker.format"
+    case colorPickerShowsColorName = "colorPicker.showsColorName"
+    case colorPickerShowsInMenuBar = "colorPicker.showsInMenuBar"
+    case colorPickerCommands = "colorPicker.commands"
     case extensionsShowInLauncher = "extensions.showInLauncher"
 
     var section: String { String(rawValue.prefix { $0 != "." }) }

@@ -58,6 +58,11 @@ private extension PaletteMode {
         case .caffeinateUntil: .caffeinateUntil
         case .caffeinateWhile: .caffeinateWhile
         case .caffeinationSchedules: .scheduleCaffeination
+        case .colors: .organizeColors
+        case .convertColor: .convertColor
+        case .colorNames: .colorNames
+        case .extractedColors: .extractColors
+        case .generateColors: .generateColors
         }
     }
 }

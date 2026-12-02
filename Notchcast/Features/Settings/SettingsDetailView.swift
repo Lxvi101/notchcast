@@ -28,6 +28,7 @@ struct SettingsDetailView: View {
             case .emoji: EmojiSettingsView()
             case .ports: PortsSettingsView()
             case .keepAwake: KeepAwakeSettingsView()
+            case .colorPicker: ColorPickerSettingsView()
             case .calendar: CalendarSettingsView()
             case .extensions: ExtensionsSettingsView()
             case .permissions: PermissionsSettingsView()

@@ -52,6 +52,8 @@ struct DialogView: View {
                     SnippetArgumentFields(
                         state: arguments, onSubmit: { onChoose(request.defaultIndex) })
                 case .clipboardText(let state): ClipboardEditField(state: state)
+                case .text(let state):
+                    DialogTextPrompt(state: state, onSubmit: { onChoose(request.defaultIndex) })
                 case nil: EmptyView()
                 }
             }

@@ -108,8 +108,8 @@ enum SettingsSearchCatalog {
     static let entries: [SettingsSearchEntry] =
         general + iCloudSync + applications + systemSettings + systemActions + commands + quicklinks
         + appleShortcuts + fallbacks + clipboard + snippets + fileSearch + windowManagement
-        + navigation + notes + calendar + emoji + ports + keepAwake + ai + quickActions + dictation
-        + extensions + permissions + backup + about
+        + navigation + notes + calendar + emoji + ports + keepAwake + colorPicker + ai + quickActions
+        + dictation + extensions + permissions + backup + about
 
     private static let general: [SettingsSearchEntry] = [
         .init(pane: .general, keywords: ["preferences", "settings"]),
@@ -620,6 +620,24 @@ enum SettingsSearchCatalog {
         .init(
             .keepAwakeBehavior, "Decaffeinate pauses a running schedule",
             keywords: ["schedule", "pause", "stop"])
+    ]
+
+    private static let colorPicker: [SettingsSearchEntry] = [
+        .init(
+            pane: .colorPicker,
+            keywords: ["eyedropper", "colour", "hex", "rgb", "swatch", "palette"]),
+        .init(
+            group: .colorPickerCommands, "Color Picker commands",
+            keywords: ["shortcut", "hotkey", "pick color", "organize colors", "convert"]),
+        .init(
+            .colorPickerOptions, "Color Format",
+            keywords: ["hex", "rgb", "hsl", "oklch", "lch", "p3", "notation", "copy"]),
+        .init(
+            .colorPickerOptions, "Show Color Name After Picking",
+            keywords: ["name", "hud", "confirmation"]),
+        .init(
+            .colorPickerOptions, "Show in Menu Bar",
+            keywords: ["status bar", "menu bar icon", "status item", "favorites", "recent"])
     ]
 
     private static let calendar: [SettingsSearchEntry] = [

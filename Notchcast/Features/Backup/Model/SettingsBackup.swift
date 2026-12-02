@@ -31,6 +31,9 @@ struct SettingsBackup: Codable {
         var hyperKeySecureInputCompatibility: Bool?
         var emojiSkinTone: String?
         var emojiGridColumns: Int?
+        var colorPickerFormat: String?
+        var colorPickerShowsColorName: Bool?
+        var colorPickerShowsInMenuBar: Bool?
         var showInMenuBar: Bool?
         var automaticallyCheckForUpdates: Bool?
         var popToRootSeconds: Int?

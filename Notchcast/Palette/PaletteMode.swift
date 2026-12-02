@@ -31,6 +31,11 @@ enum PaletteMode: String, CaseIterable, Identifiable {
     case caffeinateUntil
     case caffeinateWhile
     case caffeinationSchedules
+    case colors
+    case convertColor
+    case colorNames
+    case extractedColors
+    case generateColors
     case extensionCommand
 
     var id: String { rawValue }
@@ -67,6 +72,11 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .caffeinateUntil: return "clock"
         case .caffeinateWhile: return "app.badge.checkmark"
         case .caffeinationSchedules: return "calendar.badge.clock"
+        case .colors: return "swatchpalette"
+        case .convertColor: return "arrow.triangle.2.circlepath"
+        case .colorNames: return "tag"
+        case .extractedColors: return "photo"
+        case .generateColors: return "paintbrush.pointed"
         case .extensionCommand: return "puzzlepiece.extension"
         }
     }
@@ -103,6 +113,11 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .caffeinateWhile: return String(localized: "Search running apps…")
         case .caffeinationSchedules:
             return String(localized: "Type days and times, like Weekdays 9:00 to 17:00…")
+        case .colors: return String(localized: "Search colors…")
+        case .convertColor: return String(localized: "Type or paste a color…")
+        case .colorNames: return String(localized: "Type a color to name, like #FF6363…")
+        case .extractedColors: return String(localized: "Filter colors…")
+        case .generateColors: return String(localized: "Describe a palette…")
         // Replaced by the command's own `searchBarPlaceholder` whenever it declares one.
         case .extensionCommand: return String(localized: "Search…")
         }

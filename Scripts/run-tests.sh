@@ -385,6 +385,10 @@ run DictionaryTests        Notchcast/Features/Dictionary/Model/DictionaryEntry.s
                            Notchcast/Features/Dictionary/Model/DictionaryMarkup.swift
 run PortManagerTests       Notchcast/Features/Ports/Model/*.swift
 run KeepAwakeTests         Notchcast/Features/KeepAwake/Model/*.swift
+run ColorPickerTests       Notchcast/Features/ColorPicker/Model/*.swift \
+                           Notchcast/Features/Clipboard/Model/ColorValue.swift \
+                           Notchcast/Features/Clipboard/Model/ColorFormat.swift \
+                           Notchcast/Features/Clipboard/Model/ColorSpaces.swift
 run DictationTests         Notchcast/Features/Dictation/Model/DictationModel.swift Notchcast/Features/Dictation/Model/DictationIdleRelease.swift Notchcast/Features/Dictation/Model/DictationLanguage.swift Notchcast/Features/Dictation/Model/DictationTextFormatter.swift
 run DictationCueTests      Notchcast/Features/Dictation/Service/DictationCueRunner.swift
 run DictationFieldTests    Notchcast/Features/Dictation/Model/DictationModel.swift \

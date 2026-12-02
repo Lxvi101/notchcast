@@ -48,7 +48,7 @@ struct SettingsFileTests {
                 "systemSettings", "systemActions", "commands", "quicklinks", "appleShortcuts", "ai",
                 "quickActions", "dictation", "fileSearch", "notes", "snippets", "navigation",
                 "windowManagement", "clipboard", "emoji", "calendar", "ports", "keepAwake",
-                "extensions"
+                "colorPicker", "extensions"
             ])
 
         // A file that could switch one of these on would grant what only the app may ask for.

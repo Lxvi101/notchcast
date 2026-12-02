@@ -72,6 +72,11 @@ extension SettingsTab {
                 .caffeinate, .decaffeinate, .toggleCaffeinate, .caffeinateFor, .caffeinateUntil,
                 .caffeinateWhile, .scheduleCaffeination, .caffeinateStatus
             ]
+        case .colorPicker:
+            [
+                .pickColor, .organizeColors, .favoriteColors, .convertColor, .colorNames,
+                .extractColors, .colorWheel, .generateColors
+            ]
         case .calendar:
             [.joinNextMeeting, .mySchedule, .createEvent, .copyMeetingLink, .openInCalendar]
         case .ports: [.openPorts, .killListeningProcess, .namedPorts]

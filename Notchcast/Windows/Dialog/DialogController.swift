@@ -107,6 +107,22 @@ final class DialogController: NSObject, NSWindowDelegate {
         return state.text
     }
 
+    /// Nil when cancelled; the text comes back as typed, for the caller to trim or validate.
+    func askText(
+        title: String, message: String?, placeholder: String, text: String, confirmTitle: String
+    ) async -> String? {
+        let state = DialogTextState(text: text, placeholder: placeholder)
+        let request = DialogRequest(
+            title: title, message: message, symbol: nil,
+            actions: [
+                DialogAction(title: confirmTitle),
+                DialogAction(title: String(localized: "Cancel"), role: .cancel)
+            ],
+            defaultIndex: 0, cancelIndex: 1, accessory: .text(state))
+        guard await present(request) == 0 else { return nil }
+        return state.text
+    }
+
     private func present(_ request: DialogRequest) async -> Int {
         guard continuation == nil else { return request.cancelIndex }
         return await withCheckedContinuation { continuation in
@@ -114,7 +130,7 @@ final class DialogController: NSObject, NSWindowDelegate {
             onPresentationChanged(true)
             let width =
                 switch request.accessory {
-                case nil, .volume: metrics.size.dialogCompactWidth
+                case nil, .volume, .text: metrics.size.dialogCompactWidth
                 case .snippetArguments(let arguments) where arguments.asksOnlyForChoices:
                     metrics.size.dialogCompactWidth
                 case .snippetArguments, .clipboardText: metrics.size.dialogWidth
