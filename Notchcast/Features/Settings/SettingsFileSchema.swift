@@ -167,6 +167,9 @@ enum SettingsFileSchema {
         case .calendarMenuBarHidesWhenEmpty: return bind(settings, \.calendarMenuBarHidesWhenEmpty)
         case .hideCurrentEvent: return bind(settings, \.hideCurrentEvent)
         case .calendarCommands: return launcher.commandsBinding(for: key, owner: .calendar)
+        case .skillsDisablesTelemetry: return bind(settings, \.skillsDisablesTelemetry)
+        case .skillsDefaultAgents: return bind(settings, \.skillsDefaultAgents)
+        case .skillsCommands: return launcher.commandsBinding(for: key, owner: .skills)
         case .extensionsShowInLauncher: return bind(settings, \.extensionsShowInLauncher)
         }
     }

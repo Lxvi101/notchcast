@@ -305,6 +305,8 @@ final class DeepLinkCoordinator {
         case .searchQuicklinks: paletteCoordinator.togglePalette(mode: .quicklinks, seeding: text)
         case .searchFiles: core.fileSearchCoordinator.show(query: text)
         case .define: core.dictionaryCoordinator.show(term: text)
+        case .searchSkills: core.skillsCoordinator.showSearch(query: text)
+        case .inspectAgentPackage: core.skillsCoordinator.showPackageInspector(path: text)
         case .quickAI: core.quickAICoordinator.show(draft: text)
         case .searchSnippets: core.snippetCoordinator.showSnippets(query: text)
         case .searchCustomCommands: core.customCommandCoordinator.showCustomCommands(query: text)

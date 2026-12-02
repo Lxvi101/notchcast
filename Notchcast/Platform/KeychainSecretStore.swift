@@ -14,6 +14,7 @@ struct KeychainSecretStore: Sendable {
     static let aiRequestHeaders = KeychainSecretStore(scope: "ai-request-headers")
     static let mcpSecrets = KeychainSecretStore(scope: "mcp-secrets")
     static let installedAIEnvironment = KeychainSecretStore(scope: "installed-ai-environment")
+    static let skillsGitHubToken = KeychainSecretStore(scope: "skills-github-token")
 
     init(scope: String, bundleIdentifier: String? = Bundle.main.bundleIdentifier) {
         service = "\(bundleIdentifier ?? "dev.levi.XNotch.Notchcast").\(scope)"

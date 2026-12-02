@@ -22,6 +22,10 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     case createCustomCommand = "command:create-custom-command"
     case searchCustomCommands = "command:search-custom-commands"
     case define = "command:define"
+    case searchSkills = "command:search-skills"
+    case manageSkills = "command:manage-skills"
+    case managePlugins = "command:manage-plugins"
+    case inspectAgentPackage = "command:inspect-agent-package"
     case joinNextMeeting = "command:join-next-meeting"
     case mySchedule = "command:my-schedule"
     case createEvent = "command:create-event"
@@ -99,6 +103,10 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .createCustomCommand: return "Create Custom Command"
         case .searchCustomCommands: return "Search Custom Commands"
         case .define: return "Define Word"
+        case .searchSkills: return "Search Skills"
+        case .manageSkills: return "Manage Skills"
+        case .managePlugins: return "Manage Plugins"
+        case .inspectAgentPackage: return "Inspect Agent Package"
         case .joinNextMeeting: return "Join Next Meeting"
         case .mySchedule: return "My Schedule"
         case .createEvent: return "Create Event"
@@ -149,6 +157,10 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .openInBrowser: return "globe"
         case .runShellCommand, .createCustomCommand, .searchCustomCommands: return "terminal.fill"
         case .define: return "book.closed.fill"
+        case .searchSkills: return "sparkle.magnifyingglass"
+        case .manageSkills: return "hammer.fill"
+        case .managePlugins: return "shippingbox.fill"
+        case .inspectAgentPackage: return "checkmark.seal.fill"
         case .joinNextMeeting: return "video.fill"
         case .mySchedule: return "calendar"
         case .createEvent: return "calendar.badge.plus"
@@ -186,7 +198,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .fixGrammar, .rewrite, .translate, .summarize, .clipboardHistory, .pasteSequentially:
             return .indigo
         case .calculatorHistory, .checkForUpdates: return .green
-        case .searchEmoji: return .orange
+        case .searchEmoji, .searchSkills, .manageSkills, .managePlugins, .inspectAgentPackage: return .orange
         case .searchFiles, .openInBrowser, .createQuicklink, .searchQuicklinks, .importQuicklinks,
             .exportQuicklinks:
             return .blue

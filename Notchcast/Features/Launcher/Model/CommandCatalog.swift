@@ -67,6 +67,7 @@ extension SettingsTab {
             ]
         case .clipboard: [.clipboardHistory, .pasteSequentially]
         case .emoji: [.searchEmoji]
+        case .skills: [.searchSkills, .manageSkills, .managePlugins, .inspectAgentPackage]
         case .calendar:
             [.joinNextMeeting, .mySchedule, .createEvent, .copyMeetingLink, .openInCalendar]
         default: []

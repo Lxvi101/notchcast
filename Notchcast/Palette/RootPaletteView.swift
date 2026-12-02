@@ -129,6 +129,9 @@ struct RootPaletteView: View {
                 vm: vm, openActions: openActions, metrics: metrics)
         case .dictionary:
             return DictionaryScreen(session: dictionary, core: core, vm: vm)
+        case .skillSearch, .skillDetail, .skillInstall, .installedSkills, .agentPlugins, .agentPackage:
+            return core.skillsCoordinator.screen(
+                for: vm.mode, vm: vm, metrics: metrics, openActions: openActions)
         case .calculatorHistory:
             return CalculatorHistoryScreen(
                 history: calcHistory, currencyRates: currencyRates, core: core, vm: vm,
@@ -443,6 +446,9 @@ struct RootPaletteView: View {
                 if vm.mode == .fileSearch { fileSearch.search(vm.query, filter: vm.fileSearchFilter) }
                 if vm.mode == .launcher { core.fileSearchCoordinator.searchFromLauncher(vm.query) }
                 if vm.mode == .dictionary { dictionary.lookUp(vm.query) }
+                if SkillsCoordinator.modes.contains(vm.mode) {
+                    core.skillsCoordinator.queryChanged(vm.query, in: vm.mode)
+                }
                 if vm.mode == .menuSearch { menuSearch.filter(vm.query) }
                 if vm.mode == .switchWindows { windowSwitch.filter(vm.query) }
                 // A command that took over the search text filters its own list.
@@ -487,6 +493,7 @@ struct RootPaletteView: View {
                 } else {
                     dictionary.reset()
                 }
+                core.skillsCoordinator.modeChanged(to: vm.mode, query: vm.query)
                 if vm.mode != .menuSearch { menuSearch.reset() }
                 if vm.mode != .switchWindows { windowSwitch.reset() }
                 if vm.mode != .meetingDetails { calendarStore.clearDetails() }

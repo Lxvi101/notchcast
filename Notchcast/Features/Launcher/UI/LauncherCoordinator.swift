@@ -199,6 +199,14 @@ final class LauncherCoordinator {
             Task { await core.cameraCoordinator.show() }
         case .define:
             core.dictionaryCoordinator.show()
+        case .searchSkills:
+            core.skillsCoordinator.showSearch()
+        case .manageSkills:
+            core.skillsCoordinator.showInstalledSkills()
+        case .managePlugins:
+            core.skillsCoordinator.showPlugins()
+        case .inspectAgentPackage:
+            core.skillsCoordinator.showPackageInspector()
         case .openInBrowser, .runShellCommand:
             break  // Query-driven: each runs where the typed text is, never through this funnel.
         case .joinNextMeeting:

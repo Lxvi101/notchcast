@@ -25,6 +25,14 @@ enum PaletteMode: String, CaseIterable, Identifiable {
     case snippets
     case snippetEditor
     case dictionary
+    case skillSearch
+    /// One registry skill's page, pushed from Search Skills.
+    case skillDetail
+    /// Choosing the agents a skill installs for.
+    case skillInstall
+    case installedSkills
+    case agentPlugins
+    case agentPackage
     case extensionCommand
 
     var id: String { rawValue }
@@ -55,6 +63,10 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .quicklinks, .quicklinkEditor: return Quicklink.sfSymbol
         case .snippets, .snippetEditor: return "curlybraces"
         case .dictionary: return "book.closed"
+        case .skillSearch, .skillDetail, .skillInstall: return "sparkle.magnifyingglass"
+        case .installedSkills: return "hammer"
+        case .agentPlugins: return "shippingbox"
+        case .agentPackage: return "checkmark.seal"
         case .extensionCommand: return "puzzlepiece.extension"
         }
     }
@@ -83,6 +95,12 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .snippets: return String(localized: "Search snippets…")
         case .snippetEditor: return String(localized: "Snippet editor")
         case .dictionary: return String(localized: "Look up a word…")
+        case .skillSearch: return String(localized: "Search skills…")
+        case .skillDetail: return String(localized: "Skill details")
+        case .skillInstall: return String(localized: "Filter agents…")
+        case .installedSkills: return String(localized: "Search installed skills…")
+        case .agentPlugins: return String(localized: "Search installed plugins…")
+        case .agentPackage: return String(localized: "Path to a skill or plugin folder…")
         // Replaced by the command's own `searchBarPlaceholder` whenever it declares one.
         case .extensionCommand: return String(localized: "Search…")
         }

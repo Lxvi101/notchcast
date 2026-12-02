@@ -108,7 +108,8 @@ enum SettingsSearchCatalog {
     static let entries: [SettingsSearchEntry] =
         general + iCloudSync + applications + systemSettings + systemActions + commands + quicklinks
         + appleShortcuts + fallbacks + clipboard + snippets + fileSearch + windowManagement
-        + navigation + notes + calendar + emoji + ai + quickActions + dictation + extensions + permissions
+        + navigation + notes + calendar + emoji + ai + quickActions + skills + dictation + extensions
+        + permissions
         + backup + about
 
     private static let general: [SettingsSearchEntry] = [
@@ -566,6 +567,27 @@ enum SettingsSearchCatalog {
         .init(
             .emojiAppearance, "Column Count",
             keywords: ["columns", "density", "zoom", "six", "eight", "ten"])
+    ]
+
+    private static let skills: [SettingsSearchEntry] = [
+        .init(
+            pane: .skills,
+            keywords: ["agent", "skills.sh", "claude code", "codex", "plugin", "npx", "skill.md"]),
+        .init(
+            group: .skillsCommands, "Skills commands",
+            keywords: ["search", "manage", "plugins", "inspect", "package", "shortcut", "hotkey"]),
+        .init(
+            .skillsCLI, "Custom npx Path",
+            keywords: ["node", "npm", "nvm", "fnm", "volta", "homebrew", "runner"]),
+        .init(
+            .skillsCLI, "Disable Skills CLI Telemetry",
+            keywords: ["privacy", "analytics", "usage data", "tracking"]),
+        .init(
+            .skillsInstalling, "Default Agents",
+            keywords: ["install", "preselect", "claude code", "codex", "cursor"]),
+        .init(
+            .skillsGitHub, "GitHub Personal Access Token",
+            keywords: ["token", "rate limit", "api", "keychain", "stars"])
     ]
 
     private static let calendar: [SettingsSearchEntry] = [

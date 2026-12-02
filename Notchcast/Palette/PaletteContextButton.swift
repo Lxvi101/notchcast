@@ -52,6 +52,10 @@ private extension PaletteMode {
         case .snippets: .searchSnippets
         case .snippetEditor: .createSnippet
         case .dictionary: .define
+        case .skillSearch, .skillDetail, .skillInstall: .searchSkills
+        case .installedSkills: .manageSkills
+        case .agentPlugins: .managePlugins
+        case .agentPackage: .inspectAgentPackage
         }
     }
 }
