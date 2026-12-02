@@ -167,7 +167,7 @@ struct MacTubeScreen: PaletteScreen {
                 atOrigin: selectedID == rows.first?.id, topInset: metrics.spacing.xs,
                 bottomInset: metrics.spacing.md, core: core
             ) { item, selected in
-                AnyView(view(for: item, selected: selected))
+                AnyView(view(for: item, selected: selected).padding(.horizontal, metrics.spacing.md))
             }
         }
     }
@@ -229,7 +229,7 @@ struct MacTubeScreen: PaletteScreen {
         }
         switch lookup {
         case .found(_, let link):
-            return [card(for: link)] + sectioned(rows, count: link.isPlaylist ? link.videos.count : nil)
+            return [card(for: link)] + sectioned(rows, isPlaylist: link.isPlaylist)
         case .failed(_, let failure):
             let card = Item.card(
                 symbol: "exclamationmark.triangle.fill", title: failure.title, detail: failure.message,
@@ -253,7 +253,7 @@ struct MacTubeScreen: PaletteScreen {
     }
 
     /// Headers go above each kind's first row, so a reader sees what a quality row will save.
-    private func sectioned(_ rows: [MacTubeLinkRow], count: Int?) -> [Item] {
+    private func sectioned(_ rows: [MacTubeLinkRow], isPlaylist: Bool) -> [Item] {
         var items: [Item] = []
         var lastKind: MacTubeMediaKind?
         for row in rows {
@@ -264,7 +264,7 @@ struct MacTubeScreen: PaletteScreen {
                 default: nil
                 }
             if let kind, kind != lastKind {
-                items.append(.header(header(for: kind, count: count), isFirst: false))
+                items.append(.header(header(for: kind, isPlaylist: isPlaylist), isFirst: false))
                 lastKind = kind
             }
             items.append(.row(row, isDefault: isDefault(row)))
@@ -272,12 +272,12 @@ struct MacTubeScreen: PaletteScreen {
         return items
     }
 
-    private func header(for kind: MacTubeMediaKind, count: Int?) -> String {
-        switch (kind, count) {
-        case (.video, nil): String(localized: "Save as Video")
-        case (.audio, nil): String(localized: "Save as Audio")
-        case (.video, let count?): String(localized: "Save All \(count) as Video")
-        case (.audio, let count?): String(localized: "Save All \(count) as Audio")
+    private func header(for kind: MacTubeMediaKind, isPlaylist: Bool) -> String {
+        switch (kind, isPlaylist) {
+        case (.video, false): String(localized: "Save as Video")
+        case (.audio, false): String(localized: "Save as Audio")
+        case (.video, true): String(localized: "Save All as Video")
+        case (.audio, true): String(localized: "Save All as Audio")
         }
     }
 

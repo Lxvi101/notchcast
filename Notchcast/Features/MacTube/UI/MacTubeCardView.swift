@@ -36,7 +36,6 @@ struct MacTubeCardView: View {
             RoundedRectangle(cornerRadius: metrics.radius.row, style: .continuous)
                 .strokeBorder(Theme.Colors.cardStroke)
         )
-        .padding(.horizontal, metrics.spacing.md)
         .padding(.bottom, metrics.spacing.xs)
         .accessibilityElement(children: .combine)
     }

@@ -10,8 +10,11 @@ enum MacTubeAudioFormat: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
+        case .mp3: "MP3"
+        case .m4a: "M4A"
+        case .opus: "Opus"
+        case .flac: "FLAC"
         case .original: String(localized: "Original")
-        default: rawValue.uppercased()
         }
     }
 

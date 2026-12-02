@@ -159,8 +159,7 @@ final class MacTubeCoordinator {
             core.showMessage(String(localized: "Downloading \(fresh.count) videos"), tone: .neutral)
         } else {
             core.showMessage(
-                String(localized: "Downloading \(fresh.count) videos, skipping \(skipped) already saved"),
-                tone: .neutral)
+                String(localized: "Skipped \(skipped) already saved; downloading the rest"), tone: .neutral)
         }
         schedule()
     }

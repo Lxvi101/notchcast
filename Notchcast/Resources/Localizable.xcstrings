@@ -3539,6 +3539,16 @@
         }
       }
     },
+    "%@ · %lld of %lld picked" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld of %3$lld picked"
+          }
+        }
+      }
+    },
     "%@ · Hidden" : {
       "localizations" : {
         "de" : {
@@ -4199,6 +4209,9 @@
         }
       }
     },
+    "%@, installed by Notchcast and kept up to date" : {
+
+    },
     "%@, number %lld in the room" : {
       "localizations" : {
         "de" : {
@@ -4422,6 +4435,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@/%@ 在 %@ 处没有 %@ 文件夹。"
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
           }
         }
       }
@@ -9207,6 +9230,9 @@
           }
         }
       }
+    },
+    "%lld in progress" : {
+
     },
     "%lld in reach" : {
       "localizations" : {
@@ -17319,58 +17345,6 @@
         }
       }
     },
-    "A .rayconfig file from Raycast 2.0 or later." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine .rayconfig-Datei aus Raycast 2.0 oder neuer."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un archivo .rayconfig de Raycast 2.0 o posterior."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un fichier .rayconfig de Raycast 2.0 ou version ultérieure."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raycast 2.0以降の.rayconfigファイル。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raycast 2.0 이상의 .rayconfig 파일입니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Um arquivo .rayconfig do Raycast 2.0 ou posterior."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Файл .rayconfig из Raycast 2.0 или новее."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "来自 Raycast 2.0 或更高版本的 .rayconfig 文件。"
-          }
-        }
-      }
-    },
     "A .notchcast file exported from Notchcast." : {
       "localizations" : {
         "de" : {
@@ -17419,6 +17393,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "从 Notchcast 导出的 .notchcast 文件。"
+          }
+        }
+      }
+    },
+    "A .rayconfig file from Raycast 2.0 or later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine .rayconfig-Datei aus Raycast 2.0 oder neuer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un archivo .rayconfig de Raycast 2.0 o posterior."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un fichier .rayconfig de Raycast 2.0 ou version ultérieure."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raycast 2.0以降の.rayconfigファイル。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raycast 2.0 이상의 .rayconfig 파일입니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um arquivo .rayconfig do Raycast 2.0 ou posterior."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл .rayconfig из Raycast 2.0 или новее."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自 Raycast 2.0 或更高版本的 .rayconfig 文件。"
           }
         }
       }
@@ -23186,58 +23212,6 @@
         }
       }
     },
-    "Allow This Chat" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diesen Chat erlauben"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir en este chat"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autoriser cette conversation"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このチャットを許可"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 채팅 허용"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir neste chat"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разрешить для этого чата"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允许此聊天"
-          }
-        }
-      }
-    },
     "Allow Notchcast to control Finder in System Settings › Privacy & Security › Automation, then try again." : {
       "localizations" : {
         "de" : {
@@ -23546,6 +23520,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请在“系统设置”中允许 Notchcast 使用麦克风。"
+          }
+        }
+      }
+    },
+    "Allow This Chat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Chat erlauben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir en este chat"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser cette conversation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このチャットを許可"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 채팅 허용"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir neste chat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить для этого чата"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许此聊天"
           }
         }
       }
@@ -28157,6 +28183,9 @@
         }
       }
     },
+    "Audio Format" : {
+
+    },
     "Authentication" : {
       "localizations" : {
         "de" : {
@@ -29304,6 +29333,9 @@
           }
         }
       }
+    },
+    "Best Available" : {
+
     },
     "Between tiled windows and screen edges." : {
       "localizations" : {
@@ -32290,6 +32322,9 @@
         }
       }
     },
+    "Cancel Download" : {
+
+    },
     "Cancelled" : {
       "localizations" : {
         "de" : {
@@ -34965,6 +35000,12 @@
         }
       }
     },
+    "Choose Videos" : {
+
+    },
+    "Choose Videos…" : {
+
+    },
     "Choose Windows" : {
       "localizations" : {
         "de" : {
@@ -35849,6 +35890,9 @@
         }
       }
     },
+    "Choose the %@ executable MacTube should run." : {
+
+    },
     "Choose the default model on the AI pane." : {
       "localizations" : {
         "de" : {
@@ -36161,6 +36205,9 @@
         }
       }
     },
+    "Choose where MacTube saves downloads." : {
+
+    },
     "Choose windows for %@" : {
       "localizations" : {
         "de" : {
@@ -36264,6 +36311,9 @@
           }
         }
       }
+    },
+    "Chrome’s sign-in couldn’t open this video. Play it in Chrome, then try again." : {
+
     },
     "Clamped" : {
       "comment" : "Calculator answer badge: a value limited to a range",
@@ -36735,6 +36785,9 @@
         }
       }
     },
+    "Clear Finished Downloads" : {
+
+    },
     "Clear History" : {
       "localizations" : {
         "de" : {
@@ -36786,6 +36839,12 @@
           }
         }
       }
+    },
+    "Clear History…" : {
+
+    },
+    "Clear MacTube history?" : {
+
     },
     "Clear Search" : {
       "localizations" : {
@@ -42321,6 +42380,9 @@
         }
       }
     },
+    "Copied link" : {
+
+    },
     "Copied name" : {
       "localizations" : {
         "de" : {
@@ -47691,6 +47753,9 @@
         }
       }
     },
+    "Cuts sponsors, self-promotion and reminders, using SponsorBlock." : {
+
+    },
     "Cycle displays" : {
       "localizations" : {
         "de" : {
@@ -47846,6 +47911,9 @@
           }
         }
       }
+    },
+    "DRM-protected video" : {
+
     },
     "Dark" : {
       "comment" : "Appearance option; also an emoji skin tone",
@@ -51668,6 +51736,18 @@
         }
       }
     },
+    "Download %lld Videos" : {
+
+    },
+    "Download %lld as Audio" : {
+
+    },
+    "Download Audio" : {
+
+    },
+    "Download Video" : {
+
+    },
     "Download a dictation model in Settings" : {
       "localizations" : {
         "de" : {
@@ -51719,6 +51799,9 @@
           }
         }
       }
+    },
+    "Download failed" : {
+
     },
     "Download failed: %@" : {
       "localizations" : {
@@ -51876,6 +51959,25 @@
         }
       }
     },
+    "Downloaded" : {
+
+    },
+    "Downloaded “%@”" : {
+
+    },
+    "Downloading %lld videos" : {
+
+    },
+    "Downloading %lld videos, skipping %lld already saved" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Downloading %1$lld videos, skipping %2$lld already saved"
+          }
+        }
+      }
+    },
     "Downloading model…" : {
       "localizations" : {
         "de" : {
@@ -51928,6 +52030,9 @@
         }
       }
     },
+    "Downloading “%@”" : {
+
+    },
     "Downloading…" : {
       "localizations" : {
         "de" : {
@@ -51979,6 +52084,12 @@
           }
         }
       }
+    },
+    "Downloads" : {
+
+    },
+    "Downloads at Once" : {
+
     },
     "Drag to move the launcher" : {
       "localizations" : {
@@ -53179,6 +53290,7 @@
       }
     },
     "Email" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -53281,6 +53393,15 @@
           }
         }
       }
+    },
+    "Embed Metadata" : {
+
+    },
+    "Embed Thumbnail" : {
+
+    },
+    "Embedding and removing segments need ffmpeg." : {
+
     },
     "Emoji" : {
       "comment" : "Noun used in “Pin %@” / “Unpin %@”",
@@ -54324,6 +54445,9 @@
           }
         }
       }
+    },
+    "Enable MacTube" : {
+
     },
     "Enable Notes" : {
       "localizations" : {
@@ -56146,6 +56270,9 @@
           }
         }
       }
+    },
+    "Enter an address that starts with http:// or https://." : {
+
     },
     "Enter the command that starts this server." : {
       "localizations" : {
@@ -60028,6 +60155,9 @@
         }
       }
     },
+    "Filter videos, or type 1-5, 8 to pick…" : {
+
+    },
     "Filter…" : {
       "localizations" : {
         "de" : {
@@ -60391,6 +60521,9 @@
           }
         }
       }
+    },
+    "Finishing the file…" : {
+
     },
     "First Third" : {
       "localizations" : {
@@ -61121,6 +61254,9 @@
           }
         }
       }
+    },
+    "For videos that need an account. macOS asks before yt-dlp reads Chrome’s cookies." : {
+
     },
     "Force" : {
       "localizations" : {
@@ -62483,6 +62619,9 @@
           }
         }
       }
+    },
+    "GitHub didn’t answer the download. Try again later." : {
+
     },
     "Give the action a name." : {
       "localizations" : {
@@ -70148,6 +70287,9 @@
         }
       }
     },
+    "Install ffmpeg with Homebrew" : {
+
+    },
     "Install from GitHub" : {
       "localizations" : {
         "de" : {
@@ -70251,6 +70393,9 @@
           }
         }
       }
+    },
+    "Install yt-dlp" : {
+
     },
     "Installed" : {
       "localizations" : {
@@ -70669,6 +70814,9 @@
         }
       }
     },
+    "Installing yt-dlp…" : {
+
+    },
     "Installing…" : {
       "localizations" : {
         "de" : {
@@ -70981,6 +71129,9 @@
           }
         }
       }
+    },
+    "Interrupted" : {
+
     },
     "Invalid sign-in response." : {
       "localizations" : {
@@ -71815,6 +71966,9 @@
         }
       }
     },
+    "JavaScript Runtime" : {
+
+    },
     "Join" : {
       "comment" : "Button that joins a video meeting",
       "localizations" : {
@@ -72129,6 +72283,7 @@
       }
     },
     "Join the Notchcast community" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -76250,6 +76405,9 @@
         }
       }
     },
+    "Looking for yt-dlp…" : {
+
+    },
     "Looking up extension…" : {
       "localizations" : {
         "de" : {
@@ -76301,6 +76459,9 @@
           }
         }
       }
+    },
+    "Looking…" : {
+
     },
     "Lost the connection to Notchcast." : {
       "localizations" : {
@@ -76614,6 +76775,24 @@
           }
         }
       }
+    },
+    "MacTube" : {
+
+    },
+    "MacTube Downloads" : {
+
+    },
+    "MacTube Settings…" : {
+
+    },
+    "MacTube commands" : {
+
+    },
+    "MacTube needs yt-dlp" : {
+
+    },
+    "MacTube saves videos, playlists and audio with yt-dlp." : {
+
     },
     "Macs" : {
       "localizations" : {
@@ -82692,6 +82871,9 @@
         }
       }
     },
+    "Never above this; a lower one when it isn’t offered." : {
+
+    },
     "New Chat" : {
       "localizations" : {
         "de" : {
@@ -85137,6 +85319,9 @@
         }
       }
     },
+    "No compatible format" : {
+
+    },
     "No compatible text models were returned." : {
       "localizations" : {
         "de" : {
@@ -85448,6 +85633,15 @@
           }
         }
       }
+    },
+    "No downloadable videos were found at that link." : {
+
+    },
+    "No downloads match" : {
+
+    },
+    "No downloads yet" : {
+
     },
     "No email addresses in clipboard history" : {
       "localizations" : {
@@ -87685,6 +87879,9 @@
         }
       }
     },
+    "No stream matched that quality. Try Best Available or Original audio." : {
+
+    },
     "No symbols match “%@”." : {
       "localizations" : {
         "de" : {
@@ -87996,6 +88193,9 @@
           }
         }
       }
+    },
+    "No videos match" : {
+
     },
     "No windows found" : {
       "localizations" : {
@@ -88309,6 +88509,9 @@
           }
         }
       }
+    },
+    "None found, so YouTube may offer fewer formats. Deno or Node fixes this." : {
+
     },
     "None needed locally" : {
       "localizations" : {
@@ -88727,6 +88930,9 @@
         }
       }
     },
+    "Not a link MacTube can download" : {
+
+    },
     "Not asked yet" : {
       "comment" : "macOS privacy permission status",
       "localizations" : {
@@ -88883,6 +89089,9 @@
           }
         }
       }
+    },
+    "Not found: videos save as single files, and audio as the original." : {
+
     },
     "Not granted" : {
       "comment" : "macOS privacy permission status",
@@ -89041,6 +89250,9 @@
         }
       }
     },
+    "Not picked" : {
+
+    },
     "Not reported yet" : {
       "localizations" : {
         "de" : {
@@ -89193,6 +89405,2095 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未登录"
+          }
+        }
+      }
+    },
+    "Notchcast %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@"
+          }
+        }
+      }
+    },
+    "Notchcast %@ could not be installed. Check for updates to try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@ konnte nicht installiert werden. Suche nach Updates, um es erneut zu versuchen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo instalar Notchcast %@. Busca actualizaciones para volver a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@ n’a pas pu être installé. Recherchez les mises à jour pour réessayer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@ をインストールできませんでした。もう一度アップデートを確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %@을(를) 설치할 수 없습니다. 업데이트를 다시 확인해 보세요."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível instalar o Notchcast %@. Procure atualizações para tentar novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось установить Notchcast %@. Проверьте обновления, чтобы повторить попытку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法安装 Notchcast %@。请检查更新后重试。"
+          }
+        }
+      }
+    },
+    "Notchcast %@ · last synced %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %1$@ · zuletzt synchronisiert %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %1$@ · last synced %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %1$@ · última sincronización %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %1$@ · dernière synchronisation %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %1$@ · 最終同期：%2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %1$@ · 마지막 동기화: %2$@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %1$@ · última sincronização %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %1$@ · последняя синхронизация: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast %1$@ · 上次同步：%2$@"
+          }
+        }
+      }
+    },
+    "Notchcast Needs Accessibility Access" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast benötigt Zugriff auf Bedienungshilfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast necesita acceso a Accesibilidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast a besoin de l’autorisation d’accessibilité"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastにはアクセシビリティのアクセスが必要です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast에 손쉬운 사용 접근 권한 필요"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast precisa de acesso à Acessibilidade"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast требуется доступ к Универсальному доступу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 需要辅助功能访问权限"
+          }
+        }
+      }
+    },
+    "Notchcast Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast-Einstellungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes de Notchcast"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages de Notchcast"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 설정"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes do Notchcast"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки Notchcast"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 设置"
+          }
+        }
+      }
+    },
+    "Notchcast always tells the model to return only the transformed text, and to treat your selection as material rather than as instructions." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast weist das Modell immer an, nur den umgewandelten Text zurückzugeben und deine Auswahl als Material statt als Anweisungen zu behandeln."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast siempre indica al modelo que devuelva solo el texto transformado y trate tu selección como contenido, no como instrucciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast demande toujours au modèle de ne renvoyer que le texte transformé et de traiter votre sélection comme du contenu plutôt que comme des instructions."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは常に、変換後のテキストのみを返し、選択範囲を指示ではなく素材として扱うようにモデルに指示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast는 변환된 텍스트만 반환하고 선택한 내용을 지시가 아닌 처리할 자료로 취급하도록 항상 모델에 요청합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast sempre instrui o modelo a retornar apenas o texto transformado e a tratar sua seleção como material, e não como instruções."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast всегда указывает модели возвращать только преобразованный текст и рассматривать выделенное как материал, а не инструкции."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 始终会告知模型只返回转换后的文本，并将你的所选内容视为素材而非指令。"
+          }
+        }
+      }
+    },
+    "Notchcast can index every folder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast kann jeden Ordner indizieren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast puede indexar todas las carpetas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast peut indexer tous les dossiers."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastはすべてのフォルダのインデックスを作成できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast는 모든 폴더를 인덱싱할 수 있습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast pode indexar todas as pastas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast может индексировать все папки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 可以为每个文件夹建立索引。"
+          }
+        }
+      }
+    },
+    "Notchcast can’t open this link" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast kann diesen Link nicht öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no puede abrir este enlace"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast ne peut pas ouvrir ce lien"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast はこのリンクを開けません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast에서 이 링크를 열 수 없음"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não consegue abrir este link"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не может открыть эту ссылку"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法打开此链接"
+          }
+        }
+      }
+    },
+    "Notchcast can’t uninstall this app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast kann diese App nicht deinstallieren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no puede desinstalar esta app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast ne peut pas désinstaller cette app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastはこのアプリケーションをアンインストールできません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 이 앱을 제거할 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não pode desinstalar este app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не может удалить это приложение."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法卸载此 App。"
+          }
+        }
+      }
+    },
+    "Notchcast could not be replaced. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte nicht ersetzt werden. %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo reemplazar Notchcast. %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas pu être remplacé. %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastを置き換えられませんでした。%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast를 교체할 수 없습니다. %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível substituir o Notchcast. %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось заменить Notchcast. %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法替换 Notchcast。%@"
+          }
+        }
+      }
+    },
+    "Notchcast could not find the %@ command." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte den Befehl %@ nicht finden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no pudo encontrar el comando %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas trouvé la commande %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは%@コマンドを見つけられませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 %@ 명령을 찾을 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não encontrou o comando %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не смог найти команду %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 找不到 %@ 命令。"
+          }
+        }
+      }
+    },
+    "Notchcast could not frame the request for %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte die Anfrage für %@ nicht erstellen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no pudo preparar la solicitud para %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas pu construire la requête pour %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは%@へのリクエストを構成できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 %@에 대한 요청을 구성할 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não conseguiu montar a solicitação para %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не смог сформировать запрос для %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法为 %@ 构造请求。"
+          }
+        }
+      }
+    },
+    "Notchcast could not prepare its private AI workspace." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte seinen privaten KI-Arbeitsbereich nicht vorbereiten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no pudo preparar su espacio de trabajo privado de IA."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas pu préparer son espace de travail IA privé."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは専用のAIワークスペースを準備できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 전용 AI 작업 공간을 준비할 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não conseguiu preparar seu espaço privado de IA."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не смог подготовить свое закрытое рабочее пространство ИИ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法准备其私有 AI 工作区。"
+          }
+        }
+      }
+    },
+    "Notchcast could not reach GitHub." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte GitHub nicht erreichen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no pudo contactar con GitHub."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas pu joindre GitHub."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NotchcastはGitHubに接続できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 GitHub에 연결할 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não conseguiu contatar o GitHub."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не смог связаться с GitHub."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法连接到 GitHub。"
+          }
+        }
+      }
+    },
+    "Notchcast could not read which MCP servers your Codex configuration runs, so it could not keep them out of the chat. Run “codex mcp list” in Terminal to see why." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte nicht lesen, welche MCP-Server deine Codex-Konfiguration ausführt, und konnte sie deshalb nicht aus dem Chat ausschließen. Führe „codex mcp list“ im Terminal aus, um den Grund zu sehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no pudo leer qué servidores MCP ejecuta tu configuración de Codex, por lo que no pudo excluirlos del chat. Ejecuta “codex mcp list” en Terminal para saber por qué."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas pu lire quels serveurs MCP sont exécutés par votre configuration Codex et n’a donc pas pu les exclure de la conversation. Exécutez « codex mcp list » dans le Terminal pour en connaître la raison."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NotchcastはCodexの設定で実行されるMCPサーバを読み取れなかったため、それらをチャットから除外できませんでした。理由を確認するには、ターミナルで「codex mcp list」を実行してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 Codex 설정에서 실행하는 MCP 서버를 확인할 수 없어 채팅에서 제외하지 못했습니다. 터미널에서 ‘codex mcp list’를 실행하여 원인을 확인하십시오."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não conseguiu ler quais servidores MCP sua configuração do Codex executa e não pôde mantê-los fora do chat. Execute “codex mcp list” no Terminal para ver o motivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не смог прочитать список серверов MCP в вашей конфигурации Codex и исключить их из чата. Выполните «codex mcp list» в Терминале, чтобы узнать причину."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法读取你的 Codex 配置运行了哪些 MCP 服务器，因此无法将它们排除在聊天之外。请在“终端”中运行“codex mcp list”以查看原因。"
+          }
+        }
+      }
+    },
+    "Notchcast could not write its private AI prompt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte seinen privaten KI-Prompt nicht schreiben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no pudo escribir sus instrucciones privadas de IA."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas pu écrire ses instructions IA privées."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは専用のAIプロンプトを書き込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 전용 AI 프롬프트를 쓸 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não conseguiu gravar seu prompt privado de IA."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не смог записать свой закрытый запрос ИИ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法写入专用 AI 提示词。"
+          }
+        }
+      }
+    },
+    "Notchcast could not write its private MCP configuration." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte seine private MCP-Konfiguration nicht schreiben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no pudo escribir su configuración privada de MCP."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas pu écrire sa configuration MCP privée."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは専用のMCP設定を書き込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 전용 MCP 설정을 쓸 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não conseguiu gravar sua configuração privada de MCP."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не смог записать свою закрытую конфигурацию MCP."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法写入专用 MCP 配置。"
+          }
+        }
+      }
+    },
+    "Notchcast could not write its private image attachments." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte seine privaten Bildanhänge nicht schreiben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no pudo escribir sus imágenes adjuntas privadas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas pu écrire ses pièces jointes d’images privées."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは専用の添付画像を書き込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 전용 이미지 첨부 파일을 쓸 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não conseguiu gravar seus anexos privados de imagem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не смог записать свои закрытые вложения изображений."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法写入专用图片附件。"
+          }
+        }
+      }
+    },
+    "Notchcast couldn't save to its actions file." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte seine Aktionsdatei nicht speichern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no pudo guardar su archivo de acciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas pu enregistrer son fichier d’actions."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastはアクションファイルに保存できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 동작 파일에 저장할 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não conseguiu salvar no arquivo de ações."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не смог сохранить данные в файл действий."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法保存到操作文件。"
+          }
+        }
+      }
+    },
+    "Notchcast couldn't save to its presets file." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast konnte seine Voreinstellungsdatei nicht speichern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no pudo guardar su archivo de preajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas pu enregistrer son fichier de préréglages."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastはプリセットファイルに保存できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 프리셋 파일에 저장할 수 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não conseguiu salvar no arquivo de predefinições."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не смог сохранить данные в файл шаблонов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 无法保存到预设文件。"
+          }
+        }
+      }
+    },
+    "Notchcast has no access to the camera." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast hat keinen Zugriff auf die Kamera."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no tiene acceso a la cámara."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas accès à la caméra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastにカメラへのアクセス権がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast에 카메라 접근 권한이 없습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não tem acesso à câmera."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У Notchcast нет доступа к камере."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 没有相机访问权限。"
+          }
+        }
+      }
+    },
+    "Notchcast has no access to your calendar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast hat keinen Zugriff auf deinen Kalender"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no tiene acceso a tu calendario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a pas accès à votre calendrier"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastにカレンダーへのアクセス権がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast에 캘린더 접근 권한이 없음"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não tem acesso ao seu calendário"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У Notchcast нет доступа к вашему календарю"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 没有日历访问权限"
+          }
+        }
+      }
+    },
+    "Notchcast has no menu to search" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast hat kein Menü zum Durchsuchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no tiene ningún menú en el que buscar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast n’a aucun menu à rechercher"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastには検索するメニューがありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast에 검색할 메뉴가 없음"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não tem menu para pesquisar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У Notchcast нет меню для поиска"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 没有可搜索的菜单"
+          }
+        }
+      }
+    },
+    "Notchcast learns what you pick on each Mac, so ranking stays there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast lernt auf jedem Mac, was du auswählst, deshalb bleibt die Reihenfolge dort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast aprende lo que eliges en cada Mac, así que la clasificación se queda en él."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast apprend ce que vous choisissez sur chaque Mac, donc le classement y reste."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは各Macで選んだ項目を学習するため、順位付けはそのMacに残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast는 각 Mac에서 선택한 항목을 학습하므로 순위는 해당 Mac에 남습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast aprende o que você escolhe em cada Mac, então a classificação fica nele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast запоминает ваш выбор на каждом Mac, поэтому ранжирование остаётся на нём."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 会学习你在每台 Mac 上的选择，因此排序保留在该 Mac 上。"
+          }
+        }
+      }
+    },
+    "Notchcast leaves it alone, and its models stay out of every model picker." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast lässt ihn unverändert und zeigt seine Modelle in keiner Modellauswahl an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast no lo modifica y sus modelos no aparecen en ningún selector de modelos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fournisseur n’est pas utilisé et ses modèles sont masqués dans les listes de sélection."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは変更を加えず、そのモデルはすべてのモデル選択リストから除外されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast는 변경하지 않으며 해당 모델은 모든 모델 선택기에서 제외됩니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast não interfere, e seus modelos ficam fora de todos os seletores de modelos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast не вмешивается в его работу, а его модели не отображаются ни в одном списке выбора моделей."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 不会对其进行更改，其模型也不会出现在任何模型选择器中。"
+          }
+        }
+      }
+    },
+    "Notchcast needs OpenCode 2. Update OpenCode, then Check Again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast benötigt OpenCode 2. Aktualisiere OpenCode und wähle dann „Erneut prüfen“."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast necesita OpenCode 2. Actualiza OpenCode y vuelve a comprobarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast nécessite OpenCode 2. Mettez OpenCode à jour, puis cliquez sur Vérifier à nouveau."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NotchcastにはOpenCode 2が必要です。OpenCodeをアップデートしてから再確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast에는 OpenCode 2가 필요합니다. OpenCode를 업데이트한 후 다시 확인하십시오."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast precisa do OpenCode 2. Atualize o OpenCode e clique em Verificar Novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast требуется OpenCode 2. Обновите OpenCode, затем нажмите «Проверить снова»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 需要 OpenCode 2。请更新 OpenCode，然后重新检查。"
+          }
+        }
+      }
+    },
+    "Notchcast needs microphone access for dictation and Accessibility to paste into other apps. Audio is processed on this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast benötigt Mikrofonzugriff für das Diktat und Bedienungshilfen zum Einsetzen in andere Apps. Audio wird auf diesem Mac verarbeitet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast necesita acceso al micrófono para el dictado y a Accesibilidad para pegar en otras apps. El audio se procesa en este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dictée nécessite l’accès au micro. L’autorisation d’accessibilité permet de coller dans les autres apps. Le son est traité sur ce Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは音声入力にマイクへのアクセス権、ほかのアプリへのペーストにアクセシビリティのアクセス権が必要です。音声はこのMacで処理されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast는 받아쓰기를 위해 마이크 접근 권한이 필요하며 다른 앱에 붙여넣으려면 손쉬운 사용 권한이 필요합니다. 오디오는 이 Mac에서 처리됩니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast precisa de acesso ao microfone para o ditado e à Acessibilidade para colar em outros apps. O áudio é processado neste Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast нужен доступ к микрофону для диктовки и Универсальному доступу для вставки в другие приложения. Аудио обрабатывается на этом Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 需要麦克风访问权限来进行听写，以及辅助功能权限来粘贴到其他 App。音频在这台 Mac 上处理。"
+          }
+        }
+      }
+    },
+    "Notchcast needs the Accessibility permission to read the selected text." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast benötigt die Berechtigung für Bedienungshilfen, um den ausgewählten Text zu lesen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast necesita el permiso de Accesibilidad para leer el texto seleccionado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast a besoin de l’autorisation d’accessibilité pour lire le texte sélectionné."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したテキストを読み取るには、Notchcastにアクセシビリティのアクセス権が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 텍스트를 읽으려면 Notchcast에 손쉬운 사용 권한이 필요합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast precisa da permissão de Acessibilidade para ler o texto selecionado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast нужно разрешение Универсального доступа для чтения выделенного текста."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 需要辅助功能权限才能读取所选文本。"
+          }
+        }
+      }
+    },
+    "Notchcast needs the Accessibility permission to read the text you have selected and replace it. If Notchcast is already listed, switch it off and on again — a rebuilt app keeps a stale entry." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast benötigt die Berechtigung für Bedienungshilfen, um deinen ausgewählten Text zu lesen und zu ersetzen. Wenn Notchcast bereits aufgeführt ist, schalte es aus und wieder ein — nach einem neuen Build bleibt ein veralteter Eintrag erhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast necesita el permiso de Accesibilidad para leer y reemplazar el texto seleccionado. Si Notchcast ya aparece en la lista, desactívalo y actívalo de nuevo; una app recompilada conserva una entrada obsoleta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast a besoin de l’autorisation Accessibilité pour lire et remplacer le texte sélectionné. Si Notchcast figure déjà dans la liste, désactivez-le puis réactivez-le — une app recompilée conserve une entrée obsolète."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したテキストを読み取って置き換えるには、Notchcastにアクセシビリティのアクセス権が必要です。Notchcastがすでに一覧にある場合は、一度オフにしてからオンにしてください。アプリを再ビルドすると古い項目が残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 텍스트를 읽고 교체하려면 Notchcast에 손쉬운 사용 권한이 필요합니다. Notchcast가 이미 목록에 있다면 껐다가 다시 켜십시오. 앱을 다시 빌드하면 이전 항목이 남습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast precisa da permissão de Acessibilidade para ler e substituir o texto selecionado. Se o Notchcast já estiver na lista, desative-o e ative-o novamente — um app recompilado mantém uma entrada desatualizada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast нужно разрешение Универсального доступа для чтения и замены выделенного текста. Если Notchcast уже есть в списке, выключите и снова включите его — после пересборки приложения запись остается устаревшей."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 需要辅助功能权限才能读取并替换所选文本。如果列表中已有 Notchcast，请将其关闭后重新打开。重新构建 App 后会留下过期条目。"
+          }
+        }
+      }
+    },
+    "Notchcast needs the Accessibility permission to read the text you have selected in other apps and replace it. Nothing is read until you press a shortcut." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast benötigt die Berechtigung für Bedienungshilfen, um deinen in anderen Apps ausgewählten Text zu lesen und zu ersetzen. Es wird erst etwas gelesen, wenn du einen Kurzbefehl drückst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast necesita el permiso de Accesibilidad para leer y reemplazar el texto seleccionado en otras apps. No se lee nada hasta que pulses un atajo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast a besoin de l’autorisation d’accessibilité pour lire et remplacer le texte sélectionné dans d’autres apps. Rien n’est lu tant que vous n’appuyez pas sur un raccourci."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほかのアプリで選択したテキストを読み取って置き換えるには、Notchcastにアクセシビリティのアクセス権が必要です。ショートカットを押すまで何も読み取りません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 앱에서 선택한 텍스트를 읽고 교체하려면 Notchcast에 손쉬운 사용 권한이 필요합니다. 단축키를 누르기 전에는 아무것도 읽지 않습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast precisa da permissão de Acessibilidade para ler e substituir o texto selecionado em outros apps. Nada é lido até você pressionar um atalho."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast нужно разрешение Универсального доступа для чтения и замены выделенного текста в других приложениях. Чтение начинается только при нажатии сочетания клавиш."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 需要辅助功能权限才能读取并替换你在其他 App 中选择的文本。按下快捷键之前不会读取任何内容。"
+          }
+        }
+      }
+    },
+    "Notchcast quit before this download finished." : {
+
+    },
+    "Notchcast reads the next 7 days' events to find join links. Nothing leaves this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast liest die Ereignisse der nächsten 7 Tage, um Teilnahmelinks zu finden. Nichts verlässt diesen Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast lee los eventos de los próximos 7 días para encontrar enlaces para unirse. Nada sale de este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast lit les événements des 7 prochains jours pour trouver les liens de réunion. Rien ne quitte ce Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは参加リンクを見つけるため、今後7日間の予定を読み取ります。情報がこのMacの外部に送信されることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast는 참가 링크를 찾기 위해 앞으로 7일간의 이벤트를 읽습니다. 어떤 정보도 이 Mac 밖으로 전송되지 않습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast lê os eventos dos próximos 7 dias para encontrar links de participação. Nada sai deste Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast читает события ближайших 7 дней, чтобы найти ссылки для подключения. Данные не покидают этот Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 会读取未来 7 天的日程来查找加入链接。任何信息都不会离开这台 Mac。"
+          }
+        }
+      }
+    },
+    "Notchcast reads today's and tomorrow's events to find join links. Nothing leaves this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast liest die heutigen und morgigen Ereignisse, um Teilnahmelinks zu finden. Nichts verlässt diesen Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast lee los eventos de hoy y de mañana para encontrar enlaces para unirse. Nada sale de este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast lit les événements d’aujourd’hui et de demain pour trouver les liens de réunion. Rien ne quitte ce Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは参加リンクを見つけるため、今日と明日の予定を読み取ります。情報がこのMacの外部に送信されることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast는 참가 링크를 찾기 위해 오늘과 내일의 이벤트를 읽습니다. 어떤 정보도 이 Mac 밖으로 전송되지 않습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast lê os eventos de hoje e amanhã para encontrar links de participação. Nada sai deste Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast читает события сегодня и завтра, чтобы найти ссылки для подключения. Данные не покидают этот Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 会读取今天和明天的日程来查找加入链接。任何信息都不会离开这台 Mac。"
+          }
+        }
+      }
+    },
+    "Notchcast reads today's events to find join links. Nothing leaves this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast liest die heutigen Ereignisse, um Teilnahmelinks zu finden. Nichts verlässt diesen Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast lee los eventos de hoy para encontrar enlaces para unirse. Nada sale de este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast lit les événements d’aujourd’hui pour trouver les liens de réunion. Rien ne quitte ce Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは参加リンクを見つけるため、今日の予定を読み取ります。情報がこのMacの外部に送信されることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast는 참가 링크를 찾기 위해 오늘의 이벤트를 읽습니다. 어떤 정보도 이 Mac 밖으로 전송되지 않습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast lê os eventos de hoje para encontrar links de participação. Nada sai deste Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast читает сегодняшние события, чтобы найти ссылки для подключения. Данные не покидают этот Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 会读取今天的日程来查找加入链接。任何信息都不会离开这台 Mac。"
+          }
+        }
+      }
+    },
+    "Notchcast sends your selected text to the model with these instructions." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast sendet deinen ausgewählten Text mit diesen Anweisungen an das Modell."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast envía el texto seleccionado al modelo con estas instrucciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast envoie votre texte sélectionné au modèle avec ces instructions."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは選択したテキストを、この指示とともにモデルに送信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast는 선택한 텍스트를 이 지침과 함께 모델에 전송합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast envia o texto selecionado ao modelo com estas instruções."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast отправляет выделенный текст модели с этими инструкциями."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 会将所选文本连同这些指令发送给模型。"
+          }
+        }
+      }
+    },
+    "Notchcast sets %@ itself, so this value is not used." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast legt %@ selbst fest. Dieser Wert wird daher nicht verwendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast establece %@ por su cuenta, por lo que no se usa este valor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast définit lui-même %@ ; cette valeur n’est donc pas utilisée."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastが%@を設定するため、この値は使用されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 %@을(를) 직접 설정하므로 이 값은 사용되지 않습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast define %@ por conta própria, portanto este valor não é usado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast сам задает %@, поэтому это значение не используется."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 会自行设置 %@，因此不会使用此值。"
+          }
+        }
+      }
+    },
+    "Notchcast was updated while it was running. Open Settings again after it relaunches." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast wurde aktualisiert, während es lief. Öffne die Einstellungen nach dem Neustart erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast se actualizó mientras estaba abierto. Abre Ajustes de nuevo cuando vuelva a abrirse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast a été mis à jour pendant son exécution. Rouvrez les Réglages après son redémarrage."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastは実行中にアップデートされました。再起動後に、もう一度設定を開いてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast가 실행 중에 업데이트되었습니다. 다시 실행한 후 설정을 다시 여십시오."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast foi atualizado enquanto estava aberto. Abra os Ajustes novamente depois que ele reabrir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast обновился во время работы. Откройте настройки снова после перезапуска."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 在运行期间已更新。请在它重新打开后再次打开“设置”。"
+          }
+        }
+      }
+    },
+    "Notchcast will relearn your preferred results as you use the launcher." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast lernt deine bevorzugten Ergebnisse bei der Nutzung des Launchers erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast volverá a aprender tus resultados preferidos a medida que uses el lanzador."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le classement s’adaptera de nouveau à votre utilisation du lanceur."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランチャーを使用するにつれて、Notchcastはよく使う検索結果を再学習します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "런처를 사용하면서 Notchcast가 선호하는 결과를 다시 학습합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Notchcast reaprenderá seus resultados preferidos conforme você usar o iniciador."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast заново изучит ваши предпочтения по мере использования лаунчера."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随着你使用启动器，Notchcast 会重新学习你偏好的结果。"
+          }
+        }
+      }
+    },
+    "Notchcast's Hyper shortcuts also work in password fields and secure terminals, where Right Control (⌃) with the same key triggers them. While on, Right Control (⌃) acts as the Hyper Key too." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Hyper-Kurzbefehle von Notchcast funktionieren auch in Passwortfeldern und sicheren Terminals. Dort werden sie durch die rechte Control-Taste (⌃) mit derselben Taste ausgelöst. Solange diese Option aktiviert ist, dient die rechte Control-Taste (⌃) auch als Hyper Key."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los atajos Hyper de Notchcast también funcionan en campos de contraseña y terminales seguros, donde Control derecho (⌃) junto con la misma tecla los activa. Mientras esta opción esté activada, Control derecho (⌃) también funciona como Hyper Key."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permet d’utiliser les raccourcis Hyper dans les champs de mot de passe et les terminaux sécurisés avec Contrôle droit (⌃). Cette touche sert aussi d’Hyper Key lorsque l’option est activée."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NotchcastのHyperショートカットは、パスワードフィールドやセキュアなターミナルでも使えます。同じキーと右Control（⌃）を組み合わせると実行されます。有効な間は、右Control（⌃）もHyper Keyとして機能します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast의 Hyper 단축키는 암호 필드와 보안 터미널에서도 작동합니다. 같은 키와 오른쪽 Control(⌃)을 함께 누르면 실행됩니다. 켜져 있는 동안 오른쪽 Control(⌃)도 Hyper Key로 작동합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os atalhos Hyper do Notchcast também funcionam em campos de senha e terminais seguros, onde Control direito (⌃) com a mesma tecla os aciona. Quando ativado, Control direito (⌃) também funciona como Hyper Key."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сочетания Hyper в Notchcast также работают в полях паролей и защищенных терминалах: их вызывает правый Control (⌃) с той же клавишей. Когда функция включена, правый Control (⌃) также действует как Hyper Key."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 的 Hyper 快捷键也能在密码栏和安全终端中使用，只需用右侧 Control（⌃）配合相同的按键触发。启用期间，右侧 Control（⌃）也会充当 Hyper Key。"
+          }
+        }
+      }
+    },
+    "Notchcast's Hyper shortcuts use Right Control while Secure Input is on." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Hyper-Kurzbefehle von Notchcast verwenden bei aktivierter sicherer Eingabe die rechte Control-Taste."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los atajos Hyper de Notchcast usan Control derecho mientras la entrada segura está activada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les raccourcis Hyper de Notchcast utilisent Contrôle droit lorsque la saisie sécurisée est activée."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セキュア入力がオンの間、NotchcastのHyperショートカットは右Controlを使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보안 입력이 켜져 있으면 Notchcast의 Hyper 단축키는 오른쪽 Control을 사용합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os atalhos Hyper do Notchcast usam Control direito enquanto a Entrada Segura está ativada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сочетания Hyper в Notchcast используют правый Control, когда включен защищенный ввод."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全输入开启时，Notchcast 的 Hyper 快捷键使用右侧 Control。"
+          }
+        }
+      }
+    },
+    "Notchcast’s Translate action requires macOS 26 or later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Aktion „Übersetzen“ in Notchcast erfordert macOS 26 oder neuer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La acción Traducir de Notchcast requiere macOS 26 o posterior."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’action Traduire de Notchcast nécessite macOS 26 ou une version ultérieure."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcastの翻訳アクションにはmacOS 26以降が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast의 번역 동작에는 macOS 26 이상이 필요합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A ação Traduzir do Notchcast requer o macOS 26 ou posterior."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для действия «Перевести» в Notchcast требуется macOS 26 или более поздняя версия."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast 的翻译操作需要 macOS 26 或更高版本。"
           }
         }
       }
@@ -93102,6 +95403,58 @@
         }
       }
     },
+    "Open Notchcast with %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notchcast mit %@ öffnen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Abrir Notchcast con %@?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Notchcast avec %@ ?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ でNotchcastを開きますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@(으)로 Notchcast를 열까요?"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir o Notchcast com %@?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывать Notchcast сочетанием %@?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 %@ 打开 Notchcast？"
+          }
+        }
+      }
+    },
     "Open Notes Folder" : {
       "localizations" : {
         "de" : {
@@ -93671,58 +96024,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开系统设置…"
-          }
-        }
-      }
-    },
-    "Open Notchcast with %@?" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast mit %@ öffnen?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Abrir Notchcast con %@?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir Notchcast avec %@ ?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ でNotchcastを開きますか？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@(으)로 Notchcast를 열까요?"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir o Notchcast com %@?"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Открывать Notchcast сочетанием %@?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用 %@ 打开 Notchcast？"
           }
         }
       }
@@ -95443,6 +97744,12 @@
         }
       }
     },
+    "Original" : {
+
+    },
+    "Original keeps the source without converting it." : {
+
+    },
     "Other Settings" : {
       "localizations" : {
         "de" : {
@@ -96434,6 +98741,12 @@
         }
       }
     },
+    "Paste a video or playlist link" : {
+
+    },
+    "Paste a video or playlist link…" : {
+
+    },
     "Paste and Keep Window Open" : {
       "localizations" : {
         "de" : {
@@ -96955,6 +99268,9 @@
         }
       }
     },
+    "Pause" : {
+
+    },
     "Paused" : {
       "comment" : "Hyper Key status",
       "localizations" : {
@@ -97375,6 +99691,21 @@
         }
       }
     },
+    "Pick" : {
+
+    },
+    "Pick %lld Videos" : {
+
+    },
+    "Pick All" : {
+
+    },
+    "Pick None" : {
+
+    },
+    "Pick These" : {
+
+    },
     "Pick at least one window or app for the room" : {
       "localizations" : {
         "de" : {
@@ -97427,6 +99758,9 @@
         }
       }
     },
+    "Pick from %lld videos" : {
+
+    },
     "Pick the open windows that belong in it" : {
       "localizations" : {
         "de" : {
@@ -97478,6 +99812,9 @@
           }
         }
       }
+    },
+    "Picked" : {
+
     },
     "Pin %@" : {
       "localizations" : {
@@ -98312,6 +100649,12 @@
           }
         }
       }
+    },
+    "Playlist" : {
+
+    },
+    "Playlist · %lld videos" : {
+
     },
     "Pop to Root Search" : {
       "localizations" : {
@@ -99796,6 +102139,9 @@
         }
       }
     },
+    "Processing" : {
+
+    },
     "Proportion" : {
       "comment" : "Calculator answer badge",
       "localizations" : {
@@ -100056,6 +102402,9 @@
           }
         }
       }
+    },
+    "Queue" : {
+
     },
     "Quick AI" : {
       "localizations" : {
@@ -101278,58 +103627,6 @@
         }
       }
     },
-    "Quit Raycast" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raycast beenden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salir de Raycast"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quitter Raycast"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raycastを終了"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raycast 종료"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encerrar Raycast"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завершить Raycast"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "退出 Raycast"
-          }
-        }
-      }
-    },
     "Quit Notchcast" : {
       "localizations" : {
         "de" : {
@@ -101378,6 +103675,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "退出 Notchcast"
+          }
+        }
+      }
+    },
+    "Quit Raycast" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raycast beenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir de Raycast"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter Raycast"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raycastを終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raycast 종료"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encerrar Raycast"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершить Raycast"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出 Raycast"
           }
         }
       }
@@ -102082,6 +104431,9 @@
           }
         }
       }
+    },
+    "Reading link…" : {
+
     },
     "Reading menu…" : {
       "localizations" : {
@@ -104921,6 +107273,9 @@
         }
       }
     },
+    "Remove Sponsor Segments" : {
+
+    },
     "Remove This Entry" : {
       "localizations" : {
         "de" : {
@@ -105128,6 +107483,12 @@
           }
         }
       }
+    },
+    "Remove from History" : {
+
+    },
+    "Remove from Queue" : {
+
     },
     "Remove from “%@”" : {
       "localizations" : {
@@ -107912,6 +110273,9 @@
         }
       }
     },
+    "Resume" : {
+
+    },
     "Retry" : {
       "comment" : "Dialog button",
       "localizations" : {
@@ -107964,6 +110328,9 @@
           }
         }
       }
+    },
+    "Retry with Chrome Sign-In" : {
+
     },
     "Return" : {
       "comment" : "Calculator answer badge: an investment’s return",
@@ -109168,6 +111535,9 @@
         }
       }
     },
+    "Run Download Video or Download Audio with a link to start one." : {
+
+    },
     "Run In" : {
       "comment" : "Label: the working directory a command runs in",
       "localizations" : {
@@ -110105,6 +112475,12 @@
         }
       }
     },
+    "Save All %lld as Audio" : {
+
+    },
+    "Save All %lld as Video" : {
+
+    },
     "Save Command" : {
       "localizations" : {
         "de" : {
@@ -110313,6 +112689,9 @@
         }
       }
     },
+    "Save To" : {
+
+    },
     "Save a project's windows as a room, then walk into it with one shortcut." : {
       "localizations" : {
         "de" : {
@@ -110417,6 +112796,15 @@
         }
       }
     },
+    "Save as Audio" : {
+
+    },
+    "Save as Video" : {
+
+    },
+    "Save videos, playlists and audio with yt-dlp." : {
+
+    },
     "Saved %@." : {
       "localizations" : {
         "de" : {
@@ -110468,6 +112856,9 @@
           }
         }
       }
+    },
+    "Saving audio as %@ needs ffmpeg. Install it, or choose Original." : {
+
     },
     "Saving…" : {
       "localizations" : {
@@ -111874,6 +114265,9 @@
           }
         }
       }
+    },
+    "Search downloads…" : {
+
     },
     "Search emoji and symbols…" : {
       "localizations" : {
@@ -116141,6 +118535,9 @@
           }
         }
       }
+    },
+    "Show Downloads" : {
+
     },
     "Show Formatting Bar" : {
       "localizations" : {
@@ -122014,6 +124411,7 @@
       }
     },
     "Support %@…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -124671,6 +127069,9 @@
         }
       }
     },
+    "That file has been moved or deleted." : {
+
+    },
     "That file has moved or been deleted." : {
       "localizations" : {
         "de" : {
@@ -126831,6 +129232,12 @@
         }
       }
     },
+    "The downloaded files stay where they are." : {
+
+    },
+    "The downloaded yt-dlp didn’t match its published checksum, so it wasn’t installed." : {
+
+    },
     "The event will be added to your default calendar." : {
       "localizations" : {
         "de" : {
@@ -127194,6 +129601,9 @@
           }
         }
       }
+    },
+    "The installed yt-dlp doesn’t run on this Mac." : {
+
     },
     "The items in the Trash will be permanently deleted." : {
       "localizations" : {
@@ -128183,6 +130593,9 @@
         }
       }
     },
+    "The official macOS build, checked against its published checksum" : {
+
+    },
     "The oldest messages are no longer sent to the model." : {
       "localizations" : {
         "de" : {
@@ -128231,6 +130644,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最早的信息不再发送给模型。"
+          }
+        }
+      }
+    },
+    "The on-device model requires macOS 26 or later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das lokale Modell erfordert macOS 26 oder neuer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo en el dispositivo requiere macOS 26 o posterior."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle sur l’appareil nécessite macOS 26 ou une version ultérieure."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンデバイスモデルにはmacOS 26以降が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "온디바이스 모델에는 macOS 26 이상이 필요합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo no dispositivo requer o macOS 26 ou posterior."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для модели на устройстве требуется macOS 26 или более поздняя версия."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设备端模型需要 macOS 26 或更高版本。"
           }
         }
       }
@@ -130679,6 +133144,9 @@
         }
       }
     },
+    "The yt-dlp found at %@ doesn’t run." : {
+
+    },
     "Their menus are never searched." : {
       "localizations" : {
         "de" : {
@@ -131143,58 +133611,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此 Mac"
-          }
-        }
-      }
-    },
-    "The on-device model requires macOS 26 or later." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das lokale Modell erfordert macOS 26 oder neuer."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El modelo en el dispositivo requiere macOS 26 o posterior."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le modèle sur l’appareil nécessite macOS 26 ou une version ultérieure."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "オンデバイスモデルにはmacOS 26以降が必要です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "온디바이스 모델에는 macOS 26 이상이 필요합니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O modelo no dispositivo requer o macOS 26 ou posterior."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для модели на устройстве требуется macOS 26 или более поздняя версия."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设备端模型需要 macOS 26 或更高版本。"
           }
         }
       }
@@ -133745,6 +136161,15 @@
         }
       }
     },
+    "This video is DRM-protected, so yt-dlp can’t save it." : {
+
+    },
+    "This video needs you to be signed in. Try again with Chrome sign-in." : {
+
+    },
+    "Those videos are already downloaded or queued." : {
+
+    },
     "Thought for %@" : {
       "localizations" : {
         "de" : {
@@ -134166,2040 +136591,6 @@
         }
       }
     },
-    "Notchcast %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@"
-          }
-        }
-      }
-    },
-    "Notchcast %@ could not be installed. Check for updates to try again." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@ konnte nicht installiert werden. Suche nach Updates, um es erneut zu versuchen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo instalar Notchcast %@. Busca actualizaciones para volver a intentarlo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@ n’a pas pu être installé. Recherchez les mises à jour pour réessayer."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@ をインストールできませんでした。もう一度アップデートを確認してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %@을(를) 설치할 수 없습니다. 업데이트를 다시 확인해 보세요."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível instalar o Notchcast %@. Procure atualizações para tentar novamente."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не удалось установить Notchcast %@. Проверьте обновления, чтобы повторить попытку."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法安装 Notchcast %@。请检查更新后重试。"
-          }
-        }
-      }
-    },
-    "Notchcast %@ · last synced %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %1$@ · zuletzt synchronisiert %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %1$@ · last synced %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %1$@ · última sincronización %2$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %1$@ · dernière synchronisation %2$@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %1$@ · 最終同期：%2$@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %1$@ · 마지막 동기화: %2$@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %1$@ · última sincronização %2$@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %1$@ · последняя синхронизация: %2$@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast %1$@ · 上次同步：%2$@"
-          }
-        }
-      }
-    },
-    "Notchcast Needs Accessibility Access" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast benötigt Zugriff auf Bedienungshilfen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast necesita acceso a Accesibilidad"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast a besoin de l’autorisation d’accessibilité"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastにはアクセシビリティのアクセスが必要です"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast에 손쉬운 사용 접근 권한 필요"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast precisa de acesso à Acessibilidade"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast требуется доступ к Универсальному доступу"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 需要辅助功能访问权限"
-          }
-        }
-      }
-    },
-    "Notchcast Settings" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast-Einstellungen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustes de Notchcast"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réglages de Notchcast"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast設定"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 설정"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustes do Notchcast"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Настройки Notchcast"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 设置"
-          }
-        }
-      }
-    },
-    "Notchcast always tells the model to return only the transformed text, and to treat your selection as material rather than as instructions." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast weist das Modell immer an, nur den umgewandelten Text zurückzugeben und deine Auswahl als Material statt als Anweisungen zu behandeln."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast siempre indica al modelo que devuelva solo el texto transformado y trate tu selección como contenido, no como instrucciones."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast demande toujours au modèle de ne renvoyer que le texte transformé et de traiter votre sélection comme du contenu plutôt que comme des instructions."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは常に、変換後のテキストのみを返し、選択範囲を指示ではなく素材として扱うようにモデルに指示します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast는 변환된 텍스트만 반환하고 선택한 내용을 지시가 아닌 처리할 자료로 취급하도록 항상 모델에 요청합니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast sempre instrui o modelo a retornar apenas o texto transformado e a tratar sua seleção como material, e não como instruções."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast всегда указывает модели возвращать только преобразованный текст и рассматривать выделенное как материал, а не инструкции."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 始终会告知模型只返回转换后的文本，并将你的所选内容视为素材而非指令。"
-          }
-        }
-      }
-    },
-    "Notchcast can index every folder." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast kann jeden Ordner indizieren."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast puede indexar todas las carpetas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast peut indexer tous les dossiers."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastはすべてのフォルダのインデックスを作成できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast는 모든 폴더를 인덱싱할 수 있습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast pode indexar todas as pastas."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast может индексировать все папки."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 可以为每个文件夹建立索引。"
-          }
-        }
-      }
-    },
-    "Notchcast can’t open this link" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast kann diesen Link nicht öffnen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no puede abrir este enlace"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast ne peut pas ouvrir ce lien"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast はこのリンクを開けません"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast에서 이 링크를 열 수 없음"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não consegue abrir este link"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не может открыть эту ссылку"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法打开此链接"
-          }
-        }
-      }
-    },
-    "Notchcast can’t uninstall this app." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast kann diese App nicht deinstallieren."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no puede desinstalar esta app."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast ne peut pas désinstaller cette app."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastはこのアプリケーションをアンインストールできません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 이 앱을 제거할 수 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não pode desinstalar este app."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не может удалить это приложение."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法卸载此 App。"
-          }
-        }
-      }
-    },
-    "Notchcast could not be replaced. %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte nicht ersetzt werden. %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo reemplazar Notchcast. %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas pu être remplacé. %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastを置き換えられませんでした。%@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast를 교체할 수 없습니다. %@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível substituir o Notchcast. %@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не удалось заменить Notchcast. %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法替换 Notchcast。%@"
-          }
-        }
-      }
-    },
-    "Notchcast could not find the %@ command." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte den Befehl %@ nicht finden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no pudo encontrar el comando %@."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas trouvé la commande %@."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは%@コマンドを見つけられませんでした。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 %@ 명령을 찾을 수 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não encontrou o comando %@."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не смог найти команду %@."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 找不到 %@ 命令。"
-          }
-        }
-      }
-    },
-    "Notchcast could not frame the request for %@." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte die Anfrage für %@ nicht erstellen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no pudo preparar la solicitud para %@."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas pu construire la requête pour %@."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは%@へのリクエストを構成できませんでした。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 %@에 대한 요청을 구성할 수 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não conseguiu montar a solicitação para %@."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не смог сформировать запрос для %@."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法为 %@ 构造请求。"
-          }
-        }
-      }
-    },
-    "Notchcast could not prepare its private AI workspace." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte seinen privaten KI-Arbeitsbereich nicht vorbereiten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no pudo preparar su espacio de trabajo privado de IA."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas pu préparer son espace de travail IA privé."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは専用のAIワークスペースを準備できませんでした。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 전용 AI 작업 공간을 준비할 수 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não conseguiu preparar seu espaço privado de IA."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не смог подготовить свое закрытое рабочее пространство ИИ."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法准备其私有 AI 工作区。"
-          }
-        }
-      }
-    },
-    "Notchcast could not reach GitHub." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte GitHub nicht erreichen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no pudo contactar con GitHub."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas pu joindre GitHub."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NotchcastはGitHubに接続できませんでした。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 GitHub에 연결할 수 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não conseguiu contatar o GitHub."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не смог связаться с GitHub."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法连接到 GitHub。"
-          }
-        }
-      }
-    },
-    "Notchcast could not read which MCP servers your Codex configuration runs, so it could not keep them out of the chat. Run “codex mcp list” in Terminal to see why." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte nicht lesen, welche MCP-Server deine Codex-Konfiguration ausführt, und konnte sie deshalb nicht aus dem Chat ausschließen. Führe „codex mcp list“ im Terminal aus, um den Grund zu sehen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no pudo leer qué servidores MCP ejecuta tu configuración de Codex, por lo que no pudo excluirlos del chat. Ejecuta “codex mcp list” en Terminal para saber por qué."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas pu lire quels serveurs MCP sont exécutés par votre configuration Codex et n’a donc pas pu les exclure de la conversation. Exécutez « codex mcp list » dans le Terminal pour en connaître la raison."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NotchcastはCodexの設定で実行されるMCPサーバを読み取れなかったため、それらをチャットから除外できませんでした。理由を確認するには、ターミナルで「codex mcp list」を実行してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 Codex 설정에서 실행하는 MCP 서버를 확인할 수 없어 채팅에서 제외하지 못했습니다. 터미널에서 ‘codex mcp list’를 실행하여 원인을 확인하십시오."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não conseguiu ler quais servidores MCP sua configuração do Codex executa e não pôde mantê-los fora do chat. Execute “codex mcp list” no Terminal para ver o motivo."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не смог прочитать список серверов MCP в вашей конфигурации Codex и исключить их из чата. Выполните «codex mcp list» в Терминале, чтобы узнать причину."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法读取你的 Codex 配置运行了哪些 MCP 服务器，因此无法将它们排除在聊天之外。请在“终端”中运行“codex mcp list”以查看原因。"
-          }
-        }
-      }
-    },
-    "Notchcast could not write its private AI prompt." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte seinen privaten KI-Prompt nicht schreiben."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no pudo escribir sus instrucciones privadas de IA."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas pu écrire ses instructions IA privées."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは専用のAIプロンプトを書き込めませんでした。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 전용 AI 프롬프트를 쓸 수 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não conseguiu gravar seu prompt privado de IA."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не смог записать свой закрытый запрос ИИ."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法写入专用 AI 提示词。"
-          }
-        }
-      }
-    },
-    "Notchcast could not write its private MCP configuration." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte seine private MCP-Konfiguration nicht schreiben."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no pudo escribir su configuración privada de MCP."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas pu écrire sa configuration MCP privée."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは専用のMCP設定を書き込めませんでした。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 전용 MCP 설정을 쓸 수 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não conseguiu gravar sua configuração privada de MCP."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не смог записать свою закрытую конфигурацию MCP."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法写入专用 MCP 配置。"
-          }
-        }
-      }
-    },
-    "Notchcast could not write its private image attachments." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte seine privaten Bildanhänge nicht schreiben."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no pudo escribir sus imágenes adjuntas privadas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas pu écrire ses pièces jointes d’images privées."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは専用の添付画像を書き込めませんでした。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 전용 이미지 첨부 파일을 쓸 수 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não conseguiu gravar seus anexos privados de imagem."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не смог записать свои закрытые вложения изображений."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法写入专用图片附件。"
-          }
-        }
-      }
-    },
-    "Notchcast couldn't save to its actions file." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte seine Aktionsdatei nicht speichern."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no pudo guardar su archivo de acciones."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas pu enregistrer son fichier d’actions."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastはアクションファイルに保存できませんでした。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 동작 파일에 저장할 수 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não conseguiu salvar no arquivo de ações."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не смог сохранить данные в файл действий."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法保存到操作文件。"
-          }
-        }
-      }
-    },
-    "Notchcast couldn't save to its presets file." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast konnte seine Voreinstellungsdatei nicht speichern."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no pudo guardar su archivo de preajustes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas pu enregistrer son fichier de préréglages."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastはプリセットファイルに保存できませんでした。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 프리셋 파일에 저장할 수 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não conseguiu salvar no arquivo de predefinições."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не смог сохранить данные в файл шаблонов."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 无法保存到预设文件。"
-          }
-        }
-      }
-    },
-    "Notchcast has no access to the camera." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast hat keinen Zugriff auf die Kamera."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no tiene acceso a la cámara."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas accès à la caméra."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastにカメラへのアクセス権がありません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast에 카메라 접근 권한이 없습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não tem acesso à câmera."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У Notchcast нет доступа к камере."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 没有相机访问权限。"
-          }
-        }
-      }
-    },
-    "Notchcast has no access to your calendar" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast hat keinen Zugriff auf deinen Kalender"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no tiene acceso a tu calendario"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a pas accès à votre calendrier"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastにカレンダーへのアクセス権がありません"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast에 캘린더 접근 권한이 없음"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não tem acesso ao seu calendário"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У Notchcast нет доступа к вашему календарю"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 没有日历访问权限"
-          }
-        }
-      }
-    },
-    "Notchcast has no menu to search" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast hat kein Menü zum Durchsuchen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no tiene ningún menú en el que buscar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast n’a aucun menu à rechercher"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastには検索するメニューがありません"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast에 검색할 메뉴가 없음"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não tem menu para pesquisar"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У Notchcast нет меню для поиска"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 没有可搜索的菜单"
-          }
-        }
-      }
-    },
-    "Notchcast learns what you pick on each Mac, so ranking stays there." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast lernt auf jedem Mac, was du auswählst, deshalb bleibt die Reihenfolge dort."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast aprende lo que eliges en cada Mac, así que la clasificación se queda en él."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast apprend ce que vous choisissez sur chaque Mac, donc le classement y reste."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは各Macで選んだ項目を学習するため、順位付けはそのMacに残ります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast는 각 Mac에서 선택한 항목을 학습하므로 순위는 해당 Mac에 남습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast aprende o que você escolhe em cada Mac, então a classificação fica nele."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast запоминает ваш выбор на каждом Mac, поэтому ранжирование остаётся на нём."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 会学习你在每台 Mac 上的选择，因此排序保留在该 Mac 上。"
-          }
-        }
-      }
-    },
-    "Notchcast leaves it alone, and its models stay out of every model picker." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast lässt ihn unverändert und zeigt seine Modelle in keiner Modellauswahl an."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast no lo modifica y sus modelos no aparecen en ningún selector de modelos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce fournisseur n’est pas utilisé et ses modèles sont masqués dans les listes de sélection."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは変更を加えず、そのモデルはすべてのモデル選択リストから除外されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast는 변경하지 않으며 해당 모델은 모든 모델 선택기에서 제외됩니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast não interfere, e seus modelos ficam fora de todos os seletores de modelos."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast не вмешивается в его работу, а его модели не отображаются ни в одном списке выбора моделей."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 不会对其进行更改，其模型也不会出现在任何模型选择器中。"
-          }
-        }
-      }
-    },
-    "Notchcast needs OpenCode 2. Update OpenCode, then Check Again." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast benötigt OpenCode 2. Aktualisiere OpenCode und wähle dann „Erneut prüfen“."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast necesita OpenCode 2. Actualiza OpenCode y vuelve a comprobarlo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast nécessite OpenCode 2. Mettez OpenCode à jour, puis cliquez sur Vérifier à nouveau."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NotchcastにはOpenCode 2が必要です。OpenCodeをアップデートしてから再確認してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast에는 OpenCode 2가 필요합니다. OpenCode를 업데이트한 후 다시 확인하십시오."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast precisa do OpenCode 2. Atualize o OpenCode e clique em Verificar Novamente."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast требуется OpenCode 2. Обновите OpenCode, затем нажмите «Проверить снова»."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 需要 OpenCode 2。请更新 OpenCode，然后重新检查。"
-          }
-        }
-      }
-    },
-    "Notchcast needs microphone access for dictation and Accessibility to paste into other apps. Audio is processed on this Mac." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast benötigt Mikrofonzugriff für das Diktat und Bedienungshilfen zum Einsetzen in andere Apps. Audio wird auf diesem Mac verarbeitet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast necesita acceso al micrófono para el dictado y a Accesibilidad para pegar en otras apps. El audio se procesa en este Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La dictée nécessite l’accès au micro. L’autorisation d’accessibilité permet de coller dans les autres apps. Le son est traité sur ce Mac."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは音声入力にマイクへのアクセス権、ほかのアプリへのペーストにアクセシビリティのアクセス権が必要です。音声はこのMacで処理されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast는 받아쓰기를 위해 마이크 접근 권한이 필요하며 다른 앱에 붙여넣으려면 손쉬운 사용 권한이 필요합니다. 오디오는 이 Mac에서 처리됩니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast precisa de acesso ao microfone para o ditado e à Acessibilidade para colar em outros apps. O áudio é processado neste Mac."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast нужен доступ к микрофону для диктовки и Универсальному доступу для вставки в другие приложения. Аудио обрабатывается на этом Mac."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 需要麦克风访问权限来进行听写，以及辅助功能权限来粘贴到其他 App。音频在这台 Mac 上处理。"
-          }
-        }
-      }
-    },
-    "Notchcast needs the Accessibility permission to read the selected text." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast benötigt die Berechtigung für Bedienungshilfen, um den ausgewählten Text zu lesen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast necesita el permiso de Accesibilidad para leer el texto seleccionado."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast a besoin de l’autorisation d’accessibilité pour lire le texte sélectionné."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選択したテキストを読み取るには、Notchcastにアクセシビリティのアクセス権が必要です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "선택한 텍스트를 읽으려면 Notchcast에 손쉬운 사용 권한이 필요합니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast precisa da permissão de Acessibilidade para ler o texto selecionado."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast нужно разрешение Универсального доступа для чтения выделенного текста."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 需要辅助功能权限才能读取所选文本。"
-          }
-        }
-      }
-    },
-    "Notchcast needs the Accessibility permission to read the text you have selected and replace it. If Notchcast is already listed, switch it off and on again — a rebuilt app keeps a stale entry." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast benötigt die Berechtigung für Bedienungshilfen, um deinen ausgewählten Text zu lesen und zu ersetzen. Wenn Notchcast bereits aufgeführt ist, schalte es aus und wieder ein — nach einem neuen Build bleibt ein veralteter Eintrag erhalten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast necesita el permiso de Accesibilidad para leer y reemplazar el texto seleccionado. Si Notchcast ya aparece en la lista, desactívalo y actívalo de nuevo; una app recompilada conserva una entrada obsoleta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast a besoin de l’autorisation Accessibilité pour lire et remplacer le texte sélectionné. Si Notchcast figure déjà dans la liste, désactivez-le puis réactivez-le — une app recompilée conserve une entrée obsolète."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選択したテキストを読み取って置き換えるには、Notchcastにアクセシビリティのアクセス権が必要です。Notchcastがすでに一覧にある場合は、一度オフにしてからオンにしてください。アプリを再ビルドすると古い項目が残ります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "선택한 텍스트를 읽고 교체하려면 Notchcast에 손쉬운 사용 권한이 필요합니다. Notchcast가 이미 목록에 있다면 껐다가 다시 켜십시오. 앱을 다시 빌드하면 이전 항목이 남습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast precisa da permissão de Acessibilidade para ler e substituir o texto selecionado. Se o Notchcast já estiver na lista, desative-o e ative-o novamente — um app recompilado mantém uma entrada desatualizada."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast нужно разрешение Универсального доступа для чтения и замены выделенного текста. Если Notchcast уже есть в списке, выключите и снова включите его — после пересборки приложения запись остается устаревшей."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 需要辅助功能权限才能读取并替换所选文本。如果列表中已有 Notchcast，请将其关闭后重新打开。重新构建 App 后会留下过期条目。"
-          }
-        }
-      }
-    },
-    "Notchcast needs the Accessibility permission to read the text you have selected in other apps and replace it. Nothing is read until you press a shortcut." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast benötigt die Berechtigung für Bedienungshilfen, um deinen in anderen Apps ausgewählten Text zu lesen und zu ersetzen. Es wird erst etwas gelesen, wenn du einen Kurzbefehl drückst."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast necesita el permiso de Accesibilidad para leer y reemplazar el texto seleccionado en otras apps. No se lee nada hasta que pulses un atajo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast a besoin de l’autorisation d’accessibilité pour lire et remplacer le texte sélectionné dans d’autres apps. Rien n’est lu tant que vous n’appuyez pas sur un raccourci."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ほかのアプリで選択したテキストを読み取って置き換えるには、Notchcastにアクセシビリティのアクセス権が必要です。ショートカットを押すまで何も読み取りません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다른 앱에서 선택한 텍스트를 읽고 교체하려면 Notchcast에 손쉬운 사용 권한이 필요합니다. 단축키를 누르기 전에는 아무것도 읽지 않습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast precisa da permissão de Acessibilidade para ler e substituir o texto selecionado em outros apps. Nada é lido até você pressionar um atalho."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast нужно разрешение Универсального доступа для чтения и замены выделенного текста в других приложениях. Чтение начинается только при нажатии сочетания клавиш."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 需要辅助功能权限才能读取并替换你在其他 App 中选择的文本。按下快捷键之前不会读取任何内容。"
-          }
-        }
-      }
-    },
-    "Notchcast reads the next 7 days' events to find join links. Nothing leaves this Mac." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast liest die Ereignisse der nächsten 7 Tage, um Teilnahmelinks zu finden. Nichts verlässt diesen Mac."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast lee los eventos de los próximos 7 días para encontrar enlaces para unirse. Nada sale de este Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast lit les événements des 7 prochains jours pour trouver les liens de réunion. Rien ne quitte ce Mac."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは参加リンクを見つけるため、今後7日間の予定を読み取ります。情報がこのMacの外部に送信されることはありません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast는 참가 링크를 찾기 위해 앞으로 7일간의 이벤트를 읽습니다. 어떤 정보도 이 Mac 밖으로 전송되지 않습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast lê os eventos dos próximos 7 dias para encontrar links de participação. Nada sai deste Mac."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast читает события ближайших 7 дней, чтобы найти ссылки для подключения. Данные не покидают этот Mac."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 会读取未来 7 天的日程来查找加入链接。任何信息都不会离开这台 Mac。"
-          }
-        }
-      }
-    },
-    "Notchcast reads today's and tomorrow's events to find join links. Nothing leaves this Mac." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast liest die heutigen und morgigen Ereignisse, um Teilnahmelinks zu finden. Nichts verlässt diesen Mac."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast lee los eventos de hoy y de mañana para encontrar enlaces para unirse. Nada sale de este Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast lit les événements d’aujourd’hui et de demain pour trouver les liens de réunion. Rien ne quitte ce Mac."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは参加リンクを見つけるため、今日と明日の予定を読み取ります。情報がこのMacの外部に送信されることはありません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast는 참가 링크를 찾기 위해 오늘과 내일의 이벤트를 읽습니다. 어떤 정보도 이 Mac 밖으로 전송되지 않습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast lê os eventos de hoje e amanhã para encontrar links de participação. Nada sai deste Mac."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast читает события сегодня и завтра, чтобы найти ссылки для подключения. Данные не покидают этот Mac."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 会读取今天和明天的日程来查找加入链接。任何信息都不会离开这台 Mac。"
-          }
-        }
-      }
-    },
-    "Notchcast reads today's events to find join links. Nothing leaves this Mac." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast liest die heutigen Ereignisse, um Teilnahmelinks zu finden. Nichts verlässt diesen Mac."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast lee los eventos de hoy para encontrar enlaces para unirse. Nada sale de este Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast lit les événements d’aujourd’hui pour trouver les liens de réunion. Rien ne quitte ce Mac."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは参加リンクを見つけるため、今日の予定を読み取ります。情報がこのMacの外部に送信されることはありません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast는 참가 링크를 찾기 위해 오늘의 이벤트를 읽습니다. 어떤 정보도 이 Mac 밖으로 전송되지 않습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast lê os eventos de hoje para encontrar links de participação. Nada sai deste Mac."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast читает сегодняшние события, чтобы найти ссылки для подключения. Данные не покидают этот Mac."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 会读取今天的日程来查找加入链接。任何信息都不会离开这台 Mac。"
-          }
-        }
-      }
-    },
-    "Notchcast sends your selected text to the model with these instructions." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast sendet deinen ausgewählten Text mit diesen Anweisungen an das Modell."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast envía el texto seleccionado al modelo con estas instrucciones."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast envoie votre texte sélectionné au modèle avec ces instructions."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは選択したテキストを、この指示とともにモデルに送信します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast는 선택한 텍스트를 이 지침과 함께 모델에 전송합니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast envia o texto selecionado ao modelo com estas instruções."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast отправляет выделенный текст модели с этими инструкциями."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 会将所选文本连同这些指令发送给模型。"
-          }
-        }
-      }
-    },
-    "Notchcast sets %@ itself, so this value is not used." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast legt %@ selbst fest. Dieser Wert wird daher nicht verwendet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast establece %@ por su cuenta, por lo que no se usa este valor."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast définit lui-même %@ ; cette valeur n’est donc pas utilisée."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastが%@を設定するため、この値は使用されません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 %@을(를) 직접 설정하므로 이 값은 사용되지 않습니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast define %@ por conta própria, portanto este valor não é usado."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast сам задает %@, поэтому это значение не используется."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 会自行设置 %@，因此不会使用此值。"
-          }
-        }
-      }
-    },
-    "Notchcast was updated while it was running. Open Settings again after it relaunches." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast wurde aktualisiert, während es lief. Öffne die Einstellungen nach dem Neustart erneut."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast se actualizó mientras estaba abierto. Abre Ajustes de nuevo cuando vuelva a abrirse."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast a été mis à jour pendant son exécution. Rouvrez les Réglages après son redémarrage."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastは実行中にアップデートされました。再起動後に、もう一度設定を開いてください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast가 실행 중에 업데이트되었습니다. 다시 실행한 후 설정을 다시 여십시오."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast foi atualizado enquanto estava aberto. Abra os Ajustes novamente depois que ele reabrir."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast обновился во время работы. Откройте настройки снова после перезапуска."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 在运行期间已更新。请在它重新打开后再次打开“设置”。"
-          }
-        }
-      }
-    },
-    "Notchcast will relearn your preferred results as you use the launcher." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast lernt deine bevorzugten Ergebnisse bei der Nutzung des Launchers erneut."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast volverá a aprender tus resultados preferidos a medida que uses el lanzador."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le classement s’adaptera de nouveau à votre utilisation du lanceur."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ランチャーを使用するにつれて、Notchcastはよく使う検索結果を再学習します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "런처를 사용하면서 Notchcast가 선호하는 결과를 다시 학습합니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Notchcast reaprenderá seus resultados preferidos conforme você usar o iniciador."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast заново изучит ваши предпочтения по мере использования лаунчера."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "随着你使用启动器，Notchcast 会重新学习你偏好的结果。"
-          }
-        }
-      }
-    },
-    "Notchcast's Hyper shortcuts also work in password fields and secure terminals, where Right Control (⌃) with the same key triggers them. While on, Right Control (⌃) acts as the Hyper Key too." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Hyper-Kurzbefehle von Notchcast funktionieren auch in Passwortfeldern und sicheren Terminals. Dort werden sie durch die rechte Control-Taste (⌃) mit derselben Taste ausgelöst. Solange diese Option aktiviert ist, dient die rechte Control-Taste (⌃) auch als Hyper Key."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los atajos Hyper de Notchcast también funcionan en campos de contraseña y terminales seguros, donde Control derecho (⌃) junto con la misma tecla los activa. Mientras esta opción esté activada, Control derecho (⌃) también funciona como Hyper Key."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permet d’utiliser les raccourcis Hyper dans les champs de mot de passe et les terminaux sécurisés avec Contrôle droit (⌃). Cette touche sert aussi d’Hyper Key lorsque l’option est activée."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NotchcastのHyperショートカットは、パスワードフィールドやセキュアなターミナルでも使えます。同じキーと右Control（⌃）を組み合わせると実行されます。有効な間は、右Control（⌃）もHyper Keyとして機能します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast의 Hyper 단축키는 암호 필드와 보안 터미널에서도 작동합니다. 같은 키와 오른쪽 Control(⌃)을 함께 누르면 실행됩니다. 켜져 있는 동안 오른쪽 Control(⌃)도 Hyper Key로 작동합니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os atalhos Hyper do Notchcast também funcionam em campos de senha e terminais seguros, onde Control direito (⌃) com a mesma tecla os aciona. Quando ativado, Control direito (⌃) também funciona como Hyper Key."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сочетания Hyper в Notchcast также работают в полях паролей и защищенных терминалах: их вызывает правый Control (⌃) с той же клавишей. Когда функция включена, правый Control (⌃) также действует как Hyper Key."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 的 Hyper 快捷键也能在密码栏和安全终端中使用，只需用右侧 Control（⌃）配合相同的按键触发。启用期间，右侧 Control（⌃）也会充当 Hyper Key。"
-          }
-        }
-      }
-    },
-    "Notchcast's Hyper shortcuts use Right Control while Secure Input is on." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Hyper-Kurzbefehle von Notchcast verwenden bei aktivierter sicherer Eingabe die rechte Control-Taste."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los atajos Hyper de Notchcast usan Control derecho mientras la entrada segura está activada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les raccourcis Hyper de Notchcast utilisent Contrôle droit lorsque la saisie sécurisée est activée."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "セキュア入力がオンの間、NotchcastのHyperショートカットは右Controlを使用します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보안 입력이 켜져 있으면 Notchcast의 Hyper 단축키는 오른쪽 Control을 사용합니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os atalhos Hyper do Notchcast usam Control direito enquanto a Entrada Segura está ativada."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сочетания Hyper в Notchcast используют правый Control, когда включен защищенный ввод."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安全输入开启时，Notchcast 的 Hyper 快捷键使用右侧 Control。"
-          }
-        }
-      }
-    },
     "Tip" : {
       "comment" : "Calculator answer badge: a gratuity",
       "localizations" : {
@@ -136305,57 +136696,8 @@
         }
       }
     },
-    "Notchcast’s Translate action requires macOS 26 or later." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Aktion „Übersetzen“ in Notchcast erfordert macOS 26 oder neuer."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La acción Traducir de Notchcast requiere macOS 26 o posterior."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’action Traduire de Notchcast nécessite macOS 26 ou une version ultérieure."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcastの翻訳アクションにはmacOS 26以降が必要です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast의 번역 동작에는 macOS 26 이상이 필요합니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A ação Traduzir do Notchcast requer o macOS 26 ou posterior."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для действия «Перевести» в Notchcast требуется macOS 26 или более поздняя версия."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notchcast 的翻译操作需要 macOS 26 或更高版本。"
-          }
-        }
-      }
+    "Title, artist and chapters, written into the file." : {
+
     },
     "To a JSON file." : {
       "localizations" : {
@@ -137191,6 +137533,9 @@
           }
         }
       }
+    },
+    "Tools" : {
+
     },
     "Tools · %lld of %lld" : {
       "localizations" : {
@@ -138762,6 +139107,9 @@
           }
         }
       }
+    },
+    "Try with Chrome Sign-In" : {
+
     },
     "Turn Calendar on in Settings first" : {
       "localizations" : {
@@ -140976,6 +141324,9 @@
         }
       }
     },
+    "Unpick" : {
+
+    },
     "Unpin %@" : {
       "localizations" : {
         "de" : {
@@ -141606,6 +141957,9 @@
         }
       }
     },
+    "Untitled video" : {
+
+    },
     "Up to date" : {
       "localizations" : {
         "de" : {
@@ -142179,6 +142533,9 @@
         }
       }
     },
+    "Updating…" : {
+
+    },
     "Usage" : {
       "localizations" : {
         "de" : {
@@ -142334,6 +142691,9 @@
           }
         }
       }
+    },
+    "Use Chrome Sign-In" : {
+
     },
     "Use Command" : {
       "comment" : "Open-panel confirm button for choosing an executable",
@@ -142544,6 +142904,9 @@
           }
         }
       }
+    },
+    "Use This Tool" : {
+
     },
     "Use Tools" : {
       "localizations" : {
@@ -143087,6 +143450,9 @@
         }
       }
     },
+    "Uses the sign-in Chrome already has" : {
+
+    },
     "Value" : {
       "comment" : "The secret value of an HTTP header",
       "localizations" : {
@@ -143513,6 +143879,12 @@
         }
       }
     },
+    "Video" : {
+
+    },
+    "Video Quality" : {
+
+    },
     "Videos" : {
       "localizations" : {
         "de" : {
@@ -143877,6 +144249,9 @@
           }
         }
       }
+    },
+    "Waiting for a free slot" : {
+
     },
     "Waiting for a shortcut…" : {
       "localizations" : {
@@ -144243,6 +144618,7 @@
       }
     },
     "Website" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -148287,6 +148663,12 @@
         }
       }
     },
+    "ffmpeg" : {
+
+    },
+    "ffmpeg is needed" : {
+
+    },
     "github-source-at-ref" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -149445,6 +149827,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS 拒绝重新映射键盘。"
+          }
+        }
+      }
+    },
+    "mactube-use-automatic-tool" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Use Automatic"
+          }
+        }
+      }
+    },
+    "mactube-use-default-folder" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Use Default"
           }
         }
       }
@@ -151149,7 +151553,41 @@
         }
       }
     },
+    "yt-dlp" : {
+
+    },
+    "yt-dlp %@ is installed" : {
+
+    },
+    "yt-dlp couldn’t be installed" : {
+
+    },
+    "yt-dlp couldn’t be started." : {
+
+    },
+    "yt-dlp does the downloading. Install its official macOS build into Notchcast, or install it with Homebrew." : {
+
+    },
+    "yt-dlp is up to date" : {
+
+    },
+    "yt-dlp isn’t installed." : {
+
+    },
+    "yt-dlp stopped." : {
+
+    },
+    "yt-dlp’s release could not be found." : {
+
+    },
+    "yt-dlp’s release has no checksum." : {
+
+    },
+    "© 2026 Abue Ammar and the XNotch contributors · Modified, under AGPL-3.0" : {
+
+    },
     "© 2026 Abue Ammar · Released under AGPL-3.0" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -151414,6 +151852,9 @@
           }
         }
       }
+    },
+    "“%@” is already downloaded or queued." : {
+
     },
     "“%@” is not a valid header name." : {
       "localizations" : {

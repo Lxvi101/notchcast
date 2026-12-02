@@ -227,7 +227,7 @@ struct MacTubeDownloadsScreen: PaletteScreen {
                 atOrigin: selectedID == rows.first?.id, topInset: metrics.spacing.xs,
                 bottomInset: metrics.spacing.md, core: core
             ) { item, selected in
-                AnyView(view(for: item, selected: selected))
+                AnyView(view(for: item, selected: selected).padding(.horizontal, metrics.spacing.md))
             })
     }
 
