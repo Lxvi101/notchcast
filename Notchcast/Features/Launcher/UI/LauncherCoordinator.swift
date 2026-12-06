@@ -197,6 +197,8 @@ final class LauncherCoordinator {
             paletteCoordinator.togglePalette(mode: .emoji)
         case .searchFiles:
             fileSearchCoordinator.show()
+        case .pinnedFolders:
+            core.pinnedFolderCoordinator.show()
         case .searchMenuItems:
             menuSearchCoordinator.show()
         case .switchWindows:

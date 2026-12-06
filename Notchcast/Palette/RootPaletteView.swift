@@ -86,6 +86,8 @@ struct RootPaletteView: View {
         case .fileSearch:
             return FileSearchScreen(
                 session: fileSearch, core: core, vm: vm, openActions: openActions)
+        case .pinnedFolders:
+            return PinnedFoldersScreen(core: core, vm: vm, openActions: openActions)
         case .menuSearch:
             return MenuSearchScreen(
                 session: menuSearch, core: core, vm: vm, openActions: openActions)

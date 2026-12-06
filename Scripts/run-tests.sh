@@ -385,6 +385,9 @@ run DictionaryTests        Notchcast/Features/Dictionary/Model/DictionaryEntry.s
                            Notchcast/Features/Dictionary/Model/DictionaryMarkup.swift
 run PortManagerTests       Notchcast/Features/Ports/Model/*.swift
 run KeepAwakeTests         Notchcast/Features/KeepAwake/Model/*.swift
+run PinnedFoldersTests     Notchcast/Features/PinnedFolders/Model/*.swift
+run XNotchFoldersMigrationTests Notchcast/Migrations/XNotchFoldersMigration.swift \
+                           Notchcast/Features/PinnedFolders/Model/*.swift
 run ColorPickerTests       Notchcast/Features/ColorPicker/Model/*.swift \
                            Notchcast/Features/Clipboard/Model/ColorValue.swift \
                            Notchcast/Features/Clipboard/Model/ColorFormat.swift \

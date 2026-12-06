@@ -304,6 +304,7 @@ final class DeepLinkCoordinator {
             paletteCoordinator.togglePalette(mode: .calculatorHistory, seeding: text)
         case .searchQuicklinks: paletteCoordinator.togglePalette(mode: .quicklinks, seeding: text)
         case .searchFiles: core.fileSearchCoordinator.show(query: text)
+        case .pinnedFolders: core.pinnedFolderCoordinator.show(query: text)
         case .define: core.dictionaryCoordinator.show(term: text)
         case .convertColor: core.colorPickerCoordinator.showConvert(text: text)
         case .colorNames: core.colorPickerCoordinator.showNames(text: text)

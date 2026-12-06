@@ -51,6 +51,7 @@ enum DeepLinkConsentPolicy {
             .decaffeinate, .toggleCaffeinate, .caffeinateFor, .caffeinateUntil:
             true
         case .quickAI, .aiChat, .calculatorHistory, .clipboardHistory, .searchEmoji, .searchFiles,
+            .pinnedFolders,
             .searchMenuItems, .switchWindows, .switchWindowsBackwards, .createCustomCommand,
             .searchCustomCommands, .define, .searchSkills, .manageSkills, .managePlugins,
             .inspectAgentPackage, .mySchedule, .createEvent, .showNotes, .createNote,

@@ -38,6 +38,7 @@ open with an `## Invariants` section; read it before changing anything in that a
 [downloader](features/downloader.md) ·
 [skills](features/skills.md) ·
 [file search](features/file-search.md) ·
+[pinned folders](features/pinned-folders.md) ·
 [menu search](features/menu-search.md) ·
 [notes](features/notes.md) ·
 [snippets](features/snippets.md) ·

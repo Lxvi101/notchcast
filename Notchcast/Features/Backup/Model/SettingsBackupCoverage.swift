@@ -47,6 +47,7 @@ enum SettingsBackupCoverage {
         "portPrimaryAction": .portPrimaryAction,
         "portsShowInMenuBar": .portsShowInMenuBar,
         "portNames": .portNames,
+        "pinnedFolders": .pinnedFolders,
         "customCommandsEnabled": .customCommandsEnabled,
         "customCommandsShowInLauncher": .customCommandsShowInLauncher,
         "snippetsShowInLauncher": .snippetsShowInLauncher,

@@ -450,6 +450,11 @@ final class AppSettings {
         didSet { defaults.set(portNames.stored, forKey: Key.portNames.rawValue) }
     }
 
+    /// Absent until the list is first changed, which reads as the starter folders.
+    var pinnedFolders: PinnedFolders {
+        didSet { defaults.set(pinnedFolders.stored, forKey: Key.pinnedFolders.rawValue) }
+    }
+
     /// Off by default: connecting a server is consent to run code Notchcast did not write.
     var mcpEnabled: Bool {
         didSet { defaults.set(mcpEnabled, forKey: Key.mcpEnabled.rawValue) }
@@ -912,6 +917,7 @@ final class AppSettings {
         case .portPrimaryAction: adopt(\.portPrimaryAction, from: stored)
         case .portsShowInMenuBar: adopt(\.portsShowInMenuBar, from: stored)
         case .portNames: adopt(\.portNames, from: stored)
+        case .pinnedFolders: adopt(\.pinnedFolders, from: stored)
         case .customCommandsEnabled: adopt(\.customCommandsEnabled, from: stored)
         case .customCommandsShowInLauncher: adopt(\.customCommandsShowInLauncher, from: stored)
         case .snippetsEnabled: adopt(\.snippetsEnabled, from: stored)
@@ -1172,6 +1178,9 @@ final class AppSettings {
         portsShowInMenuBar = defaults.bool(forKey: Key.portsShowInMenuBar.rawValue)
         portNames = PortNames(
             stored: defaults.dictionary(forKey: Key.portNames.rawValue) as? [String: String] ?? [:])
+        pinnedFolders =
+            (defaults.array(forKey: Key.pinnedFolders.rawValue) as? [[String: String]])
+            .map(PinnedFolders.init(stored:)) ?? .starter
         aiEnabled = defaults.bool(forKey: Key.aiEnabled.rawValue)
         mcpEnabled = defaults.bool(forKey: Key.mcpEnabled.rawValue)
         customCommandsEnabled = defaults.bool(forKey: Key.customCommandsEnabled.rawValue)

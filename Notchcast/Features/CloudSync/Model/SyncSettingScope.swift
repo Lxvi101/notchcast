@@ -22,7 +22,8 @@ enum SyncSettingScope {
             .quicklinksEnabled, .appleShortcutsEnabled, .aiEnabled, .dictationModel,
             .dictationMicrophone, .fileSearchEnabled, .fileSearchScopes, .notesEnabled,
             .notesFolder, .snippetsFolder, .navigationEnabled, .windowManagementEnabled,
-            .clipboardEnabled, .macTubeEnabled, .macTubeOutputFolder, .skillsDefaultAgents:
+            .clipboardEnabled, .macTubeEnabled, .macTubeOutputFolder, .skillsDefaultAgents,
+            .pinnedFolders:
             nil
         case .showInMenuBar: .showInMenuBar
         case .appearance, .animationsEnabled, .iconStyle: .appearance
@@ -41,7 +42,8 @@ enum SyncSettingScope {
             .dictationShortcut, .fileSearchCommands, .notesCommands, .snippetsCommands,
             .navigationCommands, .windowShortcuts, .windowAliases, .windowManagementCommands,
             .clipboardCommands, .emojiCommands, .calendarCommands, .portsCommands,
-            .keepAwakeCommands, .colorPickerCommands, .macTubeCommands, .skillsCommands:
+            .keepAwakeCommands, .colorPickerCommands, .macTubeCommands, .skillsCommands,
+            .pinnedFoldersCommands:
             .hotkeysAndAliases
         case .automaticallyCheckForUpdates, .popToRootTimeout, .escapeKeyBehavior,
             .autoSwitchInputSource, .supportReminders, .openOnCursorScreen, .paletteDraggable,

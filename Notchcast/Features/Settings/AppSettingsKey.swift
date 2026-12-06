@@ -52,6 +52,7 @@ enum AppSettingsKey: String, CaseIterable {
     case portPrimaryAction = "portPrimaryAction"
     case portsShowInMenuBar = "portsShowInMenuBar"
     case portNames = "portNames"
+    case pinnedFolders = "pinnedFolders"
     case customCommandsEnabled = "customCommandsEnabled"
     case customCommandsShowInLauncher = "customCommandsShowInLauncher"
     case snippetsEnabled = "snippetsEnabled"

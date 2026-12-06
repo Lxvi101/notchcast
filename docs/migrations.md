@@ -31,3 +31,4 @@ When the check fails, delete everything the row lists, then the row.
 
 | Migration | Repairs | Delete with it |
 | --------- | ------- | -------------- |
+| `XNotchFoldersMigration` | brings the list from XNotch's retired Folders extension into Pinned Folders, until that list is first saved here | `Migrations/XNotchFoldersMigration.swift`, its call and `importXNotchFolders()` in `AppCore`, `Tests/XNotchFoldersMigrationTests.swift`, its `run-tests.sh` line and its row in testing.md |

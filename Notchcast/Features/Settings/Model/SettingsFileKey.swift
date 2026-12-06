@@ -79,6 +79,8 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case fileSearchRemovedDefaultPatterns = "fileSearch.removedDefaultPatterns"
     case fileSearchShowInLauncher = "fileSearch.showInLauncher"
     case fileSearchCommands = "fileSearch.commands"
+    case pinnedFolders = "folders.pinned"
+    case pinnedFoldersCommands = "folders.commands"
     case notesEnabled = "notes.enabled"
     case notesRendersMarkdown = "notes.rendersMarkdown"
     case notesShowsFormattingBar = "notes.showsFormattingBar"

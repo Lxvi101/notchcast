@@ -39,6 +39,7 @@ private extension PaletteMode {
         case .calculatorHistory: .calculatorHistory
         case .emoji: .searchEmoji
         case .fileSearch: .searchFiles
+        case .pinnedFolders: .pinnedFolders
         case .menuSearch: .searchMenuItems
         case .switchWindows: .switchWindows
         case .rooms: .switchRoom

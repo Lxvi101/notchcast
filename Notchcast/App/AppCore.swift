@@ -229,6 +229,8 @@ final class AppCore {
     @ObservationIgnored private(set) lazy var portCoordinator = PortCoordinator(
         session: ports, settings: settings, palette: palette,
         paletteCoordinator: paletteCoordinator, core: self)
+    @ObservationIgnored private(set) lazy var pinnedFolderCoordinator = PinnedFolderCoordinator(
+        settings: settings, paletteCoordinator: paletteCoordinator, core: self)
     @ObservationIgnored private(set) lazy var keepAwakeCoordinator = KeepAwakeCoordinator(
         settings: settings, paletteCoordinator: paletteCoordinator, core: self)
     @ObservationIgnored private(set) lazy var colorPickerCoordinator = ColorPickerCoordinator(
@@ -318,6 +320,7 @@ final class AppCore {
             NSApp.setActivationPolicy(.accessory)
             dictationAudioDucker.recover()
             load()
+            importXNotchFolders()
             loadHotKeys()
             pinnedEmoji.onPersistenceFailure = { [weak self] in
                 self?.showMessage(String(localized: "Couldn't save Emoji & Symbols pins"), tone: .danger)
@@ -522,6 +525,15 @@ final class AppCore {
         }
         if settings.snippetsEnabled { Task { await snippetsStore.start() } }
         observeSharedSettings()
+    }
+
+    private func importXNotchFolders() {
+        let home = FileManager.default.homeDirectoryForCurrentUser
+        let stored = UserDefaults.standard.object(forKey: AppSettingsKey.pinnedFolders.rawValue) != nil
+        let data = stored ? nil : try? Data(contentsOf: XNotchFoldersMigration.file(homeDirectory: home))
+        guard let folders = XNotchFoldersMigration.folders(hasStoredList: stored, data: data, homeDirectory: home)
+        else { return }
+        settings.pinnedFolders = folders
     }
 
     private func loadHotKeys() {

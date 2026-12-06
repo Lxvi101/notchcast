@@ -176,6 +176,8 @@ enum SettingsFileSchema {
         case .portPrimaryAction: return bind(settings, \.portPrimaryAction)
         case .portsShowInMenuBar: return bind(settings, \.portsShowInMenuBar)
         case .portNames: return bind(settings, \.portNames)
+        case .pinnedFolders: return bind(settings, \.pinnedFolders)
+        case .pinnedFoldersCommands: return launcher.commandsBinding(for: key, owner: .pinnedFolders)
         case .portsCommands: return launcher.commandsBinding(for: key, owner: .ports)
         case .keepAwakePreventsDisplaySleep: return bind(settings, \.keepAwakePreventsDisplaySleep)
         case .keepAwakeAllowsScreenSaver: return bind(settings, \.keepAwakeAllowsScreenSaver)

@@ -36,7 +36,7 @@ Independently of the folder tree, every mature subsystem has converged on the sa
 │ OpenPortIndex · PortNames · PortExposure · ProcessArguments                │
 │ KeepAwake{Duration,TimeOfDay,Schedule,ScheduleRequest,Session,Policy,      │
 │ Options,ScreenSaverPolicy,MenuBar}                                         │
-│ ColorPicker/Model/* ·                                                      │
+│ ColorPicker/Model/* · PinnedFolders · XNotchFoldersMigration               │
 │ WindowSwitch{Entry,Order,Query}                                            │
 └──────────────────────────────────┬─────────────────────────────────────────┘
                                    │ consumed by

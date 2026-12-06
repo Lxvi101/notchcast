@@ -107,7 +107,7 @@ enum SettingsSearchCatalog {
 
     static let entries: [SettingsSearchEntry] =
         general + iCloudSync + applications + systemSettings + systemActions + commands + quicklinks
-        + appleShortcuts + fallbacks + clipboard + snippets + fileSearch + windowManagement
+        + appleShortcuts + fallbacks + clipboard + snippets + fileSearch + pinnedFolders + windowManagement
         + navigation + notes + calendar + emoji + ports + keepAwake + colorPicker + macTube + ai
         + quickActions + skills + dictation + extensions + permissions + backup + about
 
@@ -398,6 +398,16 @@ enum SettingsSearchCatalog {
         .init(
             group: .fileSearchIgnorePatterns, "Ignore Patterns",
             keywords: ["exclude", "glob", "node_modules", "skip", "ignore folder"])
+    ]
+
+    private static let pinnedFolders: [SettingsSearchEntry] = [
+        .init(pane: .pinnedFolders, keywords: ["folders", "favorite folders", "finder", "shortcuts"]),
+        .init(
+            group: .pinnedFoldersFolders, "Pinned folders",
+            keywords: ["add folder", "rename", "reorder", "remove", "downloads", "desktop"]),
+        .init(
+            group: .pinnedFoldersCommands, "Pinned Folders commands",
+            keywords: ["shortcut", "hotkey", "launcher"])
     ]
 
     private static let notes: [SettingsSearchEntry] = [

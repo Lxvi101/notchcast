@@ -51,6 +51,7 @@ extension SettingsBackup {
             portPrimaryAction: s.portPrimaryAction.rawValue,
             portsShowInMenuBar: s.portsShowInMenuBar,
             portNames: s.portNames.stored,
+            pinnedFolders: s.pinnedFolders.stored,
             customCommandsEnabled: s.customCommandsEnabled,
             customCommandsShowInLauncher: s.customCommandsShowInLauncher,
             snippetsShowInLauncher: s.snippetsShowInLauncher,
@@ -382,6 +383,10 @@ extension SettingsBackup {
         }
         if let names = s.portNames {
             settings.portNames = PortNames(stored: names)
+            count += 1
+        }
+        if let folders = s.pinnedFolders {
+            settings.pinnedFolders = PinnedFolders(stored: folders)
             count += 1
         }
         if let flag = s.customCommandsEnabled {

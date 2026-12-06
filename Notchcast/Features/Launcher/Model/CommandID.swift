@@ -13,6 +13,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     case pasteSequentially = "command:paste-sequentially"
     case searchEmoji = "command:search-emoji"
     case searchFiles = "command:search-files"
+    case pinnedFolders = "command:pinned-folders"
     case searchMenuItems = "command:search-menu-items"
     case switchWindows = "command:switch-windows"
     case switchWindowsBackwards = "command:switch-windows-backwards"
@@ -116,6 +117,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .pasteSequentially: return "Paste Sequentially"
         case .searchEmoji: return "Search Emoji & Symbols"
         case .searchFiles: return "Search Files"
+        case .pinnedFolders: return "Pinned Folders"
         case .searchMenuItems: return "Search Menu Bar Items"
         case .switchWindows: return "Switch Windows"
         case .switchWindowsBackwards: return "Switch Windows Backwards"
@@ -195,6 +197,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .pasteSequentially: return "arrow.right.doc.on.clipboard"
         case .searchEmoji: return "face.smiling.inverse"
         case .searchFiles: return "doc.text.magnifyingglass"
+        case .pinnedFolders: return "folder.fill"
         case .searchMenuItems: return "menubar.rectangle"
         case .switchWindows, .switchWindowsBackwards: return "macwindow.on.rectangle"
         case .openCamera: return "camera.fill"
@@ -265,7 +268,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
             return .indigo
         case .calculatorHistory, .checkForUpdates: return .green
         case .searchEmoji, .searchSkills, .manageSkills, .managePlugins, .inspectAgentPackage: return .orange
-        case .searchFiles, .openInBrowser, .createQuicklink, .searchQuicklinks, .importQuicklinks,
+        case .searchFiles, .pinnedFolders, .openInBrowser, .createQuicklink, .searchQuicklinks, .importQuicklinks,
             .exportQuicklinks:
             return .blue
         case .searchMenuItems, .switchWindows, .switchWindowsBackwards, .runShellCommand,
