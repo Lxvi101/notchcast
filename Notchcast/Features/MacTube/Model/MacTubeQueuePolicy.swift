@@ -13,21 +13,30 @@ enum MacTubeQueuePolicy {
         return jobs.filter { $0.status == .queued }.prefix(limit - busy).map(\.id)
     }
 
-    /// Skips what is already on its way, or already saved and still on disk, in the same kind.
+    /// Everything asked for downloads, saved before or not. Only an item already queued or running in
+    /// the same kind and the same place is left out, because both would write the same file at once.
     static func fresh(
-        _ videos: [MacTubeVideo], kind: MacTubeMediaKind, jobs: [MacTubeJob],
-        history: [MacTubeHistoryItem], fileExists: (String) -> Bool
-    ) -> (fresh: [MacTubeVideo], skipped: Int) {
-        var known = Set(jobs.filter { $0.isActive && $0.request.kind == kind }.map(\.video.id))
-        for item in history where item.request.kind == kind && fileExists(item.outputPath) {
-            known.insert(item.video.id)
-        }
+        _ videos: [MacTubeVideo], kind: MacTubeMediaKind, jobs: [MacTubeJob]
+    ) -> (fresh: [MacTubeVideo], alreadyQueued: Int) {
+        var busy = Set(jobs.filter { $0.isActive && $0.request.kind == kind }.map { Target($0.video) })
         var fresh: [MacTubeVideo] = []
-        for video in videos where !known.contains(video.id) {
-            known.insert(video.id)
+        for video in videos where busy.insert(Target(video)).inserted {
             fresh.append(video)
         }
         return (fresh, videos.count - fresh.count)
+    }
+
+    /// What decides the file name: the same video at another playlist position is another file.
+    private struct Target: Hashable {
+        let id: String
+        let playlistTitle: String?
+        let playlistIndex: Int?
+
+        init(_ video: MacTubeVideo) {
+            id = video.id
+            playlistTitle = video.playlistTitle
+            playlistIndex = video.playlistIndex
+        }
     }
 
     /// A retry takes the failure's own advice: sign in through Chrome, or relax the format.
@@ -39,6 +48,7 @@ enum MacTubeQueuePolicy {
         retried.eta = nil
         retried.failure = nil
         retried.outputPath = nil
+        retried.resumesPartialFile = true
         switch job.failure?.kind {
         case .signInRequired: retried.request.usesChromeSignIn = true
         case .noCompatibleFormat:

@@ -72,7 +72,7 @@ enum SettingsTab: CaseIterable, Identifiable {
         case .ports: return String(localized: "Port Manager")
         case .keepAwake: return String(localized: "Keep Awake")
         case .colorPicker: return String(localized: "Color Picker")
-        case .macTube: return "MacTube"
+        case .macTube: return "Downloader"
         case .calendar: return String(localized: "Calendar")
         case .extensions: return String(localized: "Extensions")
         case .permissions: return String(localized: "Permissions")

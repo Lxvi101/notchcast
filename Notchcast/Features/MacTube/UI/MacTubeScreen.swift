@@ -136,7 +136,7 @@ struct MacTubeScreen: PaletteScreen {
                 title: CommandID.macTubeDownloads.name, systemImage: CommandID.macTubeDownloads.sfSymbol,
                 startsSection: true
             ) { coordinator.showDownloads() },
-            PopoverMenuItem(title: String(localized: "MacTube Settings…"), systemImage: "gearshape", shortcut: "⌥⌘,") {
+            PopoverMenuItem(title: String(localized: "Downloader Settings…"), systemImage: "gearshape", shortcut: "⌥⌘,") {
                 coordinator.showSettings()
             }
         ]
@@ -177,11 +177,11 @@ struct MacTubeScreen: PaletteScreen {
         if vm.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             EmptyResults(
                 text: String(localized: "Paste a video or playlist link"),
-                detail: String(localized: "MacTube saves videos, playlists and audio with yt-dlp."),
+                detail: String(localized: "Notchcast saves videos, playlists and audio with yt-dlp."),
                 systemImage: "link")
         } else if url == nil {
             EmptyResults(
-                text: String(localized: "Not a link MacTube can download"),
+                text: String(localized: "Not a link Notchcast can download"),
                 detail: String(localized: "Enter an address that starts with http:// or https://."),
                 systemImage: "link")
         } else if coordinator.tools.scannedAt == nil {
@@ -217,7 +217,7 @@ struct MacTubeScreen: PaletteScreen {
         if needsYtDlp {
             return [
                 .card(
-                    symbol: "arrow.down.circle.fill", title: String(localized: "MacTube needs yt-dlp"),
+                    symbol: "arrow.down.circle.fill", title: String(localized: "Downloading needs yt-dlp"),
                     detail: String(
                         localized: """
                             yt-dlp does the downloading. Install its official macOS build into Notchcast, \

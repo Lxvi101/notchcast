@@ -94,6 +94,14 @@ struct MacTubeTests {
         check("Chrome sign-in is requested", videoArguments.contains("--cookies-from-browser"))
         check("SponsorBlock segments are cut", videoArguments.contains("--sponsorblock-remove"))
         check("progress is printed for the parser", videoArguments.contains(MacTubeOutputParser.progressTemplate))
+        check(
+            "a new download replaces a file already there instead of skipping it",
+            videoArguments.contains("--force-overwrites") && !videoArguments.contains("--continue"))
+        let retryArguments = MacTubeArguments.download(
+            entry, request: videoRequest, environment: environment, resumesPartialFile: true)
+        check(
+            "a retry continues the partial file",
+            retryArguments.contains("--continue") && !retryArguments.contains("--force-overwrites"))
 
         let audioRequest = MacTubeRequest(kind: .audio, quality: .best, audioFormat: .original, usesChromeSignIn: false)
         let audioArguments = MacTubeArguments.download(entry, request: audioRequest, environment: environment)
@@ -188,13 +196,23 @@ struct MacTubeTests {
             id: UUID(), video: candidates[1], request: videoRequest, outputPath: "/kept", completedAt: .now)
         let gone = MacTubeHistoryItem(
             id: UUID(), video: candidates[2], request: videoRequest, outputPath: "/gone", completedAt: .now)
-        let fresh = MacTubeQueuePolicy.fresh(
-            candidates, kind: .video, jobs: queue, history: [saved, gone], fileExists: { $0 == "/kept" })
-        check("queued, saved and repeated items are skipped", fresh.fresh.map(\.id) == ["f", "g"])
-        check("the skipped count includes repeats", fresh.skipped == 3)
-        let asAudio = MacTubeQueuePolicy.fresh(
-            candidates, kind: .audio, jobs: queue, history: [saved], fileExists: { _ in true })
+        let fresh = MacTubeQueuePolicy.fresh(candidates, kind: .video, jobs: queue)
+        check("only what is already queued or running is left out", fresh.fresh.map(\.id) == ["e", "f", "g"])
+        check("the left-out count includes repeats in one request", fresh.alreadyQueued == 2)
+        let done = [job("a", .completed), job("b", .failed), job("c", .cancelled)]
+        check(
+            "finished, failed or cancelled jobs do not block a new download",
+            MacTubeQueuePolicy.fresh(candidates, kind: .video, jobs: done).fresh.map(\.id) == ["a", "e", "f", "g"])
+        let asAudio = MacTubeQueuePolicy.fresh(candidates, kind: .audio, jobs: queue)
         check("the other kind of the same item is not a duplicate", asAudio.fresh.map(\.id) == ["a", "e", "f", "g"])
+        let twice = [3, 9].map {
+            MacTubeVideo(
+                id: "x", title: "x", uploader: "", duration: nil, pageURL: "https://a.com/x",
+                playlistTitle: "Mix", playlistIndex: $0)
+        }
+        check(
+            "the same video twice in a playlist saves both files",
+            MacTubeQueuePolicy.fresh(twice, kind: .video, jobs: []).fresh.count == 2)
 
         var failed = job("h", .failed)
         failed.failure = MacTubeFailure(kind: .signInRequired, message: "")
@@ -203,6 +221,8 @@ struct MacTubeTests {
         let relaxed = MacTubeQueuePolicy.retried(failed)
         check("a format failure retries at the best quality", relaxed.request.quality == .best)
         check("a retry is queued again", relaxed.status == .queued && relaxed.failure == nil)
+        check("a retry continues its partial file", relaxed.resumesPartialFile == true)
+        check("a new job starts over", job("n", .queued).resumesPartialFile == nil)
 
         let older = MacTubeHistoryItem(
             id: UUID(), video: candidates[0], request: videoRequest, outputPath: "/kept",
@@ -277,14 +297,19 @@ struct MacTubeTests {
         // MARK: Library
 
         var library = MacTubeLibrary()
-        library.jobs = queue
+        library.jobs = queue + [relaxed]
         library.history = [saved]
         library.lastToolUpdateCheck = now
         let roundTrip = (try? library.encoded()).map { MacTubeLibrary.decode($0) }
         check("the library survives a round trip", roundTrip == library)
+        let olderLibrary = #"{"jobs":[{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","video":{"id":"a","title":"a","uploader":"","pageURL":"https://a.com/a"},"request":{"kind":"video","quality":"best","audioFormat":"mp3","usesChromeSignIn":false},"status":"failed","fraction":0}],"history":[]}"#
+        check(
+            "a library saved before retries were marked still reads",
+            MacTubeLibrary.decode(Data(olderLibrary.utf8)).jobs.first?.resumesPartialFile == nil
+                && MacTubeLibrary.decode(Data(olderLibrary.utf8)).jobs.count == 1)
         check("a damaged file starts empty", MacTubeLibrary.decode(Data("{".utf8)) == MacTubeLibrary())
 
-        print(failures == 0 ? "All MacTube tests passed." : "\(failures) MacTube test(s) failed.")
+        print(failures == 0 ? "All downloader tests passed." : "\(failures) downloader test(s) failed.")
         if failures > 0 { exit(1) }
     }
 }

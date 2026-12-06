@@ -146,7 +146,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .generateColors: return "Generate Colors"
         case .downloadVideo: return "Download Video"
         case .downloadAudio: return "Download Audio"
-        case .macTubeDownloads: return "MacTube Downloads"
+        case .macTubeDownloads: return "Downloads"
         case .searchSkills: return "Search Skills"
         case .manageSkills: return "Manage Skills"
         case .managePlugins: return "Manage Plugins"

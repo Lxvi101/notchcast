@@ -49,9 +49,9 @@ MIT, same terms as above). It includes "Name that Color" by Chirag Mehta
 (<https://chir.ag/projects/ntc>), licensed under Creative Commons Attribution 2.5
 (<https://creativecommons.org/licenses/by/2.5/>).
 
-## MacTube
+## Downloader
 
-The MacTube downloader runs yt-dlp (<https://github.com/yt-dlp/yt-dlp>, Unlicense) and, when
+The video downloader runs yt-dlp (<https://github.com/yt-dlp/yt-dlp>, Unlicense) and, when
 present, FFmpeg as separate programs. Neither is bundled; Notchcast can download the official
 yt-dlp release on request and verifies its published checksum.
 

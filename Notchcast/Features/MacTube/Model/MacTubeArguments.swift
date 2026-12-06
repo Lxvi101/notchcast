@@ -1,6 +1,6 @@
 import Foundation
 
-/// The yt-dlp command lines MacTube runs, built from plain values so each flag is testable.
+/// The yt-dlp command lines the downloader runs, built from plain values so each flag is testable.
 enum MacTubeArguments {
     /// Machine facts and preferences shared by every download.
     struct Environment: Sendable, Equatable {
@@ -21,11 +21,14 @@ enum MacTubeArguments {
         return arguments + ["--", url.absoluteString]
     }
 
+    /// A new download replaces a file already saved under its name, rather than yt-dlp reporting it
+    /// as done; a retry (`resumesPartialFile`) keeps the partial file and continues it.
     static func download(
-        _ video: MacTubeVideo, request: MacTubeRequest, environment: Environment
+        _ video: MacTubeVideo, request: MacTubeRequest, environment: Environment, resumesPartialFile: Bool = false
     ) -> [String] {
         var arguments = [
-            "--newline", "--no-quiet", "--progress", "--continue", "--no-mtime", "--windows-filenames",
+            "--newline", "--no-quiet", "--progress", "--no-mtime", "--windows-filenames",
+            resumesPartialFile ? "--continue" : "--force-overwrites",
             "--progress-template", MacTubeOutputParser.progressTemplate,
             "--print", MacTubeOutputParser.doneTemplate,
             "-o", outputTemplate(folder: environment.outputFolder, video: video)

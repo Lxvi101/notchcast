@@ -33118,54 +33118,54 @@
         }
       }
     },
-    "Choose the %@ executable MacTube should run." : {
+    "Choose the %@ executable Notchcast should run." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle das %@-Programm, das MacTube ausführen soll."
+            "value" : "Wähle das %@-Programm, das Notchcast ausführen soll."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige el ejecutable de %@ que MacTube debe usar."
+            "value" : "Elige el ejecutable de %@ que Notchcast debe usar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez l’exécutable %@ que MacTube doit utiliser."
+            "value" : "Choisissez l’exécutable %@ que Notchcast doit utiliser."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube が実行する %@ の実行ファイルを選択してください。"
+            "value" : "Notchcast が実行する %@ の実行ファイルを選択してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube가 실행할 %@ 실행 파일을 선택하세요."
+            "value" : "Notchcast가 실행할 %@ 실행 파일을 선택하세요."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolha o executável do %@ que o MacTube deve usar."
+            "value" : "Escolha o executável do %@ que o Notchcast deve usar."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите исполняемый файл %@ для MacTube."
+            "value" : "Выберите исполняемый файл %@ для Notchcast."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择 MacTube 应运行的 %@ 可执行文件。"
+            "value" : "选择 Notchcast 应运行的 %@ 可执行文件。"
           }
         }
       }
@@ -33274,54 +33274,54 @@
         }
       }
     },
-    "Choose where MacTube saves downloads." : {
+    "Choose where downloads are saved." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle, wo MacTube Downloads speichert."
+            "value" : "Wähle, wo Downloads gespeichert werden."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige dónde guarda MacTube las descargas."
+            "value" : "Elige dónde se guardan las descargas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez où MacTube enregistre les téléchargements."
+            "value" : "Choisissez où enregistrer les téléchargements."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube がダウンロードを保存する場所を選択してください。"
+            "value" : "ダウンロードの保存先を選択してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube가 다운로드를 저장할 위치를 선택하세요."
+            "value" : "다운로드를 저장할 위치를 선택하세요."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolha onde o MacTube salva os downloads."
+            "value" : "Escolha onde os downloads são salvos."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите, куда MacTube сохраняет загрузки."
+            "value" : "Выберите, куда сохранять загрузки."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择 MacTube 保存下载内容的位置。"
+            "value" : "选择下载内容的保存位置。"
           }
         }
       }
@@ -40440,54 +40440,54 @@
         }
       }
     },
-    "Clear MacTube history?" : {
+    "Clear download history?" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube-Verlauf löschen?"
+            "value" : "Download-Verlauf löschen?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Borrar el historial de MacTube?"
+            "value" : "¿Borrar el historial de descargas?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effacer l’historique de MacTube ?"
+            "value" : "Effacer l’historique des téléchargements ?"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube の履歴を消去しますか？"
+            "value" : "ダウンロード履歴を消去しますか？"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 기록을 지우시겠습니까?"
+            "value" : "다운로드 기록을 지우시겠습니까?"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limpar o histórico do MacTube?"
+            "value" : "Limpar o histórico de downloads?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Очистить историю MacTube?"
+            "value" : "Очистить историю загрузок?"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要清除 MacTube 历史记录吗？"
+            "value" : "要清除下载历史记录吗？"
           }
         }
       }
@@ -63190,54 +63190,54 @@
         }
       }
     },
-    "Enable MacTube" : {
+    "Enable Downloader" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube aktivieren"
+            "value" : "Downloader aktivieren"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activar MacTube"
+            "value" : "Activar el descargador"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activer MacTube"
+            "value" : "Activer le téléchargeur"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube を有効にする"
+            "value" : "ダウンローダを有効にする"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 활성화"
+            "value" : "다운로더 활성화"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ativar MacTube"
+            "value" : "Ativar o downloader"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Включить MacTube"
+            "value" : "Включить загрузчик"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "启用 MacTube"
+            "value" : "启用下载器"
           }
         }
       }
@@ -90607,265 +90607,263 @@
         }
       }
     },
-    "MacTube" : {
-      "shouldTranslate" : false
-    },
-    "MacTube commands" : {
+    "Downloader" : {
+      "shouldTranslate" : false,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube-Befehle"
+            "value" : "Downloader"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comandos de MacTube"
+            "value" : "Descargador"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Commandes MacTube"
+            "value" : "Téléchargeur"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube のコマンド"
+            "value" : "ダウンローダ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 명령"
+            "value" : "다운로더"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comandos do MacTube"
+            "value" : "Downloader"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Команды MacTube"
+            "value" : "Загрузчик"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 命令"
+            "value" : "下载器"
           }
         }
       }
     },
-    "MacTube Downloads" : {
+    "Downloader commands" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube-Downloads"
+            "value" : "Downloader-Befehle"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descargas de MacTube"
+            "value" : "Comandos del descargador"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Téléchargements MacTube"
+            "value" : "Commandes du téléchargeur"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube のダウンロード"
+            "value" : "ダウンローダのコマンド"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 다운로드"
+            "value" : "다운로더 명령"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Downloads do MacTube"
+            "value" : "Comandos do downloader"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Загрузки MacTube"
+            "value" : "Команды загрузчика"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 下载"
+            "value" : "下载器命令"
           }
         }
       }
     },
-    "MacTube needs yt-dlp" : {
+    "Downloading needs yt-dlp" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube braucht yt-dlp"
+            "value" : "Zum Laden wird yt-dlp gebraucht"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube necesita yt-dlp"
+            "value" : "Para descargar se necesita yt-dlp"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube a besoin de yt-dlp"
+            "value" : "Le téléchargement nécessite yt-dlp"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube には yt-dlp が必要です"
+            "value" : "ダウンロードには yt-dlp が必要です"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube에는 yt-dlp가 필요합니다"
+            "value" : "다운로드하려면 yt-dlp가 필요합니다"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O MacTube precisa do yt-dlp"
+            "value" : "Para baixar é preciso o yt-dlp"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube нужен yt-dlp"
+            "value" : "Для загрузки нужен yt-dlp"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 需要 yt-dlp"
+            "value" : "下载需要 yt-dlp"
           }
         }
       }
     },
-    "MacTube saves videos, playlists and audio with yt-dlp." : {
+    "Notchcast saves videos, playlists and audio with yt-dlp." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube speichert Videos, Playlists und Audio mit yt-dlp."
+            "value" : "Notchcast speichert Videos, Playlists und Audio mit yt-dlp."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube guarda videos, listas y audio con yt-dlp."
+            "value" : "Notchcast guarda videos, listas y audio con yt-dlp."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube enregistre vidéos, playlists et audio avec yt-dlp."
+            "value" : "Notchcast enregistre vidéos, playlists et audio avec yt-dlp."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube は yt-dlp で動画、プレイリスト、オーディオを保存します。"
+            "value" : "Notchcast は yt-dlp で動画、プレイリスト、オーディオを保存します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube는 yt-dlp로 동영상, 재생목록, 오디오를 저장합니다."
+            "value" : "Notchcast는 yt-dlp로 동영상, 재생목록, 오디오를 저장합니다."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O MacTube salva vídeos, playlists e áudio com o yt-dlp."
+            "value" : "O Notchcast salva vídeos, playlists e áudio com o yt-dlp."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube сохраняет видео, плейлисты и аудио с помощью yt-dlp."
+            "value" : "Notchcast сохраняет видео, плейлисты и аудио с помощью yt-dlp."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 使用 yt-dlp 保存视频、播放列表和音频。"
+            "value" : "Notchcast 使用 yt-dlp 保存视频、播放列表和音频。"
           }
         }
       }
     },
-    "MacTube Settings…" : {
+    "Downloader Settings…" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube-Einstellungen …"
+            "value" : "Downloader-Einstellungen …"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajustes de MacTube…"
+            "value" : "Ajustes del descargador…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réglages de MacTube…"
+            "value" : "Réglages du téléchargeur…"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube の設定…"
+            "value" : "ダウンローダの設定…"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 설정…"
+            "value" : "다운로더 설정…"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajustes do MacTube…"
+            "value" : "Ajustes do downloader…"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Настройки MacTube…"
+            "value" : "Настройки загрузчика…"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 设置…"
+            "value" : "下载器设置…"
           }
         }
       }
@@ -105847,54 +105845,54 @@
         }
       }
     },
-    "Not a link MacTube can download" : {
+    "Not a link Notchcast can download" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein Link, den MacTube laden kann"
+            "value" : "Kein Link, den Notchcast laden kann"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No es un enlace que MacTube pueda descargar"
+            "value" : "No es un enlace que Notchcast pueda descargar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lien que MacTube ne peut pas télécharger"
+            "value" : "Lien que Notchcast ne peut pas télécharger"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube でダウンロードできるリンクではありません"
+            "value" : "Notchcast でダウンロードできるリンクではありません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube가 다운로드할 수 있는 링크가 아닙니다"
+            "value" : "Notchcast가 다운로드할 수 있는 링크가 아닙니다"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não é um link que o MacTube possa baixar"
+            "value" : "Não é um link que o Notchcast possa baixar"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube не может загрузить эту ссылку"
+            "value" : "Notchcast не может загрузить эту ссылку"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacTube 无法下载此链接"
+            "value" : "Notchcast 无法下载此链接"
           }
         }
       }
@@ -144767,54 +144765,54 @@
         }
       }
     },
-    "Skipped %lld already saved; downloading the rest" : {
+    "%lld already downloading; downloading the rest" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld bereits gespeicherte übersprungen; der Rest wird geladen"
+            "value" : "%lld werden schon geladen; der Rest wird geladen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se omitieron %lld ya guardados; descargando el resto"
+            "value" : "%lld ya se están descargando; descargando el resto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld déjà enregistrées ignorées ; téléchargement du reste"
+            "value" : "%lld déjà en cours ; téléchargement du reste"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保存済みの%lld件をスキップし、残りをダウンロード中"
+            "value" : "%lld件はダウンロード中のため、残りをダウンロード中"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이미 저장된 %lld개를 건너뛰고 나머지를 다운로드 중"
+            "value" : "%lld개는 이미 다운로드 중이며 나머지를 다운로드 중"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld já salvos foram ignorados; baixando o restante"
+            "value" : "%lld já estão sendo baixados; baixando o restante"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пропущено уже сохранённых: %lld; загружается остальное"
+            "value" : "Уже загружается: %lld; загружается остальное"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已跳过 %lld 个已保存的，正在下载其余的"
+            "value" : "%lld 个已在下载，正在下载其余的"
           }
         }
       }
@@ -161848,54 +161846,54 @@
         }
       }
     },
-    "Those videos are already downloaded or queued." : {
+    "Those videos are already downloading." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Videos sind schon geladen oder in der Warteschlange."
+            "value" : "Diese Videos werden schon geladen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esos videos ya están descargados o en cola."
+            "value" : "Esos videos ya se están descargando."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ces vidéos sont déjà téléchargées ou en file d’attente."
+            "value" : "Ces vidéos sont déjà en cours de téléchargement."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "それらの動画はダウンロード済みかキューにあります。"
+            "value" : "それらの動画はすでにダウンロード中です。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "해당 동영상은 이미 다운로드되었거나 대기열에 있습니다."
+            "value" : "해당 동영상은 이미 다운로드 중입니다."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esses vídeos já foram baixados ou estão na fila."
+            "value" : "Esses vídeos já estão sendo baixados."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Эти видео уже загружены или в очереди."
+            "value" : "Эти видео уже загружаются."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这些视频已下载或已在队列中。"
+            "value" : "这些视频已在下载中。"
           }
         }
       }
@@ -187755,54 +187753,54 @@
         }
       }
     },
-    "“%@” is already downloaded or queued." : {
+    "“%@” is already downloading." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„%@“ ist schon geladen oder in der Warteschlange."
+            "value" : "„%@“ wird schon geladen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» ya está descargado o en cola."
+            "value" : "«%@» ya se está descargando."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« %@ » est déjà téléchargé ou en file d’attente."
+            "value" : "« %@ » est déjà en cours de téléchargement."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「%@」はダウンロード済みかキューにあります。"
+            "value" : "「%@」はすでにダウンロード中です。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‘%@’은(는) 이미 다운로드되었거나 대기열에 있습니다."
+            "value" : "‘%@’은(는) 이미 다운로드 중입니다."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” já foi baixado ou está na fila."
+            "value" : "“%@” já está sendo baixado."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» уже загружено или в очереди."
+            "value" : "«%@» уже загружается."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@”已下载或已在队列中。"
+            "value" : "“%@”已在下载中。"
           }
         }
       }

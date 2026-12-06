@@ -141,25 +141,23 @@ final class MacTubeCoordinator {
             kind: kind, quality: quality ?? settings.macTubeQuality,
             audioFormat: audioFormat ?? settings.macTubeAudioFormat,
             usesChromeSignIn: settings.macTubeUsesChromeSignIn || session.usesChromeSignIn)
-        let (fresh, skipped) = MacTubeQueuePolicy.fresh(
-            videos, kind: kind, jobs: store.jobs, history: store.history,
-            fileExists: { FileManager.default.fileExists(atPath: $0) })
+        let (fresh, alreadyQueued) = MacTubeQueuePolicy.fresh(videos, kind: kind, jobs: store.jobs)
         guard let first = fresh.first else {
             let message =
                 videos.count == 1
-                ? String(localized: "“\(videos[0].title)” is already downloaded or queued.")
-                : String(localized: "Those videos are already downloaded or queued.")
+                ? String(localized: "“\(videos[0].title)” is already downloading.")
+                : String(localized: "Those videos are already downloading.")
             core.showMessage(message, tone: .neutral)
             return
         }
         store.append(fresh.map { MacTubeJob(id: UUID(), video: $0, request: request) })
-        if fresh.count == 1, skipped == 0 {
+        if fresh.count == 1, alreadyQueued == 0 {
             core.showMessage(String(localized: "Downloading “\(first.title)”"), tone: .neutral)
-        } else if skipped == 0 {
+        } else if alreadyQueued == 0 {
             core.showMessage(String(localized: "Downloading \(fresh.count) videos"), tone: .neutral)
         } else {
             core.showMessage(
-                String(localized: "Skipped \(skipped) already saved; downloading the rest"), tone: .neutral)
+                String(localized: "\(alreadyQueued) already downloading; downloading the rest"), tone: .neutral)
         }
         schedule()
     }
@@ -201,7 +199,9 @@ final class MacTubeCoordinator {
         guard
             let process = MacTubeProcess.launch(
                 executable: ytDlp,
-                arguments: MacTubeArguments.download(job.video, request: job.request, environment: environment),
+                arguments: MacTubeArguments.download(
+                    job.video, request: job.request, environment: environment,
+                    resumesPartialFile: job.resumesPartialFile == true),
                 environment: MacTubeToolScanner.environment())
         else {
             return fail(id, MacTubeFailure(kind: .other, message: String(localized: "yt-dlp couldn’t be started.")))
@@ -333,7 +333,7 @@ final class MacTubeCoordinator {
         Task {
             guard
                 await core.confirm(
-                    title: String(localized: "Clear MacTube history?"),
+                    title: String(localized: "Clear download history?"),
                     message: String(localized: "The downloaded files stay where they are."),
                     symbol: CommandID.macTubeDownloads.sfSymbol, confirmTitle: String(localized: "Clear History"))
             else { return }

@@ -1,14 +1,15 @@
-# MacTube
+# Downloader
 
-MacTube saves videos, playlists and audio with [yt-dlp](https://github.com/yt-dlp/yt-dlp), built into
+The downloader saves videos, playlists and audio with [yt-dlp](https://github.com/yt-dlp/yt-dlp), built into
 Notchcast: no other app and no URL scheme, just the tools on this Mac. Three commands, owned by
-Settings › MacTube:
+Settings › Downloader. Code names keep the `MacTube` prefix and stored keys stay `macTube`, so
+settings, the library and the managed yt-dlp from earlier releases carry over:
 
 | Command               | Opens                                                                         |
 | --------------------- | ----------------------------------------------------------------------------- |
 | **Download Video**    | `.macTube`, seeded with the copied link; Video's qualities lead               |
 | **Download Audio**    | the same screen; Audio's formats lead                                         |
-| **MacTube Downloads** | `.macTubeDownloads`: the queue with progress, then the history                |
+| **Downloads**         | `.macTubeDownloads`: the queue with progress, then the history                |
 
 The Download screen's search field is the link. A valid `http(s)` link is read with
 `--dump-single-json --flat-playlist` 250 ms after the last keystroke; the card shows the title,
@@ -26,8 +27,8 @@ running job, removes a finished one, or reveals a saved file. ⌃X removes, ⌃�
 
 ## Invariants
 
-- **Nothing runs while MacTube is idle.** The store is read on first use, not at launch; tools are
-  scanned when a MacTube screen or the pane first needs them; there is no timer, poll or status item.
+- **Nothing runs while the downloader is idle.** The store is read on first use, not at launch; tools are
+  scanned when a download screen or the pane first needs them; there is no timer, poll or status item.
   A download's progress reaches the store at most four times a second.
 - **The main app owns every yt-dlp process.** `MacTubeCoordinator` starts each one with
   `MacTubeProcess`, which spawns it with `posix_spawn` in a process group of its own and no inherited
@@ -39,12 +40,16 @@ running job, removes a finished one, or reveals a saved file. ⌃X removes, ⌃�
   `SettingsAction.macTube`; folder and tool pickers write preferences only. The coordinator is never
   built in Settings' process, since it builds the palette.
 - **The queue's decisions are pure.** `MacTubeQueuePolicy` fills free slots in order (a paused job
-  frees its slot, 1–4 at once), skips an item already queued or saved and still on disk in the same
-  kind, and retries a sign-in failure through Chrome and a format failure at Best/Original. A DRM
-  failure has no Retry.
+  frees its slot, 1–4 at once), leaves out only an item already queued or running in the same kind
+  and playlist position (both would write one file), and retries a sign-in failure through Chrome and
+  a format failure at Best/Original. A DRM failure has no Retry.
+- **Nothing asked for is skipped.** A video saved before downloads again, and a new job passes
+  `--force-overwrites` so yt-dlp replaces a file of the same name rather than reporting it done. Only
+  a retry passes `--continue`, to pick up its part file.
 - **Quality is a ceiling.** `bv*[height<=N]+ba/b[height<=N]`, never a fallback above it. Video
   merges and remuxes into mp4; audio extracts with `-x --audio-format … --audio-quality 0`. Output is
-  `<folder>/[<playlist>/][NNN - ]<title> [<id>].<ext>`, the playlist name made one safe folder.
+  `<folder>/[<playlist>/][NNN - ]<title> [<id>].<ext>`, the playlist name made one safe folder. The
+  folder is `~/Downloads` itself until one is chosen.
 - **Without ffmpeg, single files.** Video picks the best single-file stream under the ceiling and
   nothing is merged, embedded or cut; audio saves the original stream; converting to MP3/M4A/Opus/FLAC
   fails at once, saying ffmpeg is needed. The pane offers `brew install ffmpeg` to copy when Homebrew
@@ -57,7 +62,7 @@ running job, removes a finished one, or reveals a saved file. ⌃X removes, ⌃�
   GitHub's API, downloads `yt-dlp_macos` and `SHA2-256SUMS` from that tag on a private ephemeral
   `URLSession`, refuses a checksum mismatch, installs atomically with mode 755 and checks it runs.
   Only that copy is updated, by `yt-dlp --update`: from the pane, or once a day on the first MacTube
-  screen opened while nothing downloads. Every run waits out an update in progress.
+  download screen opened while nothing downloads. Every run waits out an update in progress.
 - **Chrome sign-in and tool paths never travel.** `--cookies-from-browser chrome` reads another
   app's cookies and a tool path names a program to run, so neither has a settings.json key nor rides a
   backup; the other preferences have file keys under `macTube.` and stay out of backups.

@@ -555,7 +555,7 @@ enum SettingsSearchCatalog {
 
     private static let macTube: [SettingsSearchEntry] = [
         .init(pane: .macTube, keywords: ["youtube", "yt-dlp", "video", "audio", "playlist", "download"]),
-        .init(.macTubeMacTube, "Enable MacTube", keywords: ["youtube", "downloader"]),
+        .init(.macTubeMacTube, "Enable Downloader", keywords: ["youtube", "video", "download"]),
         .init(.macTubeDownloads, "Save To", keywords: ["folder", "location", "output", "downloads"]),
         .init(.macTubeDownloads, "Video Quality", keywords: ["resolution", "1080p", "4k", "720p"]),
         .init(.macTubeDownloads, "Audio Format", keywords: ["mp3", "m4a", "opus", "flac", "music"]),
@@ -568,7 +568,7 @@ enum SettingsSearchCatalog {
         .init(.macTubeTools, "ffmpeg", keywords: ["merge", "convert", "homebrew", "path"]),
         .init(.macTubeTools, "JavaScript Runtime", keywords: ["deno", "node", "bun", "youtube"]),
         .init(
-            group: .macTubeCommands, "MacTube commands",
+            group: .macTubeCommands, "Downloader commands",
             keywords: ["shortcut", "hotkey", "download video", "download audio", "downloads"])
     ]
 

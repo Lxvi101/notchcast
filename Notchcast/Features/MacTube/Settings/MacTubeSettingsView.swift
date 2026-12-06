@@ -10,7 +10,7 @@ struct MacTubeSettingsView: View {
             Section {
                 Toggle(isOn: $settings.macTubeEnabled) {
                     SettingsFeatureToggleLabel(
-                        anchor: .macTubeMacTube, title: "Enable MacTube",
+                        anchor: .macTubeMacTube, title: "Enable Downloader",
                         subtitle: "Save videos, playlists and audio with yt-dlp.")
                 }
             }

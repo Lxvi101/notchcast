@@ -21,6 +21,9 @@ struct MacTubeJob: Codable, Sendable, Equatable, Identifiable {
     var eta: String?
     var outputPath: String?
     var failure: MacTubeFailure?
+    /// Set by a retry, which picks up yt-dlp's partial file. A new request replaces whatever file is
+    /// already there instead, so nothing asked for is skipped. Optional, so older libraries still read.
+    var resumesPartialFile: Bool?
 
     /// A process exists for it: running, stopped by Pause, or finishing its files.
     var isRunning: Bool { status == .downloading || status == .paused || status == .processing }

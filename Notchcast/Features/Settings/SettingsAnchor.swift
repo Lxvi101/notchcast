@@ -75,7 +75,7 @@ extension SettingsAnchor {
     static let fileSearchSearchScopes = Self(tab: .fileSearch, title: "Search Scopes")
     static let fileSearchIgnorePatterns = Self(tab: .fileSearch, title: "Ignore Patterns")
 
-    static let macTubeMacTube = Self(tab: .macTube, title: "MacTube")
+    static let macTubeMacTube = Self(tab: .macTube, title: "Downloader")
     static let macTubeDownloads = Self(tab: .macTube, title: "Downloads")
     static let macTubeProcessing = Self(tab: .macTube, title: "Processing")
     static let macTubeTools = Self(tab: .macTube, title: "Tools")

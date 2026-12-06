@@ -539,7 +539,7 @@ final class AppSettings {
         didSet { defaults.set(macTubeEnabled, forKey: Key.macTubeEnabled.rawValue) }
     }
 
-    /// Nil saves into `~/Downloads/MacTube`.
+    /// Nil saves into `~/Downloads`.
     var macTubeOutputFolder: String? {
         didSet { defaults.set(macTubeOutputFolder, forKey: Key.macTubeOutputFolder.rawValue) }
     }
